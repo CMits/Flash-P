@@ -1,0 +1,1029 @@
+#!/usr/bin/env python3
+"""
+Provenance and style guardrails for the cross-species comparison pipeline.
+
+Two failure modes this exists to stop:
+
+1. CONTENT LEAKING IN FROM AN EARLIER COMPARISON DOCUMENT. The scratch
+   directory is reused across runs, so a section file left behind by the
+   previous pair of species will be assembled into the next report unnoticed;
+   and an agent that opens an existing report to "see how it's done" can carry
+   its DOIs, node coordinates, accuracy figures or prose across. Every fact in
+   a comparison report must originate from the two networks named for THIS run.
+
+2. THE CANVASES DRIFTING OFF THE HOUSE STYLE. The networks are drawn as a
+   yFiles-style hierarchic layout with orthogonal routing, and the two panels
+   are pixel-registered so conserved biology lines up. Hand-edited coordinates
+   silently break that.
+
+3. TABLES DRIFTING OFF THE HOUSE STYLE. Every <table> follows one formatting
+   contract (table-wrap, badges instead of bare Pass/Fail text, arrows instead
+   of the raw direction word, em dash instead of a blank or "N/A" cell) — see
+   "Table formatting contract" in COMPARISON_AGENT.md. Freehand HTML drifts
+   from it one cell at a time without anyone noticing until the report ships.
+
+It also enforces that the comparison pipeline stays READ-ONLY over finished
+networks. It never builds, completes, refines or repairs one — if a reference
+is missing, ambiguous or points at an unfinished network, the run stops and the
+question goes to the user. `preflight` refuses to resolve a vague reference by
+guessing, and `verify` re-checks both networks against fingerprints taken at
+preflight so a build started partway through cannot go unnoticed.
+
+Usage:
+    python Agent/comparison/comparison_guard.py preflight <NET1> <NET2> [--work-dir DIR]
+    python Agent/comparison/comparison_guard.py verify [--work-dir DIR] [--strict]
+    python Agent/comparison/comparison_guard.py list
+
+`preflight` clears the scratch directory and pins the run to the two networks
+by writing `_run_manifest.json`. `verify` re-checks the manifest, rejects
+section files left over from an earlier run, and scans every section for
+content that cannot be traced to this run's inputs. `build_comparison.py` runs
+`verify` automatically and refuses to write the report on a hard violation.
+
+Exit code 0 = clean, 1 = violations found.
+"""
+
+import argparse
+import difflib
+import glob
+import json
+import os
+import re
+import sys
+import time
+
+NETWORKS_DIR = "networks"
+COMPARISONS_DIR = os.path.join(NETWORKS_DIR, "_comparisons")
+DEFAULT_WORK_DIR = os.path.join(COMPARISONS_DIR, "_work")
+MANIFEST = "_run_manifest.json"
+
+# Section files whose job is to state WHICH species this report is about.
+# Another species' name appearing here means identity was copied from
+# elsewhere. Evidence sections are excluded on purpose — they legitimately
+# cite findings from other species.
+IDENTITY_SECTIONS = (
+    "_sec_header.html",
+    "_sec_sp1_net_header.html",
+    "_sec_sp2_net_header.html",
+    "_sec_footer.html",
+)
+
+SECTION_GLOBS = ("_sec_*.html", "_sec_*.js")
+
+DOI_RE = re.compile(r"10\.\d{4,9}/[^\s\"'<>]+")
+PCT_RE = re.compile(r"(\d{1,3}\.\d)\s*%")
+
+
+def extract_dois(text):
+    """DOIs in `text`. Handles DOIs containing brackets, e.g. 10.1016/S0304-4238(98)00114-7."""
+    found = set()
+    for raw in DOI_RE.findall(text):
+        doi = raw.rstrip(".,;:")
+        # Trim trailing closers that belong to the surrounding markup, not the DOI.
+        while doi and doi[-1] in ")]}":
+            opener = {")": "(", "]": "[", "}": "{"}[doi[-1]]
+            if doi.count(opener) >= doi.count(doi[-1]):
+                break
+            doi = doi[:-1].rstrip(".,;:")
+        if doi:
+            found.add(doi)
+    return found
+
+# Style constants — must match Agent/comparison/hierarchical_layout.py.
+X_MIN, X_MAX = 130.0, 503.0
+Y_TOP, Y_BOTTOM = 50.0, 610.0
+PORT_INSET = 8.2
+AXIS_EPS = 0.6          # a segment leg shorter than this counts as zero
+NODE_CLEARANCE = 12.0   # drawn node radius (10) plus a little
+
+
+class Report:
+    def __init__(self):
+        self.hard = []
+        self.warn = []
+        self.ok = []
+
+    def fail(self, code, msg):
+        self.hard.append((code, msg))
+
+    def warning(self, code, msg):
+        self.warn.append((code, msg))
+
+    def passed(self, msg):
+        self.ok.append(msg)
+
+    def render(self, strict=False):
+        for m in self.ok:
+            print(f"  ok       {m}")
+        for code, m in self.warn:
+            print(f"  WARN     [{code}] {m}")
+        for code, m in self.hard:
+            print(f"  BLOCKED  [{code}] {m}")
+        n_hard = len(self.hard) + (len(self.warn) if strict else 0)
+        if n_hard:
+            print(f"\nGuard: {len(self.hard)} blocking, {len(self.warn)} warning(s).")
+        else:
+            print(f"\nGuard: clean ({len(self.warn)} warning(s)).")
+        return 1 if n_hard else 0
+
+
+# ── preflight ─────────────────────────────────────────────────────────────
+
+REQUIRED_INPUTS = (
+    os.path.join("network", "network.json"),
+    os.path.join("validation", "accuracy_metrics.json"),
+    os.path.join("data", "reconciled_perturbation_dataset.json"),
+    os.path.join("data", "curated_edges.json"),
+)
+
+# Printed whenever the run stops because the request was unclear. The
+# comparison pipeline is read-only over finished networks: the answer to a
+# missing or incomplete network is always a question to the user, never a
+# FLASH-P build.
+CLARIFY = (
+    "STOP — ask the user before going further.\n"
+    "  This pipeline compares networks that already exist. It never builds, "
+    "completes,\n"
+    "  refines or repairs one. Do not run /run-flashp or any BUILDER / "
+    "LITERATURE_REVIEW /\n"
+    "  REFINEMENT step to resolve this — put the question to the user and wait "
+    "for an answer."
+)
+
+
+def existing_networks():
+    """Every network directory available to compare."""
+    if not os.path.isdir(NETWORKS_DIR):
+        return []
+    return sorted(
+        name for name in os.listdir(NETWORKS_DIR)
+        if os.path.isdir(os.path.join(NETWORKS_DIR, name))
+        and not name.startswith("_")
+    )
+
+
+def resolve_network(arg):
+    """
+    Resolve a user-supplied network reference to exactly one existing directory.
+
+    Returns (status, path, candidates). Anything other than status "ok" means
+    the reference must be put back to the user — never guessed at, and never
+    resolved by building the network.
+    """
+    raw = (arg or "").strip().rstrip("/")
+    if not raw:
+        return "not_found", None, []
+
+    available = existing_networks()
+    for candidate in (raw, os.path.join(NETWORKS_DIR, os.path.basename(raw))):
+        if os.path.isdir(candidate) and os.path.basename(candidate) in available:
+            return "ok", candidate.rstrip("/"), []
+
+    base = os.path.basename(raw).lower()
+    matches = [n for n in available
+               if base in n.lower() or n.lower() in base]
+    if not matches:
+        matches = difflib.get_close_matches(os.path.basename(raw), available,
+                                            n=5, cutoff=0.5)
+        return "not_found", None, matches
+    if len(matches) > 1:
+        return "ambiguous", None, matches
+    return "inexact", os.path.join(NETWORKS_DIR, matches[0]), matches
+
+
+def normalise_trait(text):
+    """Loose trait key — the same trait is spelled differently across networks."""
+    text = re.sub(r"\([^)]*\)", " ", (text or ""))
+    return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+
+def network_metadata(path):
+    try:
+        with open(os.path.join(path, "network", "network.json"), encoding="utf-8") as f:
+            return json.load(f).get("metadata", {})
+    except Exception:
+        return {}
+
+
+def fingerprint(path):
+    """Size+mtime of each required input, so we can prove nothing rebuilt it."""
+    out = {}
+    for rel in REQUIRED_INPUTS:
+        full = os.path.join(path, rel)
+        if os.path.exists(full):
+            st = os.stat(full)
+            out[rel] = [st.st_size, round(st.st_mtime, 3)]
+    return out
+
+
+ARCHIVE_DIR = os.path.join(COMPARISONS_DIR, "_archive")
+
+
+def clear_scratch(work_dir, purge):
+    """
+    Empty the scratch directory so nothing from the previous pair of species can
+    reach this run's report.
+
+    By default the old files are moved to networks/_comparisons/_archive/<run>/
+    rather than deleted — they are recoverable, and the archive sits outside the
+    scratch directory so no section glob or agent input path reaches it. It is
+    still another comparison's content: do not read from it.
+    """
+    patterns = ("_sec_*", "_sp1_data.json", "_sp2_data.json",
+                "_comparison_data.json", "_layout_audit.json", MANIFEST)
+    found = []
+    for pattern in patterns:
+        found.extend(sorted(glob.glob(os.path.join(work_dir, pattern))))
+    if not found:
+        return
+
+    dest = None
+    if not purge:
+        label = "previous_run"
+        old_manifest = os.path.join(work_dir, MANIFEST)
+        if os.path.exists(old_manifest):
+            try:
+                with open(old_manifest, encoding="utf-8") as f:
+                    prev = json.load(f)
+                label = "__".join(os.path.basename(prev.get(k, "").rstrip("/"))
+                                  for k in ("net1", "net2")) or label
+            except Exception:
+                pass
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        dest = os.path.join(ARCHIVE_DIR, f"{label}_{stamp}")
+        os.makedirs(dest, exist_ok=True)
+
+    for path in found:
+        if dest:
+            os.replace(path, os.path.join(dest, os.path.basename(path)))
+        else:
+            os.remove(path)
+
+    names = [os.path.basename(p) for p in found]
+    where = f"archived to {dest}" if dest else "deleted"
+    print(f"  {len(names)} file(s) from a previous run {where}: "
+          f"{', '.join(names[:5])}{' …' if len(names) > 5 else ''}")
+
+
+def preflight(net1, net2, work_dir, purge=False,
+              confirm_different_traits=False, confirm_same_species=False):
+    rep = Report()
+    needs_user = False
+    resolved = {}
+
+    for label, arg in (("NET1", net1), ("NET2", net2)):
+        status, path, candidates = resolve_network(arg)
+        if status == "ok":
+            resolved[label] = path
+            continue
+        needs_user = True
+        listing = ", ".join(candidates) if candidates else "(none)"
+        if status == "not_found":
+            rep.fail("NETWORK-NOT-FOUND",
+                     f"{label} '{arg}' does not match any network in "
+                     f"{NETWORKS_DIR}/. Closest existing: {listing}. Ask the user "
+                     "which existing network they meant.")
+        elif status == "ambiguous":
+            rep.fail("AMBIGUOUS-NETWORK",
+                     f"{label} '{arg}' matches {len(candidates)} networks: "
+                     f"{listing}. Ask the user which one to compare — do not pick "
+                     "for them.")
+        else:  # inexact
+            rep.fail("INEXACT-NETWORK",
+                     f"{label} '{arg}' is not a directory name. Did you mean "
+                     f"'{candidates[0]}'? Confirm with the user, then re-run with "
+                     "the full path.")
+
+    if len(resolved) == 2:
+        net1, net2 = resolved["NET1"], resolved["NET2"]
+
+        if os.path.abspath(net1) == os.path.abspath(net2):
+            needs_user = True
+            rep.fail("SAME-NETWORK",
+                     "NET1 and NET2 resolve to the same directory. Ask the user "
+                     "which two networks they meant.")
+
+        # An existing but unfinished network is a question for the user, not a
+        # reason to run any part of the FLASH-P build pipeline.
+        for label, net in (("NET1", net1), ("NET2", net2)):
+            missing = [rel for rel in REQUIRED_INPUTS
+                       if not os.path.exists(os.path.join(net, rel))]
+            if missing:
+                needs_user = True
+                rep.fail("INCOMPLETE-NETWORK",
+                         f"{label} '{net}' exists but has not been through the full "
+                         f"pipeline — missing {', '.join(missing)}. This pipeline "
+                         "cannot supply them. Ask the user whether to point at a "
+                         "different network or to run FLASH-P separately first.")
+
+        meta1, meta2 = network_metadata(net1), network_metadata(net2)
+        t1, t2 = meta1.get("phenotype", ""), meta2.get("phenotype", "")
+        if t1 and t2 and normalise_trait(t1) != normalise_trait(t2) \
+                and not confirm_different_traits:
+            needs_user = True
+            rep.fail("TRAIT-MISMATCH",
+                     f"the two networks track different traits — NET1 is '{t1}', "
+                     f"NET2 is '{t2}'. A comparison report assumes one shared trait. "
+                     "Confirm with the user that this is intended, then re-run with "
+                     "--confirm-different-traits.")
+
+        s1, s2 = meta1.get("species", ""), meta2.get("species", "")
+        if s1 and s2 and s1 == s2 and not confirm_same_species:
+            needs_user = True
+            rep.fail("SAME-SPECIES",
+                     f"both networks are {s1}. This is a cross-species report, so "
+                     "this is usually two versions of one network rather than two "
+                     "species. Confirm with the user, then re-run with "
+                     "--confirm-same-species.")
+
+    if rep.hard:
+        code = rep.render()
+        if needs_user:
+            print("\n" + CLARIFY)
+        return code
+
+    os.makedirs(work_dir, exist_ok=True)
+
+    # Clear anything an earlier run left behind. This is the single most
+    # likely way another species' content reaches a new report.
+    clear_scratch(work_dir, purge)
+
+    started = time.time()
+    manifest = {
+        "net1": net1.rstrip("/"),
+        "net2": net2.rstrip("/"),
+        "started_epoch": started,
+        "started": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(started)),
+        "trait": network_metadata(net1).get("phenotype", ""),
+        # Both networks are inputs and must be byte-identical at the end of the
+        # run. `verify` re-checks these, so a network built or refined partway
+        # through the comparison cannot go unnoticed.
+        "inputs_read_only": {
+            "net1": fingerprint(net1),
+            "net2": fingerprint(net2),
+        },
+        "note": "Every fact in this run's report must come from net1 and net2. "
+                "Both are read-only inputs: this pipeline never builds, completes "
+                "or refines a network. Reading an existing comparison report is "
+                "prohibited.",
+    }
+    with open(os.path.join(work_dir, MANIFEST), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+
+    print(f"  scratch dir ready: {work_dir}")
+    print(f"  run pinned to: {manifest['net1']}  vs  {manifest['net2']}")
+    print(f"  trait: {manifest['trait'] or '(unset)'}")
+    print("  both networks are read-only for the rest of this run")
+    return rep.render()
+
+
+# ── verify helpers ────────────────────────────────────────────────────────
+
+def load_manifest(work_dir, rep):
+    path = os.path.join(work_dir, MANIFEST)
+    if not os.path.exists(path):
+        rep.fail("NO-MANIFEST",
+                 f"{path} missing — run `comparison_guard.py preflight` before Phase 1. "
+                 "Without it there is no way to tell this run's files from the last run's.")
+        return None
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def read_sections(work_dir):
+    out = {}
+    for pattern in SECTION_GLOBS:
+        for path in sorted(glob.glob(os.path.join(work_dir, pattern))):
+            with open(path, encoding="utf-8") as f:
+                out[os.path.basename(path)] = f.read()
+    return out
+
+
+def check_freshness(work_dir, manifest, rep):
+    """Any section older than the run start is a leftover from another pair."""
+    started = manifest.get("started_epoch", 0)
+    stale = []
+    for pattern in SECTION_GLOBS + ("_sp1_data.json", "_sp2_data.json",
+                                    "_comparison_data.json"):
+        for path in sorted(glob.glob(os.path.join(work_dir, pattern))):
+            if os.path.getmtime(path) < started - 1:
+                stale.append(os.path.basename(path))
+    if stale:
+        rep.fail("STALE-SECTION",
+                 "file(s) predate this run and would splice another comparison's "
+                 f"content into the report: {', '.join(stale)}. Delete them and "
+                 "re-run the agents that produce them.")
+    else:
+        rep.passed("no section files left over from an earlier run")
+
+
+def check_networks_untouched(manifest, rep):
+    """Both networks must be byte-identical to what preflight saw."""
+    recorded = manifest.get("inputs_read_only")
+    if not recorded:
+        rep.warning("NO-FINGERPRINT",
+                    "manifest predates read-only fingerprinting; cannot prove the "
+                    "networks were untouched. Re-run preflight to enable this check.")
+        return
+    changed = []
+    for key in ("net1", "net2"):
+        net = manifest.get(key)
+        if not net:
+            continue
+        before = recorded.get(key, {})
+        after = fingerprint(net)
+        for rel in sorted(set(before) | set(after)):
+            if before.get(rel) != after.get(rel):
+                if rel not in after:
+                    changed.append(f"{net}/{rel} (removed)")
+                elif rel not in before:
+                    changed.append(f"{net}/{rel} (added)")
+                else:
+                    changed.append(f"{net}/{rel} (modified)")
+    if changed:
+        rep.fail("NETWORK-MODIFIED",
+                 "network input(s) changed during this comparison: "
+                 f"{', '.join(changed[:6])}{' …' if len(changed) > 6 else ''}. "
+                 "The comparison pipeline is read-only — it must never build, "
+                 "refine or repair a network. Re-run preflight and start the "
+                 "comparison again from the settled networks.")
+    else:
+        rep.passed("both networks unchanged since preflight (read-only respected)")
+
+
+def check_manifest_match(cmp_data, manifest, rep):
+    for key, net in (("sp1", manifest.get("net1")), ("sp2", manifest.get("net2"))):
+        if not net:
+            continue
+        slug = os.path.basename(net.rstrip("/"))
+        got = cmp_data.get(key, {}).get("species_slug", "")
+        if got and got not in slug and slug not in got:
+            rep.fail("NET-MISMATCH",
+                     f"{key} in _comparison_data.json is '{got}' but the run is "
+                     f"pinned to '{slug}' — the merged data is from a different pair.")
+    if not rep.hard:
+        rep.passed("merged data matches the two networks this run is pinned to")
+
+
+def other_network_slugs(manifest):
+    """Slugs of every OTHER network folder, plus existing comparison filenames."""
+    mine = {os.path.basename(manifest.get(k, "").rstrip("/")) for k in ("net1", "net2")}
+    slugs = set()
+    if os.path.isdir(NETWORKS_DIR):
+        for name in os.listdir(NETWORKS_DIR):
+            path = os.path.join(NETWORKS_DIR, name)
+            if os.path.isdir(path) and not name.startswith("_") and name not in mine:
+                slugs.add(name)
+    reports = set()
+    for path in glob.glob(os.path.join(COMPARISONS_DIR, "*comparison*.html")):
+        base = os.path.basename(path)
+        if base != "comparison_template.html":
+            reports.add(base)
+    return slugs, reports
+
+
+def other_species_names(manifest, cmp_data):
+    """Scientific/common names belonging to networks other than these two."""
+    mine = set()
+    for key in ("sp1", "sp2"):
+        sp = cmp_data.get(key, {})
+        for field in ("species_scientific", "species_common", "species_slug"):
+            if sp.get(field):
+                mine.add(sp[field])
+    my_dirs = {os.path.basename(manifest.get(k, "").rstrip("/")) for k in ("net1", "net2")}
+
+    names = set()
+    if not os.path.isdir(NETWORKS_DIR):
+        return names
+    for name in sorted(os.listdir(NETWORKS_DIR)):
+        path = os.path.join(NETWORKS_DIR, name, "network", "network.json")
+        if name in my_dirs or not os.path.exists(path):
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                meta = json.load(f).get("metadata", {})
+        except Exception:
+            continue
+        for field in ("species", "species_scientific", "species_common"):
+            val = meta.get(field)
+            if val and val not in mine:
+                names.add(val)
+    return names
+
+
+# ── verify: content provenance ────────────────────────────────────────────
+
+def check_foreign_identity(sections, manifest, cmp_data, rep):
+    slugs, reports = other_network_slugs(manifest)
+    foreign_names = other_species_names(manifest, cmp_data)
+
+    hits = []
+    for fname, text in sections.items():
+        for slug in slugs:
+            if slug in text:
+                hits.append((fname, f"network folder '{slug}'"))
+        for base in reports:
+            if base in text:
+                hits.append((fname, f"existing report filename '{base}'"))
+        if fname in IDENTITY_SECTIONS:
+            for name in foreign_names:
+                if re.search(rf"\b{re.escape(name)}\b", text):
+                    hits.append((fname, f"another network's species '{name}' "
+                                        "in an identity slot"))
+    if hits:
+        for fname, what in hits:
+            rep.fail("FOREIGN-CONTENT",
+                     f"{fname} references {what} — content appears to have been "
+                     "taken from another comparison, not from this run's inputs.")
+    else:
+        rep.passed("no references to other networks or existing reports")
+
+
+def check_dois(sections, cmp_data, rep):
+    allowed = set(cmp_data.get("doi_union", []))
+    if not allowed:
+        rep.warning("NO-DOI-UNION", "_comparison_data.json has an empty doi_union; "
+                                    "DOI provenance could not be checked")
+        return
+    offenders = {}
+    for fname, text in sections.items():
+        for doi in extract_dois(text):
+            if doi not in allowed:
+                offenders.setdefault(fname, set()).add(doi)
+    if offenders:
+        for fname, dois in sorted(offenders.items()):
+            sample = ", ".join(sorted(dois)[:4])
+            rep.fail("UNSOURCED-DOI",
+                     f"{fname} cites {len(dois)} DOI(s) that are on no edge of either "
+                     f"network in this run: {sample}"
+                     f"{' …' if len(dois) > 4 else ''}. Every citation must come from "
+                     "this run's curated edges — not from another report and not from "
+                     "recall.")
+    else:
+        rep.passed("every DOI cited traces to an edge in one of the two networks")
+
+
+def check_canvas_ids(sections, cmp_data, rep):
+    canvas = sections.get("_sec_canvas.js")
+    if canvas is None:
+        rep.warning("NO-CANVAS", "_sec_canvas.js not present")
+        return None
+    panels = {}
+    for var in ("SP1_DATA", "SP2_DATA"):
+        m = re.search(re.escape(f"const {var}") + r"\s*=\s*(\{.*?\});\s*\n", canvas, re.S)
+        if not m:
+            rep.fail("CANVAS-PARSE", f"could not parse {var} out of _sec_canvas.js")
+            continue
+        try:
+            panels[var] = json.loads(m.group(1))
+        except json.JSONDecodeError as exc:
+            rep.fail("CANVAS-PARSE", f"{var} is not valid JSON: {exc}")
+    if len(panels) != 2:
+        return None
+
+    known = {n["id"] for key in ("sp1", "sp2")
+             for n in cmp_data.get(key, {}).get("nodes", [])}
+    for var, panel in panels.items():
+        unknown = sorted({n["id"] for n in panel.get("nodes", [])} - known)
+        if unknown:
+            rep.fail("FOREIGN-NODE",
+                     f"{var} contains node(s) present in neither network: "
+                     f"{', '.join(unknown[:6])}{' …' if len(unknown) > 6 else ''}")
+    if not any(c == "FOREIGN-NODE" for c, _ in rep.hard):
+        rep.passed("every canvas node exists in one of the two networks")
+    return panels
+
+
+def check_shared_tests(sections, cmp_data, rep):
+    js = sections.get("_sec_shared_tests.js")
+    if js is None:
+        rep.warning("NO-SHARED-TESTS", "_sec_shared_tests.js not present")
+        return
+    m = re.search(r"const SHARED_TESTS\s*=\s*(\[.*?\]);\s*\n", js, re.S)
+    if not m:
+        rep.fail("TESTS-PARSE", "could not parse SHARED_TESTS out of _sec_shared_tests.js")
+        return
+    try:
+        rows = json.loads(m.group(1))
+    except json.JSONDecodeError as exc:
+        rep.fail("TESTS-PARSE", f"SHARED_TESTS is not valid JSON: {exc}")
+        return
+    allowed = {r.get("gene") for r in cmp_data.get("shared_tests", [])}
+    unknown = sorted({r.get("gene") for r in rows} - allowed)
+    if unknown:
+        rep.fail("FOREIGN-TEST",
+                 f"SHARED_TESTS contains {len(unknown)} perturbation(s) that are not in "
+                 f"this run's shared test set: {', '.join(str(u) for u in unknown[:6])}"
+                 f"{' …' if len(unknown) > 6 else ''}")
+    elif len(rows) != len(cmp_data.get("shared_tests", [])):
+        rep.warning("TEST-COUNT",
+                    f"SHARED_TESTS has {len(rows)} rows but the merge computed "
+                    f"{len(cmp_data.get('shared_tests', []))}")
+    else:
+        rep.passed("shared perturbation table matches the computed merge")
+
+
+def check_direction_values(cmp_data, rep):
+    """
+    The report template keys its arrow rendering off the long-form direction
+    words — dirSymbol() tests d==='increased' / 'decreased'. Anything else
+    renders as "— no change", so a short code that merge_comparison.py failed to
+    normalise turns every affected row into a silent wrong answer rather than a
+    visible error.
+    """
+    allowed = {"increased", "decreased", "unchanged", None}
+    stray = {}
+    for row in cmp_data.get("shared_tests", []):
+        for field in ("exp", "m_pred", "c_pred"):
+            val = row.get(field)
+            if val not in allowed:
+                stray.setdefault(val, 0)
+                stray[val] += 1
+    if stray:
+        listing = ", ".join(f"'{v}' ×{n}" for v, n in sorted(stray.items(),
+                                                             key=lambda kv: str(kv[0])))
+        rep.fail("UNNORMALISED-DIRECTION",
+                 f"shared_tests carries direction value(s) the report cannot render: "
+                 f"{listing}. The template only understands 'increased' / "
+                 "'decreased' / 'unchanged'; anything else silently displays as "
+                 "\"— no change\". Add the code to DIR_ALIASES in "
+                 "merge_comparison.py and re-run the merge.")
+    else:
+        rep.passed("all direction values are in the long form the template renders")
+
+
+def check_accuracy_numbers(sections, cmp_data, rep):
+    html = sections.get("_sec_accuracy.html")
+    if html is None:
+        rep.warning("NO-ACCURACY", "_sec_accuracy.html not present")
+        return
+    allowed = set()
+    for key in ("sp1", "sp2"):
+        acc = cmp_data.get(key, {}).get("accuracy", {})
+        for method, vals in acc.items():
+            if isinstance(vals, dict) and "pct" in vals:
+                try:
+                    allowed.add(round(float(vals["pct"]), 1))
+                except (TypeError, ValueError):
+                    pass
+    if not allowed:
+        rep.warning("NO-ACCURACY-DATA", "no per-method accuracy found to check against")
+        return
+    quoted = {round(float(v), 1) for v in PCT_RE.findall(html)}
+    stray = sorted(quoted - allowed)
+    if stray:
+        rep.fail("UNSOURCED-ACCURACY",
+                 f"_sec_accuracy.html quotes percentage(s) that match no validation "
+                 f"result in either network: {', '.join(f'{v}%' for v in stray)}. "
+                 "Accuracy figures must be read from this run's accuracy_metrics.json.")
+    else:
+        rep.passed("every accuracy figure matches a validation result in this run")
+
+
+# ── verify: table formatting ───────────────────────────────────────────────
+#
+# House style for every <table> the Accuracy, Provenance and Perturbations
+# agents write — see "Table formatting contract" in COMPARISON_AGENT.md. Only
+# the mechanical parts are checkable by regex; the rest (which column gets
+# .dim, whether a row earns the ★ marker) is judgement the guard can't verify.
+
+TABLE_OPEN_RE = re.compile(r"<table\b")
+TABLE_WRAPPED_RE = re.compile(r'<div class="table-wrap">\s*<table\b')
+BARE_BADGE_RE = re.compile(r"<td[^>]*>\s*(Pass|Fail|PASS|FAIL|pass|fail)\s*</td>")
+BARE_DIRECTION_RE = re.compile(
+    r"<td[^>]*>\s*(increased|decreased|unchanged|no_change)\s*</td>", re.IGNORECASE)
+EMPTY_CELL_RE = re.compile(r"<td[^>]*>\s*</td>")
+NA_TEXT_RE = re.compile(r"<td[^>]*>\s*(N/A|n/a)\s*</td>")
+
+
+def check_table_formatting(sections, rep):
+    hit_any = False
+    for fname, text in sections.items():
+        if not fname.endswith(".html") or "<table" not in text:
+            continue
+        hit_any = True
+
+        total = len(TABLE_OPEN_RE.findall(text))
+        wrapped = len(TABLE_WRAPPED_RE.findall(text))
+        if wrapped < total:
+            rep.fail("TABLE-NOT-WRAPPED",
+                     f"{fname} has {total} <table> but only {wrapped} wrapped in "
+                     '<div class="table-wrap">. Every table needs the wrapper so it '
+                     "scrolls instead of overflowing on narrow viewports.")
+
+        badge = BARE_BADGE_RE.findall(text)
+        if badge:
+            rep.fail("TABLE-BARE-BADGE-TEXT",
+                     f'{fname} has {len(badge)} cell(s) with bare "{badge[0]}" text. '
+                     'Pass/fail results must be a <span class="badge badge-pass|'
+                     'badge-fail|badge-limit">, never plain cell text.')
+
+        direction = BARE_DIRECTION_RE.findall(text)
+        if direction:
+            rep.fail("TABLE-BARE-DIRECTION-TEXT",
+                     f'{fname} has {len(direction)} cell(s) with the raw word '
+                     f'"{direction[0]}". Direction must render as ↑/↓/"— no change" '
+                     'inside .direction-up / .direction-dn / .direction-nc, never the '
+                     "enum word.")
+
+        empty = EMPTY_CELL_RE.findall(text)
+        if empty:
+            rep.fail("TABLE-EMPTY-CELL",
+                     f"{fname} has {len(empty)} empty <td> cell(s). A missing or "
+                     "inapplicable value must render as an em dash —, never a "
+                     "blank cell.")
+
+        na = NA_TEXT_RE.findall(text)
+        if na:
+            rep.fail("TABLE-NA-TEXT",
+                     f"{fname} has {len(na)} cell(s) reading \"N/A\". Use an em dash "
+                     "—, not the text N/A.")
+
+    if hit_any and not any(c.startswith("TABLE-") for c, _ in rep.hard):
+        rep.passed("tables follow the house formatting contract")
+
+
+# ── verify: no inline overrides of pinned layout ──────────────────────────
+
+# Properties the template pins deliberately and a section must not re-set
+# inline. `grid-template-columns` in particular: the .diff-grid ratio is fixed
+# so the two species columns stay equal and content cannot reflow them, which
+# is what makes the structural-differences panels comparable between reports.
+PINNED_PROPS = ("grid-template-columns", "grid-template", "border-color")
+INLINE_STYLE_RE = re.compile(r'style\s*=\s*"([^"]*)"', re.I)
+
+
+def check_layout_overrides(sections, rep):
+    offenders = {}
+    for fname, text in sections.items():
+        if not fname.endswith(".html"):
+            continue
+        for decl in INLINE_STYLE_RE.findall(text):
+            low = decl.lower()
+            for prop in PINNED_PROPS:
+                if re.search(rf"(^|;)\s*{re.escape(prop)}\s*:", low):
+                    offenders.setdefault(fname, set()).add(prop)
+    if offenders:
+        for fname, props in sorted(offenders.items()):
+            rep.fail("PINNED-LAYOUT-OVERRIDE",
+                     f"{fname} sets {', '.join(sorted(props))} in an inline style. "
+                     "The template pins these so every report comes out the same "
+                     "shape — a per-report override is how column widths and "
+                     "species colours drift. Remove it, or change the rule in "
+                     "comparison_template.html so it applies to all reports.")
+    else:
+        rep.passed("no inline overrides of the template's pinned layout")
+
+
+# ── verify: CSS classes exist ─────────────────────────────────────────────
+
+TEMPLATE_PATH = os.path.join(COMPARISONS_DIR, "comparison_template.html")
+STYLE_BLOCK_RE = re.compile(r"<style\b[^>]*>(.*?)</style>", re.S | re.I)
+CSS_CLASS_RE = re.compile(r"\.(-?[_a-zA-Z][\w-]*)")
+CLASS_ATTR_RE = re.compile(r'class\s*=\s*"([^"]*)"')
+# Classes the template's own JS attaches at runtime rather than in markup.
+JS_CLASS_RE = re.compile(
+    r"""classList\.(?:add|remove|toggle|contains)\(\s*['"]([\w-]+)['"]"""
+    r"""|querySelectorAll?\(\s*['"]\.([\w-]+)""")
+
+
+def template_known_classes():
+    """Every class the template defines in CSS, uses in markup, or sets from JS."""
+    if not os.path.exists(TEMPLATE_PATH):
+        return None
+    with open(TEMPLATE_PATH, encoding="utf-8") as f:
+        tpl = f.read()
+
+    known = set()
+    for block in STYLE_BLOCK_RE.findall(tpl):
+        known.update(CSS_CLASS_RE.findall(block))
+    # The template's own markup is by definition house style, including any
+    # structural class carried purely for JS hooks.
+    for attr in CLASS_ATTR_RE.findall(tpl):
+        known.update(attr.split())
+    for a, b in JS_CLASS_RE.findall(tpl):
+        known.add(a or b)
+    known.discard("")
+    return known
+
+
+def check_css_classes(sections, rep):
+    known = template_known_classes()
+    if known is None:
+        rep.warning("NO-TEMPLATE",
+                    f"{TEMPLATE_PATH} not found; cannot check CSS classes")
+        return
+
+    offenders = {}
+    for fname, text in sections.items():
+        if not fname.endswith(".html"):
+            continue
+        used = set()
+        for attr in CLASS_ATTR_RE.findall(text):
+            used.update(attr.split())
+        undefined = sorted(used - known)
+        if undefined:
+            offenders[fname] = undefined
+
+    if offenders:
+        for fname, classes in sorted(offenders.items()):
+            listing = ", ".join(f".{c}" for c in classes[:8])
+            rep.fail("CSS-UNDEFINED-CLASS",
+                     f"{fname} uses {len(classes)} class(es) the template "
+                     f"stylesheet does not define: {listing}"
+                     f"{' …' if len(classes) > 8 else ''}. Those elements render "
+                     "unstyled. Use an existing class, or add the rule to "
+                     "comparison_template.html.")
+    else:
+        rep.passed("every CSS class used is defined in the template stylesheet")
+
+
+# ── verify: canvas style ──────────────────────────────────────────────────
+
+def check_canvas_style(panels, rep):
+    if not panels:
+        return
+    sp1, sp2 = panels["SP1_DATA"], panels["SP2_DATA"]
+
+    diagonals = 0
+    collisions = []
+    out_of_band = []
+    bad_ports = 0
+    for panel in (sp1, sp2):
+        nodes = {n["id"]: n for n in panel.get("nodes", [])}
+        for n in nodes.values():
+            if not (X_MIN - 1 <= n["x"] <= X_MAX + 1 and Y_TOP - 1 <= n["y"] <= Y_BOTTOM + 1):
+                out_of_band.append(n["id"])
+        for e in panel.get("edges", []):
+            bp = e.get("bp") or []
+            if len(bp) < 2:
+                rep.fail("NO-WAYPOINTS", f"edge {e['s']}→{e['t']} has no bp polyline")
+                continue
+            s, t = nodes.get(e["s"]), nodes.get(e["t"])
+            if s and abs(abs(bp[0][1] - s["y"]) - PORT_INSET) > 1.5:
+                bad_ports += 1
+            if t and abs(abs(bp[-1][1] - t["y"]) - PORT_INSET) > 1.5:
+                bad_ports += 1
+            for a, b in zip(bp, bp[1:]):
+                dx, dy = abs(b[0] - a[0]), abs(b[1] - a[1])
+                if dx > AXIS_EPS and dy > AXIS_EPS:
+                    diagonals += 1
+                    continue
+                for n in nodes.values():
+                    if n["id"] in (e["s"], e["t"]):
+                        continue
+                    x0, x1 = sorted((a[0], b[0]))
+                    y0, y1 = sorted((a[1], b[1]))
+                    if dx <= AXIS_EPS and abs(n["x"] - a[0]) < NODE_CLEARANCE and y0 < n["y"] < y1:
+                        collisions.append((e["s"], e["t"], n["id"]))
+                    elif dy <= AXIS_EPS and abs(n["y"] - a[1]) < NODE_CLEARANCE and x0 < n["x"] < x1:
+                        collisions.append((e["s"], e["t"], n["id"]))
+
+    if diagonals:
+        rep.fail("NON-ORTHOGONAL",
+                 f"{diagonals} edge segment(s) are diagonal. The house style is "
+                 "orthogonal routing — regenerate with hierarchical_layout.py.")
+    else:
+        rep.passed("all edge segments are orthogonal")
+
+    if bad_ports:
+        rep.warning("PORT-OFFSET",
+                    f"{bad_ports} polyline end(s) do not sit on the node boundary "
+                    f"(±{PORT_INSET}px)")
+    if out_of_band:
+        rep.fail("OUT-OF-BAND",
+                 f"{len(out_of_band)} node(s) fall outside the canvas band "
+                 f"x∈[{X_MIN},{X_MAX}] y∈[{Y_TOP},{Y_BOTTOM}]: "
+                 f"{', '.join(out_of_band[:6])}")
+    if collisions:
+        uniq = sorted(set(collisions))
+        rep.warning("EDGE-THROUGH-NODE",
+                    f"{len(uniq)} edge segment(s) pass through an unrelated node, e.g. "
+                    + "; ".join(f"{s}→{t} over {n}" for s, t, n in uniq[:3]))
+
+    # Registration: the whole point of laying both panels out together.
+    n1 = {n["id"]: (n["x"], n["y"]) for n in sp1.get("nodes", [])}
+    n2 = {n["id"]: (n["x"], n["y"]) for n in sp2.get("nodes", [])}
+    shared = set(n1) & set(n2)
+    misplaced = sorted(k for k in shared if n1[k] != n2[k])
+    e1 = {(e["s"], e["t"]): e.get("bp") for e in sp1.get("edges", [])}
+    e2 = {(e["s"], e["t"]): e.get("bp") for e in sp2.get("edges", [])}
+    shared_e = set(e1) & set(e2)
+    misrouted = sorted(k for k in shared_e if e1[k] != e2[k])
+
+    if misplaced:
+        rep.fail("UNREGISTERED-NODE",
+                 f"{len(misplaced)} of {len(shared)} conserved node(s) sit at different "
+                 f"coordinates in the two panels ({', '.join(misplaced[:6])}). The panels "
+                 "must be pixel-registered so conserved biology lines up.")
+    elif shared:
+        rep.passed(f"all {len(shared)} conserved nodes are registered across panels")
+    if misrouted:
+        rep.fail("UNREGISTERED-EDGE",
+                 f"{len(misrouted)} of {len(shared_e)} conserved edge(s) are routed "
+                 "differently in the two panels.")
+    elif shared_e:
+        rep.passed(f"all {len(shared_e)} conserved edges are routed identically")
+
+
+# ── verify entry point ────────────────────────────────────────────────────
+
+def verify(work_dir, strict=False):
+    rep = Report()
+    manifest = load_manifest(work_dir, rep)
+    if manifest is None:
+        return rep.render(strict)
+
+    print(f"  run: {manifest.get('net1')}  vs  {manifest.get('net2')}"
+          f"  (started {manifest.get('started')})")
+
+    check_freshness(work_dir, manifest, rep)
+    check_networks_untouched(manifest, rep)
+
+    data_path = os.path.join(work_dir, "_comparison_data.json")
+    if not os.path.exists(data_path):
+        rep.fail("NO-MERGE", f"{data_path} missing — run merge_comparison.py first")
+        return rep.render(strict)
+    with open(data_path, encoding="utf-8") as f:
+        cmp_data = json.load(f)
+
+    check_manifest_match(cmp_data, manifest, rep)
+
+    sections = read_sections(work_dir)
+    if not sections:
+        rep.warning("NO-SECTIONS", "no _sec_* files present yet")
+        return rep.render(strict)
+
+    check_foreign_identity(sections, manifest, cmp_data, rep)
+    check_dois(sections, cmp_data, rep)
+    check_shared_tests(sections, cmp_data, rep)
+    check_direction_values(cmp_data, rep)
+    check_accuracy_numbers(sections, cmp_data, rep)
+    check_table_formatting(sections, rep)
+    check_css_classes(sections, rep)
+    check_layout_overrides(sections, rep)
+    panels = check_canvas_ids(sections, cmp_data, rep)
+    check_canvas_style(panels, rep)
+
+    return rep.render(strict)
+
+
+def list_networks():
+    """Show what is actually available, so a request can be put to the user concretely."""
+    names = existing_networks()
+    if not names:
+        print(f"No network directories in {NETWORKS_DIR}/.")
+        return 0
+    print(f"Networks available to compare ({len(names)}):\n")
+    for name in names:
+        path = os.path.join(NETWORKS_DIR, name)
+        meta = network_metadata(path)
+        missing = [rel for rel in REQUIRED_INPUTS
+                   if not os.path.exists(os.path.join(path, rel))]
+        state = "ready" if not missing else f"INCOMPLETE ({len(missing)} file(s) missing)"
+        print(f"  {name}")
+        print(f"      trait   : {meta.get('phenotype', '(unset)')}")
+        print(f"      species : {meta.get('species', '(unset)')}")
+        print(f"      status  : {state}")
+    print("\nComparison runs on these as-is. An incomplete network is not something "
+          "this\npipeline fixes — ask the user how they want to proceed.")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("preflight", help="clear the scratch dir and pin the run")
+    p.add_argument("net1")
+    p.add_argument("net2")
+    p.add_argument("--work-dir", default=DEFAULT_WORK_DIR)
+    p.add_argument("--purge", action="store_true",
+                   help="delete the previous run's scratch files instead of "
+                        f"archiving them to {ARCHIVE_DIR}/")
+    p.add_argument("--confirm-different-traits", action="store_true",
+                   help="the user has confirmed the two networks track different "
+                        "traits and wants the comparison anyway")
+    p.add_argument("--confirm-same-species", action="store_true",
+                   help="the user has confirmed both networks are the same species "
+                        "and wants the comparison anyway")
+
+    sub.add_parser("list", help="list the networks available to compare")
+
+    v = sub.add_parser("verify", help="check provenance and canvas style")
+    v.add_argument("--work-dir", default=DEFAULT_WORK_DIR)
+    v.add_argument("--strict", action="store_true",
+                   help="treat warnings as blocking")
+
+    args = ap.parse_args()
+    if args.cmd == "list":
+        return list_networks()
+    if args.cmd == "preflight":
+        return preflight(args.net1, args.net2, args.work_dir, args.purge,
+                         args.confirm_different_traits, args.confirm_same_species)
+    return verify(args.work_dir, args.strict)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

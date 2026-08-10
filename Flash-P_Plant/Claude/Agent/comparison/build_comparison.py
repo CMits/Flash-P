@@ -1,32 +1,40 @@
 #!/usr/bin/env python3
 """
 Assemble a cross-species comparison HTML from comparison_template.html
-and the section files written by sub-agents to networks/_comparison_work/.
+and the section files written by sub-agents to networks/_comparisons/_work/.
 
 Usage:
-    python Agent/shared/build_comparison.py <NET1> <NET2>
+    python Agent/comparison/build_comparison.py <NET1> <NET2>
 
 Example:
-    python Agent/shared/build_comparison.py networks/Bud_Outgrowth_Mango networks/Bud_Outgrowth_Macadamia
+    python Agent/comparison/build_comparison.py networks/Bud_Outgrowth_Mango networks/Bud_Outgrowth_Macadamia
 
 Reads:
-    networks/comparison_template.html
-    networks/_comparison_work/_sp1_data.json     (for phenotype/species slugs)
-    networks/_comparison_work/_sec_header.html
-    networks/_comparison_work/_sec_canvas.js
-    networks/_comparison_work/_sec_dois.js
-    networks/_comparison_work/_sec_accuracy.html
-    networks/_comparison_work/_sec_differences.html
-    networks/_comparison_work/_sec_provenance.html
-    networks/_comparison_work/_sec_perturbations.html
-    networks/_comparison_work/_sec_sp_colors_css.html
-    networks/_comparison_work/_sec_sp1_net_header.html
-    networks/_comparison_work/_sec_sp2_net_header.html
-    networks/_comparison_work/_sec_footer.html
+    networks/_comparisons/comparison_template.html
+    networks/_comparisons/_work/_sp1_data.json     (for phenotype/species slugs)
+    networks/_comparisons/_work/_sec_header.html
+    networks/_comparisons/_work/_sec_canvas.js
+    networks/_comparisons/_work/_sec_dois.js
+    networks/_comparisons/_work/_sec_accuracy.html
+    networks/_comparisons/_work/_sec_differences.html
+    networks/_comparisons/_work/_sec_provenance.html
+    networks/_comparisons/_work/_sec_perturbations.html
+    networks/_comparisons/_work/_sec_sp_colors_css.html
+    networks/_comparisons/_work/_sec_sp1_net_header.html
+    networks/_comparisons/_work/_sec_sp2_net_header.html
+    networks/_comparisons/_work/_sec_footer.html
 
 Writes:
-    networks/{Trait}_comparison_{SP1_Slug}_{SP2_Slug}.html
+    networks/_comparisons/{Trait}_comparison_{SP1_Slug}_{SP2_Slug}.html
     (appends _v2, _v3, etc. if file already exists)
+
+Before writing, this script runs Agent/comparison/comparison_guard.py to confirm
+that every section belongs to THIS run and that the canvases follow the house
+style. Assembly is refused if a section file is left over from an earlier
+comparison, or if any DOI, node, test or accuracy figure in a section cannot be
+traced back to the two networks named on the command line. Use --force only
+when you have inspected a false positive yourself; the override is recorded in
+the output HTML.
 """
 
 import argparse
@@ -35,9 +43,13 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import comparison_guard  # noqa: E402
 
-DEFAULT_WORK_DIR = os.path.join('networks', '_comparison_work')
-TEMPLATE = os.path.join('networks', 'comparison_template.html')
+
+DEFAULT_WORK_DIR = os.path.join('networks', '_comparisons', '_work')
+TEMPLATE = os.path.join('networks', '_comparisons', 'comparison_template.html')
+OUTPUT_DIR = os.path.join('networks', '_comparisons')
 
 # Map each SLOT name → section file (relative to WORK_DIR)
 HTML_SLOTS = {
@@ -106,6 +118,23 @@ def pending_js(slot_name):
     return f'// SLOT:{slot_name} — PENDING'
 
 
+def check_guard(net1_path, net2_path, work_dir):
+    """Run the provenance/style guard. Returns True if it found blocking issues."""
+    manifest_path = os.path.join(work_dir, comparison_guard.MANIFEST)
+    if os.path.exists(manifest_path):
+        with open(manifest_path, encoding='utf-8') as f:
+            manifest = json.load(f)
+        for label, given, pinned in (('NET1', net1_path, manifest.get('net1')),
+                                     ('NET2', net2_path, manifest.get('net2'))):
+            if pinned and os.path.basename(given.rstrip('/')) != os.path.basename(
+                    pinned.rstrip('/')):
+                print(f'  BLOCKED  [RUN-MISMATCH] {label} is "{given}" but the scratch '
+                      f'directory is pinned to "{pinned}". These sections belong to a '
+                      f'different comparison.')
+                return True
+    return comparison_guard.verify(work_dir) != 0
+
+
 def derive_output_name(net1_path, net2_path, work_dir):
     """
     Derive output filename from sp1_data.json or from directory names.
@@ -136,14 +165,14 @@ def derive_output_name(net1_path, net2_path, work_dir):
             pass
 
     base = f'{trait_slug}_comparison_{sp1_slug}_{sp2_slug}'
-    out_path = os.path.join('networks', f'{base}.html')
+    out_path = os.path.join(OUTPUT_DIR, f'{base}.html')
 
     # No-overwrite: append _v2, _v3, ...
     if os.path.exists(out_path):
         v = 2
-        while os.path.exists(os.path.join('networks', f'{base}_v{v}.html')):
+        while os.path.exists(os.path.join(OUTPUT_DIR, f'{base}_v{v}.html')):
             v += 1
-        out_path = os.path.join('networks', f'{base}_v{v}.html')
+        out_path = os.path.join(OUTPUT_DIR, f'{base}_v{v}.html')
 
     return trait_slug, sp1_slug, sp2_slug, out_path
 
@@ -159,6 +188,12 @@ def main():
         default=DEFAULT_WORK_DIR,
         help=f'Scratch directory containing section files (default: {DEFAULT_WORK_DIR})',
     )
+    parser.add_argument(
+        '--force',
+        action='store_true',
+        help='Assemble despite guard violations. The overridden checks are '
+             'recorded in the output HTML.',
+    )
     args = parser.parse_args()
     net1_path = args.net1
     net2_path = args.net2
@@ -168,8 +203,25 @@ def main():
         print(f'ERROR: template not found: {TEMPLATE}', file=sys.stderr)
         sys.exit(1)
 
+    # ── Guard: does everything in the scratch dir belong to this run? ──────
+    print('Provenance and style guard:')
+    guard_failed = check_guard(net1_path, net2_path, work_dir)
+    if guard_failed and not args.force:
+        print('\nERROR: refusing to assemble — the sections above cannot be traced '
+              'to this run.\n'
+              '       Fix the flagged sections (or delete them and re-run the agent '
+              'that\n'
+              '       produces them), then build again. Never resolve this by copying '
+              'from\n'
+              '       an existing comparison report. Override with --force only after '
+              'you\n'
+              '       have confirmed a false positive yourself.', file=sys.stderr)
+        sys.exit(2)
+
     with open(TEMPLATE, encoding='utf-8') as f:
         html = f.read()
+
+    print('\nSlot assembly:')
 
     # Replace HTML slots
     for slot_name, filename in HTML_SLOTS.items():
@@ -191,13 +243,22 @@ def main():
             print(f'  OK:      {slot_name}')
         html = replace_js_slot(html, slot_name, content)
 
+    if guard_failed:
+        html = ('<!-- PROVENANCE GUARD OVERRIDDEN with --force. Sections in this '
+                'report failed a provenance or style check; see the build log. '
+                'Do not publish without resolving them. -->\n') + html
+
     # Determine output path
     trait_slug, sp1_slug, sp2_slug, out_path = derive_output_name(net1_path, net2_path, work_dir)
     print(f'\nWriting: {out_path}')
 
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write(html)
 
+    if guard_failed:
+        print('WARNING: written with --force despite guard violations; the output '
+              'is stamped accordingly.')
     print(f'Done. Open in browser: {out_path}')
     return out_path
 

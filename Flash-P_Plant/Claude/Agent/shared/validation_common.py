@@ -490,8 +490,8 @@ def measure_path_length(edges: List[Tuple[str, str]], perturbed_nodes: List[str]
 
 def calculate_metrics(
     results: List[TestResult],
-    n_nodes: int | None = None,
-    n_edges: int | None = None,
+    n_nodes: Optional[int] = None,
+    n_edges: Optional[int] = None,
 ) -> Dict[str, Any]:
     """
     Calculate comprehensive validation metrics from test results.

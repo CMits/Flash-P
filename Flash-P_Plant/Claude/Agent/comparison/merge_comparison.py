@@ -6,9 +6,9 @@ Replaces the Phase 2 LLM agent. All operations are pure set arithmetic on
 the two extractor JSON files; nothing is hallucinated.
 
 Usage:
-    python Agent/shared/merge_comparison.py [--work-dir DIR]
+    python Agent/comparison/merge_comparison.py [--work-dir DIR]
 
-Default work-dir: networks/_comparison_work
+Default work-dir: networks/_comparisons/_work
 
 Reads:  {work_dir}/_sp1_data.json
         {work_dir}/_sp2_data.json
@@ -21,7 +21,7 @@ import json
 import os
 import sys
 
-DEFAULT_WORK_DIR = os.path.join("networks", "_comparison_work")
+DEFAULT_WORK_DIR = os.path.join("networks", "_comparisons", "_work")
 
 # Canonical short forms for perturbation type.
 PT_ALIASES = {
@@ -46,6 +46,15 @@ DIR_ALIASES = {
     "lower":     "decreased",
     "up":        "increased",
     "down":      "decreased",
+    # Light short forms, as written by the PERTURBATION agent. These MUST be
+    # mapped: the report template keys its arrow rendering off the long form
+    # (dirSymbol() in comparison_template.html tests d==='increased' /
+    # 'decreased'), so an unmapped short code silently renders as "— no change"
+    # rather than ↑/↓.
+    "dn":        "decreased",
+    "nc":        "unchanged",
+    "inc":       "increased",
+    "dec":       "decreased",
 }
 
 
@@ -57,6 +66,30 @@ def norm_pt(v: str) -> str:
 def norm_dir(v: str) -> str:
     v = (v or "").strip().lower()
     return DIR_ALIASES.get(v, v)
+
+
+def unique_entry(p: dict, gene: str, pt_norm: str, ed_norm: str,
+                 failures: set) -> dict:
+    """
+    A species-unique test in the same normalised shape as a shared one.
+
+    The raw perturbation record carries the short direction codes and a pile of
+    fields the report never shows. Emitting it verbatim pushed `up`/`dn` into
+    the rendered table, where the template's arrow logic does not recognise
+    them — the same defect that DIR_ALIASES exists to prevent for shared tests.
+    """
+    ok = p["id"] not in failures
+    return {
+        "gene": gene,
+        "tid":  p["id"],
+        "pt":   pt_norm,
+        "exp":  ed_norm,
+        # As for shared tests: a pass means the model predicted the expected
+        # direction; a failure means we know it was wrong but not what it was.
+        "pred": ed_norm if ok else None,
+        "ok":   ok,
+        "d":    p.get("d"),
+    }
 
 
 def load_json(path: str) -> dict:
@@ -243,9 +276,11 @@ def main():
             if not m_ok and not c_ok:
                 shared_failures.append(entry)
         elif in_sp1:
-            sp1_unique_tests.append(sp1_pert_map[k])
+            sp1_unique_tests.append(unique_entry(sp1_pert_map[k], gene, pt_norm,
+                                                ed_norm, sp1_failures))
         else:
-            sp2_unique_tests.append(sp2_pert_map[k])
+            sp2_unique_tests.append(unique_entry(sp2_pert_map[k], gene, pt_norm,
+                                                 ed_norm, sp2_failures))
 
     # ------------------------------------------------------------------
     # DOI union (from edge provenance of both species)
