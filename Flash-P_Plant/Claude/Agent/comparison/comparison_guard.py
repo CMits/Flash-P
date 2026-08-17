@@ -228,8 +228,20 @@ def clear_scratch(work_dir, purge):
     rather than deleted — they are recoverable, and the archive sits outside the
     scratch directory so no section glob or agent input path reaches it. It is
     still another comparison's content: do not read from it.
+
+    `_prose_*` is cleared for the same reason as `_sec_*`. It was previously
+    left behind, which was the more dangerous leak of the two: a stale prose
+    file is not a visibly foreign section, it is a plausible sentence about the
+    wrong species that Phase 3b renders straight into the report if the agent
+    that owns it does not happen to rewrite it.
+
+    `_doi_meta.json` is scoped to this run's `doi_union`, so it goes too; it
+    costs nothing to rebuild from _doi_cache.json, which lives outside the
+    scratch directory and is deliberately kept — a DOI's title does not depend
+    on which two species are being compared.
     """
-    patterns = ("_sec_*", "_sp1_data.json", "_sp2_data.json",
+    patterns = ("_sec_*", "_prose_*", "_doi_meta.json",
+                "_sp1_data.json", "_sp2_data.json",
                 "_comparison_data.json", "_layout_audit.json", MANIFEST)
     found = []
     for pattern in patterns:
@@ -696,16 +708,95 @@ EMPTY_CELL_RE = re.compile(r"<td[^>]*>\s*</td>")
 NA_TEXT_RE = re.compile(r"<td[^>]*>\s*(N/A|n/a)\s*</td>")
 
 
+APPLIES_ROW_RE = re.compile(
+    r'<strong class="mod-name">(.*?)</strong>.*?'
+    r'<td class="tc">(.*?)</td>', re.S)
+TAG_RE = re.compile(r"<[^>]+>")
+APPLIES_CLASS_RE = re.compile(r'class="applies (applies-[\w-]+)"')
+
+
+def check_applies_to(sections, cmp_data, work_dir, rep):
+    """The 'Applies to' column is the one edge-source cell checkable against the data.
+
+    render_sections.py derives it, so a mismatch means the rendered rows were
+    hand-edited after the fact — which is exactly the failure this catches.
+    """
+    rows_html = sections.get("_sec_edge_source_rows.html")
+    prose_path = os.path.join(work_dir, "_prose_edge_sources.json")
+    if rows_html is None or not os.path.exists(prose_path):
+        return
+    try:
+        with open(prose_path, encoding="utf-8") as f:
+            modules = json.load(f).get("modules", [])
+    except json.JSONDecodeError as exc:
+        rep.fail("APPLIES-TO-MISMATCH",
+                 f"_prose_edge_sources.json is not valid JSON ({exc})")
+        return
+
+    def common(key):
+        sp = cmp_data.get(key, {})
+        return (sp.get("species_common") or sp.get("species_slug")
+                or (sp.get("species_scientific", "").split() or ["Species"])[0])
+
+    expected, unknown_nodes = {}, []
+    all_nodes = {n["id"] for k in ("sp1", "sp2")
+                 for n in cmp_data.get(k, {}).get("nodes", [])}
+    for mod in modules:
+        members = set(mod.get("nodes") or [])
+        unknown_nodes += [n for n in sorted(members) if n not in all_nodes]
+        hits = [k for k in ("sp1", "sp2")
+                if any(e.get("t") in members
+                       for e in cmp_data.get(k, {}).get("edges", []))]
+        if hits:
+            expected[(mod.get("name") or "").strip()] = (
+                "Both" if len(hits) == 2 else common(hits[0]),
+                "applies-shared" if len(hits) == 2 else f"applies-{hits[0]}")
+
+    bad = []
+    for name, cell in APPLIES_ROW_RE.findall(rows_html):
+        name = name.strip()
+        claimed = TAG_RE.sub("", cell).strip()
+        want = expected.get(name)
+        if want is None:
+            bad.append(f"row '{name}' has no module in _prose_edge_sources.json")
+            continue
+        if claimed != want[0]:
+            bad.append(f"row '{name}' claims '{claimed}' but its edges are in "
+                       f"'{want[0]}'")
+        # The species tint must name the same species as the text, or the colour
+        # tells the reader the opposite of the word next to it.
+        tint = APPLIES_CLASS_RE.search(cell)
+        if not tint:
+            bad.append(f"row '{name}' has no species tint on its 'Applies to' cell")
+        elif tint.group(1) != want[1]:
+            bad.append(f"row '{name}' is tinted '{tint.group(1)}' but reads "
+                       f"'{claimed}' ({want[1]})")
+    if bad:
+        rep.fail("APPLIES-TO-MISMATCH",
+                 "_sec_edge_source_rows.html: " + "; ".join(bad[:4])
+                 + ". 'Applies to' is derived from the two networks — re-run "
+                   "render_sections.py --stage prose rather than editing rows.")
+    else:
+        rep.passed("every 'Applies to' cell matches the module's edges")
+    if unknown_nodes:
+        rep.warning("UNKNOWN-MODULE-NODE",
+                    f"{len(unknown_nodes)} module node(s) exist in neither "
+                    f"network, e.g. {', '.join(unknown_nodes[:5])}")
+
+
 def check_table_formatting(sections, rep):
     hit_any = False
     for fname, text in sections.items():
-        if not fname.endswith(".html") or "<table" not in text:
+        # A section may ship rows only, with its <table>/<thead> pinned in the
+        # template (EDGE_SOURCE_ROWS). Gating on "<table>" alone would skip the
+        # cell-content checks for exactly those rows, so admit bare <tr> too.
+        if not fname.endswith(".html") or ("<table" not in text and "<tr" not in text):
             continue
         hit_any = True
 
         total = len(TABLE_OPEN_RE.findall(text))
         wrapped = len(TABLE_WRAPPED_RE.findall(text))
-        if wrapped < total:
+        if total and wrapped < total:
             rep.fail("TABLE-NOT-WRAPPED",
                      f"{fname} has {total} <table> but only {wrapped} wrapped in "
                      '<div class="table-wrap">. Every table needs the wrapper so it '
@@ -959,6 +1050,7 @@ def verify(work_dir, strict=False):
     check_shared_tests(sections, cmp_data, rep)
     check_direction_values(cmp_data, rep)
     check_accuracy_numbers(sections, cmp_data, rep)
+    check_applies_to(sections, cmp_data, work_dir, rep)
     check_table_formatting(sections, rep)
     check_css_classes(sections, rep)
     check_layout_overrides(sections, rep)

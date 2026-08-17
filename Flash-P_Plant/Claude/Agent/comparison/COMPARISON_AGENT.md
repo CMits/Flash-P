@@ -118,6 +118,7 @@ python Agent/comparison/comparison_guard.py verify
 | `FOREIGN-NODE` | a canvas node exists in neither network |
 | `FOREIGN-TEST` | `SHARED_TESTS` contains a perturbation outside the computed shared set |
 | `UNSOURCED-ACCURACY` | an accuracy percentage matches no validation result in this run |
+| `APPLIES-TO-MISMATCH` | an edge-sources row's *Applies to* disagrees with where that module's edges actually are, or names a module absent from `_prose_edge_sources.json` — the column is derived, so re-render rather than editing rows |
 | `TABLE-NOT-WRAPPED` | a `<table>` is missing its `<div class="table-wrap">` |
 | `TABLE-BARE-BADGE-TEXT` | a cell reads plain "Pass"/"Fail" instead of a `.badge` span |
 | `TABLE-BARE-DIRECTION-TEXT` | a cell holds the raw word `increased`/`decreased`/`unchanged` instead of an arrow |
@@ -150,6 +151,7 @@ Agent/
   comparison/
     COMPARISON_AGENT.md           ← this file
     comparison_guard.py           ← Phase 0 preflight + provenance/style verify
+    extract_network.py            ← Phase 1 deterministic per-species extraction
     merge_comparison.py           ← Phase 2 deterministic merge
     hierarchical_layout.py        ← Phase 2b deterministic canvas layout
     render_sections.py            ← Phase 2c deterministic section files
@@ -178,11 +180,15 @@ networks/
       _sec_dois.js                ← Phase 3b: DOI_DATA slot (generated)
       _prose_accuracy.json        ← Phase 3: accuracy notes (agent)
       _prose_header.json          ← Phase 3: subtitle + intro (agent)
-      _prose_perturbations.json   ← Phase 3: failure/panel notes (agent)
+      _prose_perturbations.json   ← Phase 3: callout + failure/panel notes (agent)
       _prose_dois.json            ← Phase 3: recalled citation metadata (agent)
+      _prose_edge_sources.json    ← Phase 3: pathway modules + basis (agent)
+      _prose_pert_sources.json    ← Phase 3: per-source-species rationale (agent)
+      _doi_meta.json              ← Phase 3a: citation metadata resolved from Crossref
       _sec_accuracy.html          ← Phase 3b: ACCURACY slot (generated)
       _sec_differences.html       ← Phase 3: DIFFERENCES slot
-      _sec_provenance.html        ← Phase 3: PROVENANCE slot
+      _sec_edge_source_rows.html  ← Phase 3b: EDGE_SOURCE_ROWS slot (generated)
+      _sec_provenance.html        ← Phase 3b: PROVENANCE slot (generated)
       _sec_perturbations.html     ← Phase 3b: PERTURBATIONS slot (generated)
       _sec_footer.html            ← Phase 2c: FOOTER slot (generated)
     _archive/                     ← created on demand by preflight; previous runs' scratch
@@ -200,7 +206,9 @@ resolver never mistakes it for a species network directory.
 python Agent/comparison/comparison_guard.py preflight <NET1> <NET2>
 ```
 
-Resolves both arguments to existing network directories, clears the scratch directory, confirms
+Resolves both arguments to existing network directories, clears the scratch directory (every
+`_sec_*`, `_prose_*` and derived data file from the previous pair — but not `_doi_cache.json`,
+which is species-independent), confirms
 both networks carry the required input files, records a read-only fingerprint of each, and pins
 the run. Nothing downstream is valid without it — the guard blocks assembly if the manifest is
 missing.
@@ -213,10 +221,15 @@ proceed with your best guess.
 
 ---
 
-## Phase 1 — Data extraction (two sub-agents run in parallel)
+## Phase 1 — Data extraction (Python script — no agent)
 
-Each extractor reads **only its own species' files** and writes a compact summary JSON.
-Do not read the other species' files.
+```bash
+python Agent/comparison/extract_network.py <NET1> <NET2>
+```
+
+Each species is extracted from **only its own files**. This is a pure data transform, so it is
+a script: the summaries feed every downstream set-difference and the `doi_species` map that the
+edge-sources table cites, and hand-extraction is where drift enters.
 
 ### Input files (per species, paths relative to `<NET>`)
 
@@ -251,11 +264,25 @@ data/curated_edges.json
     "rwr":       {"pct": 94.3, "correct": 50, "total": 53, "kappa": 0.88, "mcc": 0.89, "failures": ["T052","T027","T035"]},
     "best_method": "algebraic"
   },
+  "doi_species": {
+    "10.1104/pp.108.134783": ["Arabidopsis thaliana", "Pisum sativum"]
+  },
   "perturbations": [
     {"id": "T001", "g": "MAX3_CCD7", "pt": "ko", "ed": "increased", "ng": ["CCD7"], "cb": null, "rt": null, "d": "10.xxxx/..."}
   ]
 }
 ```
+
+**`doi_species`** is what makes the edge-sources table's *Evidence source species* column
+sourced rather than recalled. Edges carry only a DOI, but `perturbation_dataset.json` records
+both a `d` and an `sp` per test, so the study species is recoverable for any DOI that also
+backs a test — in practice most of them. It is **restricted to DOIs carried by an edge of
+`network.json`**, because the column describes edge evidence and a DOI on no edge would fail
+`UNSOURCED-DOI` anyway. DOIs with no species record are simply absent; the renderer shows an
+em dash rather than guessing.
+
+For the same reason a test's own `d` is nulled when that DOI is on no edge: REFINEMENT can drop
+an edge after Step 1, orphaning the citation of any test that shared its DOI.
 
 ### Normalization rules (CRITICAL)
 
@@ -411,8 +438,8 @@ To restyle every comparison report, change the constants at the top of
 python Agent/comparison/render_sections.py [--palette 0|1|2]
 ```
 
-Six section files are pure functions of `_comparison_data.json` and the template palette, so they
-are generated rather than written:
+Eleven section files are pure functions of `_comparison_data.json` and the template palette, so
+they are generated rather than written:
 
 | File | Content |
 |------|---------|
@@ -422,6 +449,11 @@ are generated rather than written:
 | `_sec_footer.html` | generated-by byline |
 | `_sec_sp_colors.js` | `SP*_HEX` / `SP*_LABEL` constants |
 | `_sec_sp_colors_css.html` | matching `:root` custom properties |
+| `_sec_intro_networks.html` | preamble for the network-diagram section |
+| `_sec_intro_accuracy.html` | preamble for the validation-accuracy section |
+| `_sec_intro_differences.html` | preamble for the structural-differences section |
+| `_sec_intro_provenance.html` | preamble for the evidence-provenance section |
+| `_sec_intro_perturbations.html` | preamble for the perturbation section |
 
 `--palette` picks one of the template's three built-in palettes (default 0), so the generated
 colours always match a palette the report's own switcher can render.
@@ -440,8 +472,8 @@ upstream data bug so the bug never surfaces.
 
 Each agent reads ONLY `_comparison_data.json`. **Four of the six agents no longer write HTML at
 all** — they write a small `_prose_*.json` file holding just the sentences they are qualified to
-write, and Phase 3b renders the markup around it. The two genuinely structural sections stay as
-hand-written HTML.
+write, and Phase 3b renders the markup around it. Provenance is now split: its edge-sources
+table is prose-backed, its perturbation tabs remain hand-written.
 
 | Agent | Writes | Kind |
 |-------|--------|------|
@@ -450,7 +482,7 @@ hand-written HTML.
 | Perturbations | `_prose_perturbations.json` | prose only |
 | DOI | `_prose_dois.json` | recalled citation metadata |
 | Differences | `_sec_differences.html` | full HTML fragment |
-| Provenance | `_sec_provenance.html` | full HTML fragment |
+| Provenance | `_prose_edge_sources.json` **and** `_prose_pert_sources.json` | prose only |
 
 **Never write a `_sec_*` file that Phase 2c or 3b generates.** It will be overwritten, and if the
 ordering ever changes it would silently disagree with the data it was derived from.
@@ -466,20 +498,21 @@ for this report — not that you should go and find it somewhere else.
 python Agent/comparison/render_sections.py --stage prose
 ```
 
-Renders the four sections whose skeleton is deterministic but which carry a prose insert. Run it
+Renders the six sections whose skeleton is deterministic but which carry a prose insert. Run it
 after the Phase 3 agents finish. Missing prose files are a warning, not an error — the section
 renders without that sentence, which is what crash recovery needs.
 
 | File | Skeleton from data | Prose from agent |
 |------|--------------------|------------------|
-| `_sec_accuracy.html` | both accuracy tables, ★ on best method | one `.acc-note` per species |
+| `_sec_accuracy.html` | both accuracy tables, ★ on every method tied for top accuracy | one `.acc-note` per species |
 | `_sec_header.html` | eyebrow, `<h1>`, both species stat cards | subtitle + intro paragraph |
-| `_sec_perturbations.html` | stat cards, legend, unique-test tables | failure explanations, panel notes |
+| `_sec_perturbations.html` | stat cards, shared-failure box shell, legend, unique-test tables | verdict callout, failure head lines + root causes, panel notes |
 | `_sec_dois.js` | `SP1_DOIS` / `SP2_DOIS` from edge provenance | `DOI_META` author/title/year |
+| `_sec_edge_source_rows.html` | *Applies to* + *Evidence source species*, per module | module name, interaction gloss, species gloss, basis |
+| `_sec_provenance.html` | species tabs, per-source-species dropdowns with counts, type key, test tables, citations | one rationale paragraph per source species |
 
-With Phase 2b's canvas, that is **11 of the 13 section files script-generated**. Only
-`_sec_differences.html` and `_sec_provenance.html` are hand-written, and both are genuine
-comparative biology.
+With Phase 2b's canvas, that is **18 of the 19 section files script-generated**. Only
+`_sec_differences.html` is hand-written, and it is genuine comparative biology.
 
 ### Prose file schemas
 
@@ -492,7 +525,12 @@ comparative biology.
 { "sp1_note": "All three methods converge…", "sp2_note": "ODE and RWR outperform…" }
 
 // _prose_perturbations.json
-{ "failures": { "T007": "why this test fails in both species" },
+{ "callout": { "lead": "the one-sentence verdict on the shared tests",
+               "body": "2–4 sentences of evidence for it" },
+  "failures": { "T007": { "title": "SMXL6/7/8 triple knockout",
+                          "expected": "&uarr; branching",
+                          "predicted": "Both networks predict &darr;.",
+                          "root_cause": "why, and what it would break to fix" } },
   "sp1_note": "note under species 1's unique-test panel",
   "sp2_note": "note under species 2's unique-test panel" }
 
@@ -501,6 +539,23 @@ comparative biology.
 { "10.1104/pp.108.134783": { "au": "Brewer, Dun, Ferguson et al.",
                              "ti": "Strigolactone Acts Downstream of Auxin…",
                              "yr": 2009 } }
+
+// _prose_pert_sources.json — scientific name → why evidence from that organism
+// applies here. Plain text, escaped on render (no inline HTML). One key per
+// source species in either tab; omitted species render without a description.
+{ "Arabidopsis thaliana": "Arabidopsis is the genetic model for angiosperm molecular biology. All branching-pathway genes tested here (MAX1–4, BRC1, SMXL6/7/8, HB21/40/53, NCED3) have confirmed orthologs in mango; KO and OE phenotypes are directionally conserved and reproduced at 96 % ODE accuracy.",
+  "Mangifera indica": "Direct in-species evidence — the only tests performed in mango itself." }
+
+// _prose_edge_sources.json — one entry per pathway module, in the order they
+// should appear as rows. `nodes` is the only field the renderer computes from;
+// everything else is your prose. Do NOT write an "applies to" field: it is
+// derived, and a hand-written one is blocked by APPLIES-TO-MISMATCH.
+{ "modules": [
+    { "name":  "Strigolactone biosynthesis and perception",
+      "nodes": ["D27","CCD7","CCD8","MAX1","LBO","Strigolactone","D14","MAX2","SMXL7"],
+      "gloss": "SL biosynthesis: Auxin→D27/CCD7/CCD8→MAX1→LBO→SL; perception: SL→D14→MAX2⊣SMXL7⊣BRC1",
+      "species_gloss": { "Arabidopsis thaliana": "max1–max4 mutant series defining the pathway" },
+      "basis": "Why this evidence was treated as applicable to the species it is applied to." } ] }
 ```
 
 Prose strings are inserted as HTML, so inline markup works — but every CSS class you use must
@@ -529,11 +584,12 @@ right by hand.
 | Headline metric | `<span class="pct sp1-val">96.2%</span>` (or `sp2-val`) — bold, species-tinted | Plain unstyled `96.2%` |
 | Secondary/count values | `<td class="dim">51/53</td>` | Full-weight text competing with the headline metric |
 | Method/label column | `<td class="method-col">Algebraic</td>` (italic) | An unstyled label column |
-| Best-performing row(s) | Append `★` to the label text: `RWR ★` | A separate "best?" column or a badge |
+| Best-performing row(s) | Append `★` to the label text: `RWR ★`. On a tie for the highest accuracy, **every** tied method is starred | A separate "best?" column or a badge; starring only one of several tied methods |
 | Pass / fail / limited result | `<span class="badge badge-pass">Pass</span>` (`badge-fail`, `badge-limit`) | Bare cell text `Pass` / `Fail` |
 | Direction of change | `<span class="direction-up">↑</span>` / `direction-dn">↓` / `direction-nc">— no change` | The literal words `increased` / `decreased` / `unchanged` in a cell |
 | Correct/incorrect prediction | `<span class="match-y">✓</span>` / `<span class="match-n">✗</span>` | Colored plain text, or the words `correct`/`incorrect` |
 | Species-only badge | `badge-sp1` / `badge-sp2`; shared uses `badge-shared` | An ad hoc color not tied to a species class |
+| Species classification in a cell | `<span class="applies applies-sp1\|applies-sp2\|applies-shared">` — bold, in that species' colour, `applies-shared` for "Both" | Plain text, or a tint naming a different species from the word it labels |
 | Centered column | `<td class="tc">` | Inline `style="text-align:center"` |
 | Numeric alignment | Nothing extra — `table { font-variant-numeric: tabular-nums }` is global | Per-cell `font-variant-numeric` overrides |
 | Inline styling | Only for a one-off accent with no existing class (e.g. `style="color:var(--shared)"`) | Repeating a font-size or color a table class already sets |
@@ -565,6 +621,18 @@ itself, not only on its header strip:
 The modifier goes on **both** `.unique-panel` and `.unique-panel-head` — the first gives the card
 its species border, the second its tinted header. A panel with the modifier only on the header
 reads as a neutral grey card in a document where every other species element is coloured.
+
+**Species text colour comes from `--sp1-dk` / `--sp2-dk` / `--shared-dk`, never `--sp1` / `--sp2`
+/ `--shared`.** The `-dk` tokens are the *ink* role — dark on a light ground, light on a dark one
+— and are redeclared in `@media (prefers-color-scheme: dark)`, `:root[data-theme="dark"]` and
+`:root[data-theme="light"]`, plus the generated `SP_COLORS_CSS` block and `applyPaletteVars()`.
+The base `--sp*` tokens are a single fixed hue meant for borders, canvas accents and fills; used
+as text they land around 3–4:1 and dip below 3:1 on some palettes.
+
+Any new dark-ground value has to be added in **all five** places — the two dark CSS blocks, the
+`:root[data-theme="light"]` block that restores the light ink, `render_sp_colors_css()` and the
+`PALETTES` array feeding `applyPaletteVars()`. Missing the last one is silent: the switcher writes
+an inline custom property, which outranks every stylesheet rule.
 
 ### `.diff-grid` column widths are pinned
 
@@ -658,8 +726,17 @@ Writes `_prose_dois.json` — citation metadata only.
 }
 ```
 
-For each DOI in `_comparison_data.doi_union`, supply author, title and year **only if you
-confidently recall the paper**. Omit any DOI you do not recognise — Phase 3b fills it in as a
+**Run `python Agent/comparison/fetch_doi_meta.py` first (Phase 3a).** It resolves every DOI in
+`doi_union` against Crossref and DataCite, which typically covers 100 % of them with
+authoritative metadata — looked up, not remembered. Phase 3b prefers those entries over yours,
+so your job is only the remainder: the DOIs the script reports as UNRESOLVED.
+
+For each of those, supply author, title and year **only if you confidently recall the paper**.
+A DOI with neither a resolved nor a recalled entry renders as a bare link, which is a correct
+statement that the metadata is unknown.
+
+Resolution is also a correctness check, not just coverage: on one run the recalled entry for
+`10.1038/nature07271` was the wrong 2008 Nature branching paper, and Crossref corrected it. Omit any DOI you do not recognise — Phase 3b fills it in as a
 blank entry automatically. Do not fabricate, and do not guess a year to look complete: a blank
 entry is a correct statement that the metadata is unknown.
 
@@ -683,6 +760,12 @@ Writes `_prose_accuracy.json` — one interpretive note per species.
 Both accuracy tables — every percentage, ratio, κ, MCC and failure list, the `★` on the best
 method, and an em dash wherever a metric was not computed — are rendered from
 `_comparison_data.sp{1,2}.accuracy` in Phase 3b. Omit a key for no note.
+
+The `★` marks the top of the **Accuracy** column, so where two or three methods share the highest
+accuracy each of them is starred — ties are common and a single star would misreport them as a
+clear win. `accuracy.best_method` is a different thing: it breaks the tie (accuracy → κ → MCC) to
+name one method for the prose and the header stat card. If your note calls one method "best" while
+several rows carry a star, say what separates them (usually κ or MCC) rather than ignoring the tie.
 
 Write about what the numbers *mean*: whether the methods agree, whether one is clearly better and
 on which metric, whether a high accuracy is undercut by a low MCC. Do not restate the table.
@@ -750,27 +833,76 @@ the template's job, not this section's — however long the conserved-node descr
 
 ### Provenance agent (sonnet)
 
-Writes `_sec_provenance.html`. Valid HTML fragment only.
+Writes **two prose files and no HTML**: `_prose_edge_sources.json` (the edge-sources table)
+and `_prose_pert_sources.json` (the perturbation-source dropdowns).
 
-Two subsections: edge sources and perturbation test sources.
+**Edge sources** (`#sub-edge-sources`) — **do not write HTML for this table.** Its heading, the
+`<table>`, and its four column headings —
+`Key interactions / Pathway module | Evidence source species | Applies to | Basis for applicability`
+— are pinned skeleton in `comparison_template.html`, identical in every report. You supply
+`_prose_edge_sources.json`; Phase 3b renders the rows into the `EDGE_SOURCE_ROWS` slot.
 
-Both tables follow the [table formatting contract](#table-formatting-contract) above.
+Per module you write `name`, `nodes`, `gloss`, `species_gloss` and `basis`. The renderer derives
+the rest.
 
-**Edge sources** (`#sub-edge-sources`): A summary paragraph and a `.source-table` (wrapped in
-`.table-wrap`) listing pathway modules (SL cascade, CK relay, ABA arm, GA/DELLA, age pathway,
-meristem module, etc.) with columns: Module | SP1 edges | SP2 edges | Shared DOIs | Notes.
-Numeric edge counts get `.num`; a centered "applies to both / SP1 only / SP2 only" cell gets
-`.tc`; no shared DOIs is an em dash via `.dash`, never a blank cell.
+**`name` is plain text — no HTML entities.** `gloss`, `species_gloss` and `basis` are inserted as
+markup and take entities freely, but `name` is escaped on render and then matched back against
+this file to derive *Applies to*. An entity there renders as literal `&amp;ndash;` and fails
+`APPLIES-TO-MISMATCH`. Write the character itself (`–`, `—`) instead.
 
-**Perturbation sources** (`#sub-pert-sources`): Two tab panes (SP1 / SP2) wrapped in a
-`.tab-group`. Each pane contains expandable `<details>` blocks (one per biological module)
-with a `.sp-test-table` (wrapped in `.table-wrap`) whose rows show gene, perturbation type,
-expected direction (`.direction-up`/`.direction-dn`/`.direction-nc`, never the raw word), and DOI
-citation metadata. No citation found is `.sp-cite-none`, not a blank cell.
+**Give species-specific evidence its own module.** A module whose nodes are all shared renders as
+*Applies to: Both*, and a species-unique node buried inside such a module disappears into it —
+which loses the most informative rows the table has. Every edge into a node that exists in only
+one network belongs to that species alone, so those nodes can always be split into a module of
+their own, and that module then renders as a species-specific row. `render_sections.py` warns
+whenever a `Both` module still contains a species-unique node; treat that warning as a defect to
+fix, not as advice. Splitting also exposes the case worth seeing most: a module that *applies to*
+one species while its *evidence source species* is a model organism.
 
-Use the DOI metadata from `_comparison_data.sp1.edges` / `_comparison_data.sp2.edges` (the `d`
-field). For citation display use the `DOI_META` structure that will be filled by the DOI agent
-— write the HTML using DOI strings, not hardcoded author/year (the JS will populate tooltips).
+Species names in the *Evidence source species* column are set in bold italic automatically
+(`.ev-sp`) — do not add markup around them in `species_gloss`, which supplies only the
+parenthetical after each name.
+
+
+| Column | Source |
+|--------|--------|
+| Key interactions / Pathway module | your `name` in bold (`.mod-name`) over your `gloss` (`.mod-desc`) |
+| Evidence source species | **derived** from `doi_species` for the module's edges, ordered by how many edges each species backs; your `species_gloss` supplies each parenthetical |
+| Applies to | **derived** — `Both`, or the one species whose edges match. Rendered bold in that species' colour (`applies-sp1` / `applies-sp2` / `applies-shared`), which follows the report's palette switcher. Never write it |
+| Basis for applicability | your `basis`, verbatim |
+
+**Edge→module attribution:** an edge belongs to a module when its **target** is one of the
+module's `nodes`. Boundary edges therefore attach to the module they feed (`Auxin→D27` counts as
+SL biosynthesis). Aim to cover every target node in both networks — the renderer warns about any
+edge belonging to no module, and about `nodes` entries present in neither network.
+
+Write `basis` as the actual reasoning for cross-species transfer — orthology, a complementation
+result, a direct experiment in that species — and say so plainly when a module is applied on
+weaker grounds, or is absent from one network as a coverage gap rather than a biological
+difference. That sentence is the point of the section.
+
+**Perturbation sources** (`#sub-pert-sources`) — **do not write HTML for this section either.**
+Phase 3b renders the whole thing: the two species tabs, one `<details>` dropdown per **source
+species** ordered by test count, the count badge, the fixed perturbation-type key, and the
+`ID | Gene / Treatment | Type | Expected | Citation` table. Every value comes from
+`_comparison_data.sp{1,2}.perturbations`, whose `sp` field records the organism each test was
+actually performed in; citations are built from `_prose_dois.json`.
+
+You supply `_prose_pert_sources.json`: a flat map of **scientific name → one paragraph**,
+rendered as the `.sp-rationale` line at the top of that species' dropdown.
+
+Keys must match the `sp` values exactly (`Arabidopsis thaliana`, `Malus domestica`, `Populus`,
+`Pisum sativum`, `Oryza sativa`, …) — the renderer warns for any source species you leave out
+and renders that dropdown without a description rather than inventing one. Cover every species
+that appears in either tab; run Phase 3b once to see the list if you are unsure.
+
+The paragraph answers one question: **why does evidence measured in this organism apply to the
+species this network is about?** Name the actual grounds — confirmed orthologs, a
+complementation result, a direct measurement in the target species, a conserved mutant
+phenotype — and give the accuracy the model reaches on those tests where it is informative. Say
+plainly when the transfer rests on weaker grounds, and mark a species that supplies direct
+in-species evidence as such: for most networks that is the smallest group and the most
+important one.
 
 ---
 
@@ -780,23 +912,61 @@ Writes `_prose_perturbations.json` — explanations only.
 
 ```json
 {
+  "callout": {
+    "lead": "No shared perturbation produced a different prediction between the two networks.",
+    "body": "Despite seven structural differences, all 47 tests that appear in both datasets yield identical ODE predictions in both species models. This indicates the conserved core cascade (SL/BRC1/CK/ABA/GA) is the dominant driver of branching predictions — the species-specific wiring creates distinct physiological nuance without altering the core logic's response to canonical perturbations."
+  },
   "failures": {
-    "T007": "SMXL6/7/8 triple knockout; expected no change but the model predicts increased outgrowth.",
-    "T027": "GR24 applied to a d14 background; both models fail to capture receptor-dependent rescue."
+    "T007": {
+      "title": "SMXL6/7/8 triple knockout",
+      "expected": "&uarr; branching",
+      "predicted": "Both networks predict &darr;.",
+      "root_cause": "Topology paradox. SMXL7&rarr;BRC1 is encoded as &ndash;1 (SMXL7 inhibits BRC1). Triple KO removes this inhibition &rarr; BRC1 rises &rarr; outgrowth falls (predicted &darr;). Correcting the sign would break T033 (SL-resistant SMXL7 GOF, expected &uarr;). Framework limitation: this dual role of SMXL7 cannot be resolved within a single signed-edge model."
+    },
+    "T027": {
+      "title": "GR24 treatment on <em>d14</em> receptor mutant",
+      "expected": "no change",
+      "predicted": "Both networks predict &darr;.",
+      "root_cause": "Exogenous SL supply (GR24) cannot be gated by D14 receptor status in FLASH-P v1.0 — the model routes GR24 through D14&rarr;MAX2 regardless of KO status. Framework limitation: requires conditional receptor-gating logic not supported in this pipeline version."
+    }
   },
   "sp1_note": "These tests are specific to the mango MADS-box dormancy module.",
   "sp2_note": "These validate macadamia-specific modules: TIE1, PIF4 and SMXL7 overexpression."
 }
 ```
 
-`failures` is keyed by shared-failure test ID (or gene name) — one line saying *why* the test
-fails in both species. `sp1_note` / `sp2_note` sit under each species' unique-test panel and say
-what that set of tests establishes. Omit any key you have nothing useful to say about.
+**`callout`** is the reader's takeaway from the whole section, rendered as the `.pert-callout`
+strip directly under the stat cards. `lead` is the claim, in one sentence, and gets the shared
+colour; `body` is the evidence for it in 2–4 sentences. Read the counts off the merge before
+writing it: whether shared predictions agree, what that says about the conserved core versus the
+species-specific wiring, and — when divergent tests exist — which edges cause them. Do not
+restate the numbers on the cards; say what they mean. A plain string is accepted and renders as
+body text with no lead.
+
+**`failures`** is keyed by shared-failure test ID (or gene name), one entry per row of the
+`.fail-box`. Each entry answers *what was tested*, *what the models said*, and *why*:
+
+| Field | Content |
+|-------|---------|
+| `title` | what was perturbed, in words — `SMXL6/7/8 triple knockout`, not `SMXL678` |
+| `expected` | the published outcome (`&uarr; branching`, `no change`); omit to fall back to the merge's expected direction |
+| `predicted` | what both models said instead — the merge only knows both were wrong, not what they answered |
+| `root_cause` | the mechanism, and what fixing it would break; name it a framework limitation when it is one |
+
+A plain string is still accepted for a failure and is treated as `root_cause` alone. Omit any
+key you have nothing useful to say about — but a shared failure with no entry renders as a bare
+gene name with no explanation, which is the one thing the box exists to avoid.
+
+`sp1_note` / `sp2_note` sit under each species' unique-test panel and say what that set of tests
+establishes.
+
+Inline HTML (`<em>`, `<strong>`, `<code>`, entities) is allowed in every field above; it is
+inserted unescaped, as in the header intro.
 
 Everything structural is rendered in Phase 3b from the merge: the six `.pert-stat-card` counts,
-the `.fail-box` rows, the `.pt-legend` (limited to the perturbation codes this pair actually
-uses), the shared-test table shell that `SHARED_TESTS` populates, and both unique-test tables
-with their arrows and pass/fail badges.
+the `.fail-box` title and row scaffolding, the `.pt-legend` (limited to the perturbation codes
+this pair actually uses), the shared-test table shell that `SHARED_TESTS` populates, and both
+unique-test tables with their arrows and pass/fail badges.
 
 ---
 
@@ -856,6 +1026,8 @@ Before reporting success to the user:
 - [ ] The four `_prose_*.json` files exist (a missing one only warns, but drops its prose)
 - [ ] Shared-test arrows render as ↑/↓, not "—" (`UNNORMALISED-DIRECTION` clean)
 - [ ] `_prose_dois.json` omits DOIs you could not recall rather than guessing metadata
+- [ ] `_prose_pert_sources.json` has a key for every source species in either tab, and each
+      paragraph states the actual grounds for transferring that organism's evidence
 
 **Report**
 - [ ] `SP1_ONLY` / `SP2_ONLY` and the edge-only sets match the Phase 2 set-diff

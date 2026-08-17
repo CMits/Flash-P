@@ -283,12 +283,16 @@ def main():
                                                  ed_norm, sp2_failures))
 
     # ------------------------------------------------------------------
-    # DOI union (from edge provenance of both species)
+    # DOI union — every DOI this run's own inputs cite, from edge provenance
+    # AND from the perturbation records. The guard uses it as the allow-list
+    # for citations, so a paper backing a test but no surviving edge still
+    # counts as sourced; anything outside it came from another report or recall.
     # ------------------------------------------------------------------
-    doi_union = sorted(
-        {e["d"] for e in sp1.get("edges", []) if e.get("d")}
-        | {e["d"] for e in sp2.get("edges", []) if e.get("d")}
-    )
+    def dois_of(sp):
+        return ({e["d"] for e in sp.get("edges", []) if e.get("d")}
+                | {p["d"] for p in sp.get("perturbations", []) if p.get("d")})
+
+    doi_union = sorted(dois_of(sp1) | dois_of(sp2))
 
     # ------------------------------------------------------------------
     # Write output

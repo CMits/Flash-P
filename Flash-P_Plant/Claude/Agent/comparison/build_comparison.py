@@ -57,8 +57,17 @@ HTML_SLOTS = {
     'HEADER_CONTENT':   '_sec_header.html',
     'SP1_NET_HEADER':   '_sec_sp1_net_header.html',
     'SP2_NET_HEADER':   '_sec_sp2_net_header.html',
+    # One preamble paragraph per section, saying what the section contains and
+    # how it was derived. Generated from the merge — see render_section_intros.
+    'INTRO_NETWORKS':      '_sec_intro_networks.html',
+    'INTRO_ACCURACY':      '_sec_intro_accuracy.html',
+    'INTRO_DIFFERENCES':   '_sec_intro_differences.html',
+    'INTRO_PROVENANCE':    '_sec_intro_provenance.html',
+    'INTRO_PERTURBATIONS': '_sec_intro_perturbations.html',
     'ACCURACY':         '_sec_accuracy.html',
     'DIFFERENCES':      '_sec_differences.html',
+    # Rows only — the edge-sources <table>/<thead> are pinned in the template.
+    'EDGE_SOURCE_ROWS': '_sec_edge_source_rows.html',
     'PROVENANCE':       '_sec_provenance.html',
     'PERTURBATIONS':    '_sec_perturbations.html',
     'FOOTER':           '_sec_footer.html',
@@ -89,7 +98,12 @@ def replace_html_slot(html, slot_name, content):
         re.DOTALL
     )
     replacement = f'{start_tag}\n{content}\n{end_tag}'
-    result, n = pattern.subn(replacement, html)
+    # Substitute via a function so the section is inserted LITERALLY. Passing it
+    # as a replacement string makes re interpret backslash sequences inside it:
+    # a `\u` escape in a JSON dump of an accented author name raised
+    # "bad escape \u" and aborted assembly, and a `\g` would have silently
+    # rewritten the section.
+    result, n = pattern.subn(lambda _m: replacement, html)
     if n == 0:
         print(f'  WARNING: SLOT {slot_name} not found in template', file=sys.stderr)
     return result
@@ -104,7 +118,7 @@ def replace_js_slot(html, slot_name, content):
         re.DOTALL
     )
     replacement = f'{start_tag}\n{content}\n{end_tag}'
-    result, n = pattern.subn(replacement, html)
+    result, n = pattern.subn(lambda _m: replacement, html)   # literal — see above
     if n == 0:
         print(f'  WARNING: JS SLOT {slot_name} not found in template', file=sys.stderr)
     return result
