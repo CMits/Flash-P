@@ -148,6 +148,7 @@ available for this report — not that you should go and find it somewhere else.
 | `_prose_dois.json` | only DOIs Phase 3a reported UNRESOLVED and you confidently recall; `{}` is correct when it resolved everything |
 | `_prose_pert_sources.json` | scientific name → why that organism's evidence applies here; one key per source species in either tab |
 | `_prose_edge_sources.json` | pathway modules: `name`, `nodes`, `gloss`, `species_gloss`, `basis` |
+| `_prose_rewiring.json` | rewiring cards: one group per biological difference, `edges` as `"source||target"` keys |
 | `_sec_differences.html` | the only hand-written HTML in the report |
 
 Two traps worth naming:
@@ -161,6 +162,17 @@ Two traps worth naming:
   `render_sections.py` warns when a `Both` module still contains one — treat it as a defect.
 - **Never write a `_sec_*` file that Phase 2c or 3b generates.** It will be overwritten, and if
   the ordering ever changes it would silently disagree with the data it came from.
+- **`_sec_differences.html` must name every node, in its own column** — all of `shared_nodes`,
+  `sp1_only_nodes` and `sp2_only_nodes`. Group conserved nodes into themed `.diff-item` rows
+  (one per pathway module) rather than dropping the ones that are not hubs; the guard blocks a
+  partial grid with `DIFF-NODE-MISSING`. A reader cannot distinguish a node omitted for brevity
+  from one the networks disagree on, so partial coverage misreports the comparison.
+- **The rewiring cards are generated, not hand-written.** Put one group per *biological
+  difference* in `_prose_rewiring.json` — several edges usually tell one story — and let Phase 3b
+  derive the card number, the species accent (`both-diff` when a group spans both networks) and
+  the `<code>` edge list with each edge's sign. Every rewiring event must be claimed by exactly
+  one group; the guard blocks otherwise with `REWIRING-UNCOVERED`. Do not write `.diff-card`
+  markup into `_sec_differences.html`.
 
 ## Phase 3b — render prose-backed sections
 
@@ -169,11 +181,11 @@ python Agent/comparison/render_sections.py --stage prose
 ```
 
 Emits `_sec_accuracy.html`, `_sec_header.html`, `_sec_perturbations.html`, `_sec_dois.js`,
-`_sec_provenance.html` and `_sec_edge_source_rows.html`. A missing prose file only warns — the
+`_sec_provenance.html`, `_sec_edge_source_rows.html` and `_sec_rewiring.html`. A missing prose file only warns — the
 section renders without that sentence. Read its warnings: it reports edges belonging to no
 module, and source species with no rationale.
 
-**18 of the 19 section files are script-generated.** Retyping derivable content is where this
+**19 of the 20 section files are script-generated.** Retyping derivable content is where this
 pipeline's real defects have come from.
 
 ## Phase 4 — assembly

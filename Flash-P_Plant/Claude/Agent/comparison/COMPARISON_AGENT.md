@@ -119,6 +119,9 @@ python Agent/comparison/comparison_guard.py verify
 | `FOREIGN-TEST` | `SHARED_TESTS` contains a perturbation outside the computed shared set |
 | `UNSOURCED-ACCURACY` | an accuracy percentage matches no validation result in this run |
 | `APPLIES-TO-MISMATCH` | an edge-sources row's *Applies to* disagrees with where that module's edges actually are, or names a module absent from `_prose_edge_sources.json` — the column is derived, so re-render rather than editing rows |
+| `DIFF-NODE-MISSING` | a conserved or species-unique node is not named in its own `.diff-col` of the structural-differences grid |
+| `DIFF-GRID-SHAPE` | `_sec_differences.html` does not carry all three `.diff-col` children |
+| `REWIRING-UNCOVERED` | a rewiring event is in no group, in two groups, or a group names an edge that is not a rewiring event |
 | `TABLE-NOT-WRAPPED` | a `<table>` is missing its `<div class="table-wrap">` |
 | `TABLE-BARE-BADGE-TEXT` | a cell reads plain "Pass"/"Fail" instead of a `.badge` span |
 | `TABLE-BARE-DIRECTION-TEXT` | a cell holds the raw word `increased`/`decreased`/`unchanged` instead of an arrow |
@@ -186,7 +189,9 @@ networks/
       _prose_pert_sources.json    ← Phase 3: per-source-species rationale (agent)
       _doi_meta.json              ← Phase 3a: citation metadata resolved from Crossref
       _sec_accuracy.html          ← Phase 3b: ACCURACY slot (generated)
-      _sec_differences.html       ← Phase 3: DIFFERENCES slot
+      _sec_differences.html       ← Phase 3: DIFFERENCES slot (the only hand-written one)
+      _prose_rewiring.json        ← Phase 3: rewiring card groups (agent)
+      _sec_rewiring.html          ← Phase 3b: REWIRING slot (generated)
       _sec_edge_source_rows.html  ← Phase 3b: EDGE_SOURCE_ROWS slot (generated)
       _sec_provenance.html        ← Phase 3b: PROVENANCE slot (generated)
       _sec_perturbations.html     ← Phase 3b: PERTURBATIONS slot (generated)
@@ -481,7 +486,7 @@ table is prose-backed, its perturbation tabs remain hand-written.
 | Accuracy | `_prose_accuracy.json` | prose only |
 | Perturbations | `_prose_perturbations.json` | prose only |
 | DOI | `_prose_dois.json` | recalled citation metadata |
-| Differences | `_sec_differences.html` | full HTML fragment |
+| Differences | `_sec_differences.html` **and** `_prose_rewiring.json` | HTML fragment + prose |
 | Provenance | `_prose_edge_sources.json` **and** `_prose_pert_sources.json` | prose only |
 
 **Never write a `_sec_*` file that Phase 2c or 3b generates.** It will be overwritten, and if the
@@ -509,9 +514,10 @@ renders without that sentence, which is what crash recovery needs.
 | `_sec_perturbations.html` | stat cards, shared-failure box shell, legend, unique-test tables | verdict callout, failure head lines + root causes, panel notes |
 | `_sec_dois.js` | `SP1_DOIS` / `SP2_DOIS` from edge provenance | `DOI_META` author/title/year |
 | `_sec_edge_source_rows.html` | *Applies to* + *Evidence source species*, per module | module name, interaction gloss, species gloss, basis |
+| `_sec_rewiring.html` | card number, species accent, and each edge as a `<code>` span with its sign's arrow | one title + explanation per group |
 | `_sec_provenance.html` | species tabs, per-source-species dropdowns with counts, type key, test tables, citations | one rationale paragraph per source species |
 
-With Phase 2b's canvas, that is **18 of the 19 section files script-generated**. Only
+With Phase 2b's canvas, that is **19 of the 20 section files script-generated**. Only
 `_sec_differences.html` is hand-written, and it is genuine comparative biology.
 
 ### Prose file schemas
@@ -545,6 +551,15 @@ With Phase 2b's canvas, that is **18 of the 19 section files script-generated**.
 // source species in either tab; omitted species render without a description.
 { "Arabidopsis thaliana": "Arabidopsis is the genetic model for angiosperm molecular biology. All branching-pathway genes tested here (MAX1–4, BRC1, SMXL6/7/8, HB21/40/53, NCED3) have confirmed orthologs in mango; KO and OE phenotypes are directionally conserved and reproduced at 96 % ODE accuracy.",
   "Mangifera indica": "Direct in-species evidence — the only tests performed in mango itself." }
+
+// _prose_rewiring.json — one group per biological difference, in the order the
+// cards should appear. `edges` are rewiring-event keys ("source||target"); every
+// event must be claimed by exactly one group. Card number, species accent and the
+// <code> edge list are derived — do not write them.
+{ "groups": [
+    { "title": "Cytokinin reaches the meristem by different routes",
+      "edges": ["Cytokinin||WUS", "ARR_B||WUS"],
+      "body": "What the difference means. Inline <em>/<strong> allowed." } ] }
 
 // _prose_edge_sources.json — one entry per pathway module, in the order they
 // should appear as rows. `nodes` is the only field the renderer computes from;
@@ -774,13 +789,30 @@ on which metric, whether a high accuracy is undercut by a low MCC. Do not restat
 
 ### Differences agent (sonnet)
 
-Writes `_sec_differences.html`. Valid HTML fragment only.
+Writes `_sec_differences.html` (the diff-grid, hand-written HTML) and `_prose_rewiring.json`
+(the rewiring cards, prose only — the markup is generated in Phase 3b).
 
 Emit the `.diff-grid` with exactly three `.diff-col` children in the order
 `sp1-col`, `shared-col`, `sp2-col` — the pinned `1fr 1.563fr 1fr` ratio assumes that shape. Do
 not add a fourth column, reorder them, or set `grid-template-columns` inline; see
 [Species colouring and pinned layout](#species-colouring-and-pinned-layout). Column widths are
 the template's job, not this section's — however long the conserved-node descriptions run.
+
+**Every node must appear in its own column** — all of `shared_nodes` in `shared-col`, all of
+`sp1_only_nodes` in `sp1-col`, all of `sp2_only_nodes` in `sp2-col`. The guard enforces this
+(`DIFF-NODE-MISSING`), and a node named only in a rewiring card below the grid does not count.
+
+This is the section's whole job. A reader scanning the conserved column cannot tell a node
+that was left out for brevity from one the two networks actually disagree on, so partial
+coverage does not merely lose detail — it misreports the comparison. "Key hubs only" was the
+earlier instruction here and it produced exactly that: a conserved column naming 16 of 46
+nodes, in a section whose headline claim is that 46 are shared.
+
+Unique nodes get **one `.diff-item` each** — there are rarely more than a handful and each one
+is a substantive finding. Conserved nodes are usually too many to list individually, so group
+them into themed `.diff-item` rows — one per pathway module, naming every member in the
+`<strong>` and explaining the module's role in the `<span>`. Ten to twelve groups covers a
+typical trait. Grouping is a presentation choice; omission is not available.
 
 **Three-column diff-grid** showing unique/shared nodes:
 
@@ -801,33 +833,60 @@ the template's job, not this section's — however long the conserved-node descr
   </div>
   <div class="diff-col shared-col">
     <div class="diff-col-head">Conserved nodes ({N})</div>
-    <!-- summary only; list key hubs -->
+    <!-- themed groups covering EVERY shared node — no node may be omitted -->
     <div class="diff-item">
       <div class="dot dot-shared"></div>
-      <div class="dl"><strong>BRC1, Strigolactone, Cytokinin</strong><span>Core signalling hubs present in both networks</span></div>
+      <div class="dl"><strong>D27, CCD7, CCD8, MAX1, LBO, Strigolactone</strong><span>Strigolactone biosynthesis — the full auxin-inducible route to bioactive SL</span></div>
     </div>
+    <div class="diff-item">
+      <div class="dot dot-shared"></div>
+      <div class="dl"><strong>D14, MAX2, SMXL7, BES1, BRC1</strong><span>SL perception and the branching switch, converging on the master repressor</span></div>
+    </div>
+    <!-- …one group per pathway module until every shared node is named… -->
   </div>
   <div class="diff-col sp2-col">
     <div class="diff-col-head">{SP2_COMMON}-only nodes</div>
-    <!-- one .diff-item per unique node, dot-sp2 bullet -->
+    <!-- one .diff-item per unique node, dot-sp2 bullet — all of them -->
   </div>
 </div>
 
-<div id="sub-rewiring" class="diff-cards" style="margin-top:20px">
-  <!-- one .diff-card per rewiring event from _comparison_data.rewiring_events -->
-  <!-- Use .diff-card.sp1-diff or .diff-card.sp2-diff depending on which species adds the edge -->
-  <div class="diff-card sp2-diff">
-    <div class="diff-card-head">
-      <div class="diff-card-num">1</div>
-      <div class="diff-card-title">GA3OX adds a second gibberellin input</div>
-    </div>
-    <div class="diff-card-body">
-      {SP2_COMMON} carries an additional GA biosynthesis enzyme (<code>GA3OX</code>), absent
-      from {SP1_COMMON}, reflecting reported differences in GA metabolism between the genera.
-    </div>
-  </div>
-</div>
 ```
+
+**The rewiring cards are not part of this section.** `#sub-rewiring` and its heading are pinned
+in the template, and the cards themselves are rendered into the `REWIRING` slot in Phase 3b from
+`_prose_rewiring.json`. Do not write `.diff-card` markup into `_sec_differences.html` — it will
+sit above the generated cards and duplicate them.
+
+#### Rewiring cards — `_prose_rewiring.json`
+
+One entry per **biological difference**, not per edge. `rewiring_events` in the merge is a list
+of individual edges, and several of them usually tell one story: the four edges by which mango
+and macadamia each route cytokinin to the meristem are one finding, not four.
+
+```jsonc
+{ "groups": [
+    { "title": "Cytokinin reaches the meristem by different routes",
+      "edges": ["Cytokinin||WUS", "Cytokinin||Axillary_Meristem",
+                "ARR_B||WUS", "ARR_B||Axillary_Meristem"],
+      "body": "Both networks have cytokinin promoting meristem activity, but model the
+               last step at different granularity. …" } ] }
+```
+
+You write `title` and `body`. **Everything else is derived** and must not be hand-written:
+
+| Derived | From |
+|---------|------|
+| Card number | the group's position in the list |
+| Species accent | `sp1-diff` / `sp2-diff` if all the group's edges come from one network, `both-diff` if they span both |
+| The `<code>` edge list under the body | each event's `s`/`t`, with `&rarr;` or `&#8867;` taken from its sign |
+
+**Every rewiring event must appear in exactly one group** (guard: `REWIRING-UNCOVERED`). An event
+in no group is a structural difference the report silently denies; one in two groups is
+double-counted against a numbered list. Grouping is your judgement, coverage is arithmetic.
+
+Do not restate an edge in `body` — the code spans below it already list them. Use `body` for what
+the difference *means*, and say plainly when it is a modelling-granularity artefact rather than a
+biological disagreement, which is common and is the most useful thing the card can tell a reader.
 
 ---
 
@@ -968,6 +1027,14 @@ the `.fail-box` title and row scaffolding, the `.pt-legend` (limited to the pert
 this pair actually uses), the shared-test table shell that `SHARED_TESTS` populates, and both
 unique-test tables with their arrows and pass/fail badges.
 
+The three test tables sit in a **`.tab-group` with one tab each** (shared / each species), not
+stacked with the two species tables side by side. Side by side each species table gets half the
+page for six columns and its gene names wrap; one at a time each spans the full width. This is
+the same tab markup as `#sub-pert-sources`, and `switchTab` is scoped to the nearest
+`.tab-group`, so the two groups on the page operate independently — but their pane ids must stay
+distinct (`tab-shared-tests` / `tab-sp1-tests` / `tab-sp2-tests` versus `tab-sp{1,2}-pert`). The
+tab button stays a plain `.tab-btn`; the species tint lives on the `.unique-panel` inside it.
+
 ---
 
 ## Assembly
@@ -1019,6 +1086,10 @@ Before reporting success to the user:
 - [ ] Every CSS class used exists in the template stylesheet (`CSS-UNDEFINED-CLASS` clean)
 - [ ] No inline `grid-template-columns` / `border-color` (`PINNED-LAYOUT-OVERRIDE` clean)
 - [ ] `.diff-grid` renders 1fr / 1.563fr / 1fr regardless of how long its content runs
+- [ ] Every conserved and species-unique node is named in its own `.diff-col` (`DIFF-NODE-MISSING`
+      clean) — conserved nodes grouped into themed rows, unique nodes one row each
+- [ ] Every rewiring event is in exactly one `_prose_rewiring.json` group (`REWIRING-UNCOVERED`
+      clean); no `.diff-card` markup was hand-written into `_sec_differences.html`
 - [ ] Species-unique stat cards and test panels carry their species tint and border
 
 **Generated sections**

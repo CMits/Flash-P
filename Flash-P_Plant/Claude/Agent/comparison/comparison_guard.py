@@ -784,6 +784,148 @@ def check_applies_to(sections, cmp_data, work_dir, rep):
                     f"network, e.g. {', '.join(unknown_nodes[:5])}")
 
 
+DIFF_COL_RE = re.compile(r'<div class="diff-col (sp1-col|shared-col|sp2-col)"')
+
+
+def split_diff_columns(html):
+    """The three .diff-col blocks of _sec_differences.html, keyed by modifier.
+
+    Sliced between column markers rather than matched as balanced elements:
+    each column nests .diff-item divs, so a regex for the closing </div> would
+    stop at the first child. Anything after the last column (the rewiring
+    .diff-cards block) is excluded — a node named only in a rewiring card is
+    not represented in the table.
+    """
+    marks = [(m.start(), m.group(1)) for m in DIFF_COL_RE.finditer(html)]
+    cols = {}
+    for i, (start, name) in enumerate(marks):
+        end = marks[i + 1][0] if i + 1 < len(marks) else len(html)
+        cols[name] = html[start:end]
+    if marks:
+        tail = html.find('class="diff-cards"', marks[-1][0])
+        if tail != -1:
+            cols[marks[-1][1]] = html[marks[-1][0]:tail]
+    return cols
+
+
+def check_differences_coverage(sections, cmp_data, rep):
+    """Every conserved and species-unique node must be named in the diff-grid.
+
+    _sec_differences.html is the one hand-written section, so its coverage is a
+    judgement call that silently degrades: an agent summarising "key hubs"
+    leaves most of the conserved column unrepresented, and the reader cannot
+    tell a node that was omitted for brevity from one the networks disagree on.
+    Each node must appear in ITS OWN column, so a shared node listed under a
+    species — or vice versa — does not count as covered.
+    """
+    html = sections.get("_sec_differences.html")
+    if html is None:
+        return
+    cols = split_diff_columns(html)
+    missing_cols = [c for c in ("sp1-col", "shared-col", "sp2-col") if c not in cols]
+    if missing_cols:
+        rep.fail("DIFF-GRID-SHAPE",
+                 "_sec_differences.html is missing the "
+                 f"{', '.join(missing_cols)} block(s) — the diff-grid needs all "
+                 "three .diff-col children in the order sp1-col, shared-col, sp2-col.")
+        return
+
+    def named(col_html):
+        return TAG_RE.sub(" ", col_html)
+
+    wanted = (
+        ("sp1-col", "sp1_only_nodes", f"{_common(cmp_data, 'sp1')}-only"),
+        ("shared-col", "shared_nodes", "conserved"),
+        ("sp2-col", "sp2_only_nodes", f"{_common(cmp_data, 'sp2')}-only"),
+    )
+    problems, covered, total = [], 0, 0
+    for col, key, label in wanted:
+        text = named(cols[col])
+        nodes = cmp_data.get(key, [])
+        total += len(nodes)
+        gone = [n for n in nodes
+                if not re.search(r"\b" + re.escape(n) + r"\b", text)]
+        covered += len(nodes) - len(gone)
+        if gone:
+            shown = ", ".join(gone[:6])
+            more = f" (+{len(gone) - 6} more)" if len(gone) > 6 else ""
+            problems.append(f"{len(gone)} of {len(nodes)} {label} node(s) are "
+                            f"not named in the {col} column: {shown}{more}")
+    if problems:
+        rep.fail("DIFF-NODE-MISSING",
+                 "_sec_differences.html: " + "; ".join(problems)
+                 + ". Every conserved and species-unique node must be "
+                   "represented in the diff-grid — group them into themed "
+                   ".diff-item rows rather than dropping them.")
+    else:
+        rep.passed(f"all {total} conserved and species-unique nodes are named "
+                   "in the structural-differences table")
+
+
+def check_rewiring_coverage(sections, cmp_data, work_dir, rep):
+    """Every computed rewiring event lands in exactly one card.
+
+    The cards are the reader's only account of how the two networks differ in
+    wiring, so an event in no card is a difference the report silently denies,
+    and one in two cards is double-counted against a numbered list. Grouping is
+    the agent's judgement; coverage is arithmetic, so it is checked here.
+    """
+    if "_sec_rewiring.html" not in sections:
+        return
+    events = cmp_data.get("rewiring_events", [])
+    if not events:
+        rep.passed("no rewiring events to cover")
+        return
+    prose_path = os.path.join(work_dir, "_prose_rewiring.json")
+    if not os.path.exists(prose_path):
+        rep.fail("REWIRING-UNCOVERED",
+                 f"_prose_rewiring.json is missing but the merge computed "
+                 f"{len(events)} rewiring event(s) — every one must be "
+                 f"explained in a card.")
+        return
+    try:
+        with open(prose_path, encoding="utf-8") as f:
+            groups = json.load(f).get("groups", [])
+    except json.JSONDecodeError as exc:
+        rep.fail("REWIRING-UNCOVERED",
+                 f"_prose_rewiring.json is not valid JSON ({exc})")
+        return
+
+    keys = {f"{e.get('s')}||{e.get('t')}" for e in events}
+    claimed = {}
+    for i, grp in enumerate(groups, 1):
+        for k in grp.get("edges") or []:
+            claimed.setdefault(k, []).append(i)
+
+    problems = []
+    missing = sorted(keys - set(claimed))
+    if missing:
+        problems.append(f"{len(missing)} event(s) belong to no group: "
+                        + ", ".join(missing[:4]))
+    dupes = sorted(k for k, hits in claimed.items() if len(hits) > 1)
+    if dupes:
+        problems.append(f"{len(dupes)} event(s) claimed by more than one group: "
+                        + ", ".join(dupes[:4]))
+    unknown = sorted(set(claimed) - keys)
+    if unknown:
+        problems.append(f"{len(unknown)} group edge(s) are not rewiring events: "
+                        + ", ".join(unknown[:4]))
+    if problems:
+        rep.fail("REWIRING-UNCOVERED",
+                 "_prose_rewiring.json: " + "; ".join(problems)
+                 + ". Every rewiring event in _comparison_data.json must appear "
+                   "in exactly one group, then re-run "
+                   "render_sections.py --stage prose.")
+    else:
+        rep.passed(f"all {len(keys)} rewiring events appear in exactly one card")
+
+
+def _common(cmp_data, key):
+    sp = cmp_data.get(key, {})
+    return (sp.get("species_common") or sp.get("species_slug")
+            or (sp.get("species_scientific", "").split() or ["Species"])[0])
+
+
 def check_table_formatting(sections, rep):
     hit_any = False
     for fname, text in sections.items():
@@ -1051,6 +1193,8 @@ def verify(work_dir, strict=False):
     check_direction_values(cmp_data, rep)
     check_accuracy_numbers(sections, cmp_data, rep)
     check_applies_to(sections, cmp_data, work_dir, rep)
+    check_differences_coverage(sections, cmp_data, rep)
+    check_rewiring_coverage(sections, cmp_data, work_dir, rep)
     check_table_formatting(sections, rep)
     check_css_classes(sections, rep)
     check_layout_overrides(sections, rep)

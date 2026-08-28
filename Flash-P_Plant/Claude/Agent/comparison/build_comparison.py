@@ -66,6 +66,7 @@ HTML_SLOTS = {
     'INTRO_PERTURBATIONS': '_sec_intro_perturbations.html',
     'ACCURACY':         '_sec_accuracy.html',
     'DIFFERENCES':      '_sec_differences.html',
+    'REWIRING':         '_sec_rewiring.html',
     # Rows only — the edge-sources <table>/<thead> are pinned in the template.
     'EDGE_SOURCE_ROWS': '_sec_edge_source_rows.html',
     'PROVENANCE':       '_sec_provenance.html',

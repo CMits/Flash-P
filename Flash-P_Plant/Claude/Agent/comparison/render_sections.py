@@ -690,18 +690,44 @@ def render_perturbations(cmp_data, prose, warnings=None):
                 '  <div class="pt-legend-title">Perturbation types</div>\n'
                 + chips + "\n</div>\n")
 
-    out += (
-        '<div class="table-wrap"><table class="pert-table" id="shared-test-table">\n'
-        '  <thead><tr><th>Gene / Perturbation</th><th>Type</th><th>Expected</th>'
+    # The three test tables are tabbed rather than stacked: side by side, the two
+    # species panels each get half the width for a six-column table, which forces
+    # the gene column to wrap. One at a time each spans the page. `switchTab` is
+    # scoped to the nearest .tab-group, so this group and the one in
+    # #sub-pert-sources operate independently.
+    shared_table = (
+        '    <div class="table-wrap"><table class="pert-table" id="shared-test-table">\n'
+        '      <thead><tr><th>Gene / Perturbation</th><th>Type</th><th>Expected</th>'
         f'<th>{esc(common_name(sp1))} pred.</th><th>{esc(common_name(sp2))} pred.</th>'
         f'<th>{esc(common_name(sp1))} &#10003;</th>'
         f'<th>{esc(common_name(sp2))} &#10003;</th></tr></thead>\n'
-        '  <tbody id="shared-tbody"></tbody>\n'
-        '</table></div>\n'
+        '      <tbody id="shared-tbody"></tbody>\n'
+        '    </table></div>\n'
     )
-    out += ('<div class="unique-tests-grid">\n'
-            + render_unique_panel(cmp_data, "sp1", prose) + "\n"
-            + render_unique_panel(cmp_data, "sp2", prose) + "\n</div>\n")
+    out += (
+        '<div class="tab-group">\n'
+        '  <div class="tabs">\n'
+        '    <button class="tab-btn active" '
+        f'onclick="switchTab(event,\'tab-shared-tests\')">Shared tests '
+        f'({len(shared)})</button>\n'
+        '    <button class="tab-btn" '
+        f'onclick="switchTab(event,\'tab-sp1-tests\')">{esc(common_name(sp1))} '
+        f'only ({len(sp1_u)})</button>\n'
+        '    <button class="tab-btn" '
+        f'onclick="switchTab(event,\'tab-sp2-tests\')">{esc(common_name(sp2))} '
+        f'only ({len(sp2_u)})</button>\n'
+        '  </div>\n'
+        '  <div id="tab-shared-tests" class="tab-pane active">\n'
+        f'{shared_table}'
+        '  </div>\n'
+        '  <div id="tab-sp1-tests" class="tab-pane">\n'
+        f'{render_unique_panel(cmp_data, "sp1", prose)}\n'
+        '  </div>\n'
+        '  <div id="tab-sp2-tests" class="tab-pane">\n'
+        f'{render_unique_panel(cmp_data, "sp2", prose)}\n'
+        '  </div>\n'
+        '</div>\n'
+    )
     return out
 
 
@@ -895,6 +921,110 @@ def render_pert_sources(cmp_data, prose, doi_meta, warnings):
         '  </div>\n'
         '</div>\n'
     )
+
+
+# ── rewiring cards (REWIRING slot) ───────────────────────────────
+#
+# The agent groups rewiring events into biological findings and writes a title
+# and body for each; everything mechanical — card number, species accent, and
+# the <code> edge list with each edge's sign — is derived here, so the only
+# variation between reports is the biology.
+
+def rewiring_key(ev):
+    return f"{ev.get('s')}||{ev.get('t')}"
+
+
+def rewiring_glyph(ev):
+    """Arrow for a rewiring event, taken from whichever species carries it.
+
+    An event is either a sign reversal (both signs present) or an edge one
+    network has and the other does not (one side null), so the sign that
+    exists is the one to draw.
+    """
+    sign = ev.get("sp1_sign")
+    if sign is None:
+        sign = ev.get("sp2_sign")
+    return "&#8867;" if sign == -1 else "&rarr;"
+
+
+def rewiring_owner(events):
+    """Which species' accent a card carries, derived from its edges.
+
+    A card whose edges all come from one network takes that species' colour;
+    one spanning both takes the shared accent, because neither species alone
+    owns the difference being described.
+    """
+    sides = set()
+    for ev in events:
+        if ev.get("sp1_sign") is not None:
+            sides.add("sp1")
+        if ev.get("sp2_sign") is not None:
+            sides.add("sp2")
+    if sides == {"sp1"}:
+        return "sp1-diff"
+    if sides == {"sp2"}:
+        return "sp2-diff"
+    return "both-diff"
+
+
+def render_rewiring(cmp_data, prose, warnings=None):
+    """The rewiring cards: skeleton from the merge, prose from the agent.
+
+    Everything mechanical is derived — the card number, the species accent, and
+    the <code> span for each edge with the arrow its sign implies — so the only
+    variability left between reports is the biology being explained. Grouping is
+    the agent's judgement; coverage is not, and an event in no group is reported
+    here and blocked by the guard.
+    """
+    events = cmp_data.get("rewiring_events", [])
+    by_key = {rewiring_key(e): e for e in events}
+    groups = (prose or {}).get("groups") or []
+
+    seen, cards = {}, []
+    for idx, grp in enumerate(groups, 1):
+        keys = [k for k in (grp.get("edges") or [])]
+        unknown = [k for k in keys if k not in by_key]
+        members = [by_key[k] for k in keys if k in by_key]
+        for k in keys:
+            seen.setdefault(k, []).append(idx)
+        if warnings is not None and unknown:
+            warnings.append(
+                f"rewiring group {idx} ({grp.get('title', '?')!r}) names "
+                f"{len(unknown)} edge(s) that are not rewiring events: "
+                + ", ".join(unknown[:3]))
+        if not members:
+            continue
+        spans = " ".join(
+            f'<code>{esc(e["s"])}{rewiring_glyph(e)}{esc(e["t"])}</code>'
+            for e in members)
+        cards.append(
+            f'  <div class="diff-card {rewiring_owner(members)}">\n'
+            f'    <div class="diff-card-head">\n'
+            f'      <div class="diff-card-num">{idx}</div>\n'
+            f'      <div class="diff-card-title">{grp.get("title", "")}</div>\n'
+            f'    </div>\n'
+            f'    <div class="diff-card-body">\n'
+            f'      {grp.get("body", "")}\n'
+            f'      <div class="diff-card-edges">{spans}</div>\n'
+            f'    </div>\n'
+            f'  </div>')
+
+    if warnings is not None:
+        missing = [k for k in by_key if k not in seen]
+        if missing:
+            warnings.append(
+                f"{len(missing)} rewiring event(s) belong to no group: "
+                + ", ".join(missing[:4]))
+        dupes = [k for k, hits in seen.items() if len(hits) > 1]
+        if dupes:
+            warnings.append(
+                f"{len(dupes)} rewiring event(s) appear in more than one group: "
+                + ", ".join(dupes[:4]))
+
+    if not cards:
+        return ('  <p style="color:var(--fg2);font-size:.85rem">No rewiring '
+                'events were computed for this pair.</p>\n')
+    return '<div class="diff-cards">\n' + "\n".join(cards) + "\n</div>\n"
 
 
 # ── edge-sources table rows (EDGE_SOURCE_ROWS slot) ──────────────
@@ -1120,6 +1250,9 @@ def main():
                 doi_meta, warnings),
             "_sec_edge_source_rows.html": render_edge_source_rows(
                 cmp_data, load_prose(wd, "_prose_edge_sources.json", warnings),
+                warnings),
+            "_sec_rewiring.html": render_rewiring(
+                cmp_data, load_prose(wd, "_prose_rewiring.json", warnings),
                 warnings),
         })
 
