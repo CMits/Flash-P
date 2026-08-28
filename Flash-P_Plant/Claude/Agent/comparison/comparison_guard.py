@@ -1010,7 +1010,11 @@ def check_layout_overrides(sections, rep):
 
 # ── verify: CSS classes exist ─────────────────────────────────────────────
 
-TEMPLATE_PATH = os.path.join(COMPARISONS_DIR, "comparison_template.html")
+# Pipeline source, so it sits beside this file rather than under networks/,
+# which is generated output. Resolved from __file__ so the guard works whatever
+# the caller's working directory is.
+TEMPLATE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "comparison_template.html")
 STYLE_BLOCK_RE = re.compile(r"<style\b[^>]*>(.*?)</style>", re.S | re.I)
 CSS_CLASS_RE = re.compile(r"\.(-?[_a-zA-Z][\w-]*)")
 CLASS_ATTR_RE = re.compile(r'class\s*=\s*"([^"]*)"')

@@ -10,7 +10,7 @@ Example:
     python Agent/comparison/build_comparison.py networks/Bud_Outgrowth_Mango networks/Bud_Outgrowth_Macadamia
 
 Reads:
-    networks/_comparisons/comparison_template.html
+    Agent/comparison/comparison_template.html      (the skeleton — pipeline source)
     networks/_comparisons/_work/_sp1_data.json     (for phenotype/species slugs)
     networks/_comparisons/_work/_sec_header.html
     networks/_comparisons/_work/_sec_canvas.js
@@ -48,7 +48,10 @@ import comparison_guard  # noqa: E402
 
 
 DEFAULT_WORK_DIR = os.path.join('networks', '_comparisons', '_work')
-TEMPLATE = os.path.join('networks', '_comparisons', 'comparison_template.html')
+# The skeleton is pipeline SOURCE, so it lives with the code rather than under
+# networks/, which holds generated output and is not tracked.
+TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        'comparison_template.html')
 OUTPUT_DIR = os.path.join('networks', '_comparisons')
 
 # Map each SLOT name → section file (relative to WORK_DIR)

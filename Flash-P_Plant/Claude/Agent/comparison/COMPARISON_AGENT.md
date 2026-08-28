@@ -1,8 +1,8 @@
 # COMPARISON AGENT — Cross-Species Network Report
 
-**Purpose:** Fill `networks/_comparisons/comparison_template.html` for any two FLASH-P networks tracking the
+**Purpose:** Fill `Agent/comparison/comparison_template.html` for any two FLASH-P networks tracking the
 same trait, producing a self-contained HTML comparison report in the house style. The style
-lives in two places and two places only: the skeleton `networks/_comparisons/comparison_template.html`, and
+lives in two places and two places only: the skeleton `Agent/comparison/comparison_template.html`, and
 the layout constants in `Agent/comparison/hierarchical_layout.py`. Between them they fully determine
 what the report looks like.
 
@@ -35,7 +35,7 @@ two passed on the command line.
 | 1 (extractors) | its OWN species' `network/`, `validation/`, `data/` files | the other species' folder; any other network; any comparison HTML |
 | 2 (merge) | `_sp1_data.json`, `_sp2_data.json` | anything else |
 | 3 (sections) | `_comparison_data.json` | the network folders; any comparison HTML; the other agents' section files |
-| 4 (assembly) | `_comparisons/_work/`, `_comparisons/comparison_template.html` | any comparison HTML output |
+| 4 (assembly) | `_comparisons/_work/`, `Agent/comparison/comparison_template.html` | any comparison HTML output |
 
 Phase 3 agents work from `_comparison_data.json` alone. If a fact you want is not in it, the
 answer is that the fact is not available for this report — not that you should go and find it
@@ -145,14 +145,23 @@ citations from a previous report rather than from this run's `curated_edges.json
 ## File layout
 
 Everything the comparison pipeline reads or writes that is not a species network lives under two
-roots — `Agent/comparison/` (the code and spec) and `networks/_comparisons/` (the template,
-scratch, archive and output reports). Neither is touched by, nor touches, the main build pipeline
-in `Agent/*_AGENT.md` / `Agent/shared/`.
+roots — `Agent/comparison/` (the code, spec and template — everything tracked in git) and
+`networks/_comparisons/` (scratch, archive and output reports — all generated, and ignored by
+git). Neither is touched by, nor touches, the main build pipeline in `Agent/*_AGENT.md` /
+`Agent/shared/`.
+
+**The template is source, not output.** It lives beside the code that reads it, and both
+`build_comparison.py` and `comparison_guard.py` resolve it from `__file__`, so it is found
+whatever the working directory is. Putting it under `networks/` would place a tracked file inside
+a tree that is deliberately gitignored as generated output, and the pipeline would not survive a
+fresh checkout.
 
 ```
 Agent/
   comparison/
     COMPARISON_AGENT.md           ← this file
+    comparison_template.html      ← the skeleton (read-only at run time; edit to restyle
+                                     every report — see "house style" below)
     comparison_guard.py           ← Phase 0 preflight + provenance/style verify
     extract_network.py            ← Phase 1 deterministic per-species extraction
     merge_comparison.py           ← Phase 2 deterministic merge
@@ -164,7 +173,6 @@ networks/
   <Trait_Species_A>/              ← species network directories — untouched, read-only inputs
   <Trait_Species_B>/
   _comparisons/
-    comparison_template.html      ← skeleton (read-only — never edit directly)
     <Trait>_comparison_<SP1>_<SP2>.html   ← Phase 4 output report(s)
     _work/                        ← scratch directory for section files
       _run_manifest.json          ← Phase 0: the two networks this run is pinned to,
@@ -1046,7 +1054,7 @@ python Agent/comparison/build_comparison.py <NET1> <NET2>
 
 The script:
 1. Runs the provenance and style guard, and **stops with exit code 2 if it blocks**.
-2. Reads `networks/_comparisons/comparison_template.html`.
+2. Reads `Agent/comparison/comparison_template.html`.
 3. Replaces `<!-- SLOT:START:NAME --> ... <!-- SLOT:END:NAME -->` with `_sec_*.html` content.
 4. Replaces `// SLOT:START:NAME ... // SLOT:END:NAME` with `_sec_*.js` content.
 5. For any missing section file, leaves a `<!-- SLOT:NAME — PENDING -->` placeholder.

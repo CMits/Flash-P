@@ -60,7 +60,7 @@ PATH, use `python3` — the scripts run on either.
    `networks/_comparisons/*.html` file — not to copy formatting, not for a citation, not for
    example coordinates. Every fact in the new report must come from `<NET1>` and `<NET2>`. The
    same applies to `networks/_comparisons/_archive/`, which holds a previous run's scratch files.
-   The format is fully specified by `networks/_comparisons/comparison_template.html` and
+   The format is fully specified by `Agent/comparison/comparison_template.html` and
    `Agent/comparison/hierarchical_layout.py`; you do not need a previous report to produce one.
 
 3. **Canvas coordinates are generated, never authored.** `_sec_canvas.js` comes from
