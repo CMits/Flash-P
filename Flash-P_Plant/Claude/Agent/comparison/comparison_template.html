@@ -15,6 +15,7 @@
   --sp2-lt:    #EAF3FC;
   --sp2-dk:    #1A4F88;
   --shared:    #2B6E47;
+  --shared-lt: #E4F1E9;
   --shared-dk: #1A5430;
   --fail:      #B01C1C;
   --pass:      #1E7A3F;
@@ -31,20 +32,20 @@
   :root {
     --bg: #0D1910; --bg2: #162219; --fg: #DEE8E1; --fg2: #8FA896;
     --border: #253C2D; --shadow: rgba(0,0,0,.35);
-    --sp1-lt: #2A1A08; --sp2-lt: #0B1E30;
+    --sp1-lt: #2A1A08; --sp2-lt: #0B1E30; --shared-lt: #10251A;
     --sp1-dk: #F5933D; --sp2-dk: #77B1E2; --shared-dk: #56BD81;
   }
 }
 :root[data-theme="light"] {
   --bg:#F4F1EB; --bg2:#FFFFFF; --fg:#1B2A1F; --fg2:#536659;
   --border:#C8D5CC; --shadow:rgba(27,42,31,.08);
-  --sp1-lt:#FEF3E8; --sp2-lt:#EAF3FC;
+  --sp1-lt:#FEF3E8; --sp2-lt:#EAF3FC; --shared-lt:#E4F1E9;
   --sp1-dk:#7A3605; --sp2-dk:#1A4F88; --shared-dk:#1A5430;
 }
 :root[data-theme="dark"] {
   --bg:#0D1910; --bg2:#162219; --fg:#DEE8E1; --fg2:#8FA896;
   --border:#253C2D; --shadow:rgba(0,0,0,.35);
-  --sp1-lt:#2A1A08; --sp2-lt:#0B1E30;
+  --sp1-lt:#2A1A08; --sp2-lt:#0B1E30; --shared-lt:#10251A;
   --sp1-dk:#F5933D; --sp2-dk:#77B1E2; --shared-dk:#56BD81;
 }
 
@@ -464,6 +465,50 @@ tr:hover td { background: rgba(43,110,71,.04); }
 .unique-panel-head { padding: 9px 13px; font-size: .75rem; font-weight: bold; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--border); }
 .unique-panel-head.sp1 { background: var(--sp1-lt); color: var(--sp1-dk); border-bottom-color: var(--sp1); }
 .unique-panel-head.sp2 { background: var(--sp2-lt); color: var(--sp2-dk); border-bottom-color: var(--sp2); }
+/* The shared-tests panel. Uses the same --shared ink the rest of the document
+   uses for "applies to both", so the three tabs read as one family. */
+.unique-panel.shared { border-color: var(--shared); }
+.unique-panel-head.shared { background: var(--shared-lt); color: var(--shared-dk); border-bottom-color: var(--shared); }
+
+/* ── Citation cell with hover detail ─────────────── */
+.cite { position: relative; cursor: help; border-bottom: 1px dotted currentColor; }
+/* position: fixed, NOT absolute. The tooltip's ancestors clip it otherwise:
+   .table-wrap is overflow-x:auto — which makes overflow-y compute to auto, so
+   it clips vertically too — and .unique-panel is overflow:hidden. An absolutely
+   positioned tooltip on the first row is therefore cut off at the top edge of
+   the table, and no z-index can escape an overflow clip. Taking it out to the
+   viewport is the only fix that works at the top, the bottom and both sides.
+   placeCiteTip() below sets top/left; the values here are only a pre-paint
+   fallback. */
+.cite-tip {
+  position: fixed; top: 0; left: 0; z-index: 60;
+  width: max-content; max-width: 320px; padding: 8px 10px;
+  background: var(--fg); color: var(--bg);
+  border-radius: var(--r); font-size: .72rem; line-height: 1.45; text-align: left;
+  box-shadow: 0 4px 14px var(--shadow);
+  opacity: 0; visibility: hidden; transition: opacity .12s ease;
+  white-space: normal;
+}
+/* The tooltip holds a clickable DOI, so the mouse has to be able to travel into
+   it across the gap. This transparent ring extends the hover target 10px in
+   every direction, so it bridges whichever side the tooltip opened on. */
+.cite-tip::before {
+  content: ""; position: absolute; inset: -10px; z-index: -1;
+}
+/* :focus-within, not :focus — tabbing onto the link inside must keep it open. */
+.cite:hover .cite-tip, .cite:focus-within .cite-tip { opacity: 1; visibility: visible; }
+.cite-tip .ct-ti { font-weight: 600; display: block; margin-bottom: 3px; }
+.cite-tip .ct-au { opacity: .85; display: block; }
+.cite-tip .ct-doi {
+  display: inline-block; margin-top: 6px; color: var(--bg);
+  text-decoration: underline; text-underline-offset: 2px; opacity: .8;
+  font-variant-numeric: tabular-nums; word-break: break-all;
+}
+.cite-tip .ct-doi:hover { opacity: 1; }
+/* When the two networks cite DIFFERENT papers for one shared test, both are
+   shown and tinted, so it is clear which evidence belongs to which species. */
+.cite-sp1 { color: var(--sp1-dk); }
+.cite-sp2 { color: var(--sp2-dk); }
 
 /* ── Evidence provenance section ──────────────────── */
 .subsec-head {
@@ -890,7 +935,7 @@ details[open] .sp-arrow { transform: rotate(90deg); }
     <div id="tab-shared-tests" class="tab-pane active">
       <div class="table-wrap"><table class="pert-table" id="shared-test-table">
         <thead><tr><th>Gene/Perturbation</th><th>Type</th><th>Expected</th>
-          <th>SP1 predicted</th><th>SP2 predicted</th><th>SP1 ✓</th><th>SP2 ✓</th></tr></thead>
+          <th>SP1 predicted</th><th>SP2 predicted</th><th>SP1 result</th><th>SP2 result</th></tr></thead>
         <tbody id="shared-tbody"></tbody>
       </table></div>
     </div>
@@ -911,7 +956,7 @@ details[open] .sp-arrow { transform: rotate(90deg); }
   <table class="pert-table" id="shared-test-table" style="display:none">
     <thead><tr>
       <th>Gene/Perturbation</th><th>Type</th><th>Expected</th>
-      <th>SP1 predicted</th><th>SP2 predicted</th><th>SP1 ✓</th><th>SP2 ✓</th>
+      <th>SP1 predicted</th><th>SP2 predicted</th><th>SP1 result</th><th>SP2 result</th>
     </tr></thead>
     <tbody id="shared-tbody"></tbody>
   </table>
@@ -1004,6 +1049,40 @@ function switchTab(e,id){
   document.getElementById(id).classList.add('active');
 }
 
+/* ── Citation tooltip positioning ─────────────────────── */
+/* .cite-tip is position:fixed to escape the overflow clipping on .table-wrap
+   and .unique-panel, so its coordinates have to be computed rather than
+   inherited from the trigger. Opens above the citation when there is room and
+   below when there is not — the first rows of a table have no room above — and
+   is clamped to the viewport horizontally so the last column does not run off
+   the right edge.
+
+   Delegated from the document because the species tables are server-rendered
+   into the page while the shared table's rows are built by script after load;
+   one listener covers both without either needing to register anything. */
+function placeCiteTip(cite){
+  const tip = cite.querySelector('.cite-tip');
+  if(!tip) return;
+  const GAP = 6, PAD = 8;
+  // Measure at natural size: visibility:hidden still produces layout, but a
+  // previous placement would otherwise skew the reading.
+  tip.style.top = '0px';
+  tip.style.left = '0px';
+  const r = cite.getBoundingClientRect();
+  const t = tip.getBoundingClientRect();
+  let top = r.top - t.height - GAP;
+  if(top < PAD) top = r.bottom + GAP;              // no room above → flip below
+  let left = Math.min(r.right - t.width, window.innerWidth - t.width - PAD);
+  tip.style.top  = Math.round(top) + 'px';
+  tip.style.left = Math.round(Math.max(PAD, left)) + 'px';
+}
+['mouseover','focusin'].forEach(evt=>{
+  document.addEventListener(evt, e=>{
+    const c = e.target && e.target.closest && e.target.closest('.cite');
+    if(c) placeCiteTip(c);
+  });
+});
+
 // Apply palette vars immediately so CSS custom properties are set before paint
 applyPaletteVars();
 
@@ -1031,30 +1110,6 @@ const SP2_EDGE_ONLY = new Set([]);
 const SHARED_TESTS = [];
 // SLOT:END:SHARED_TESTS_DATA
 
-/* ── Populate shared test table ───────────────────────── */
-(function(){
-  const tbody = document.getElementById('shared-tbody');
-  if(!tbody || !SHARED_TESTS.length) return;
-  const tbl = document.getElementById('shared-test-table');
-  if(tbl) tbl.style.display = '';
-  function dirClass(d){ return d==='increased'?'direction-up':d==='decreased'?'direction-dn':'direction-nc'; }
-  function dirSymbol(d){ return d==='increased'?'↑':d==='decreased'?'↓':'—'; }
-  SHARED_TESTS.forEach(r=>{
-    const fail = !r.m_ok || !r.c_ok;
-    const tr = document.createElement('tr');
-    if(fail) tr.style.background = 'rgba(176,28,28,0.04)';
-    tr.innerHTML = `
-      <td style="font-weight:${fail?'bold':'normal'}">${r.gene.replace(/_/g,' ')}</td>
-      <td><code style="font-family:'Courier New',monospace;font-size:.8em">${r.pt}</code></td>
-      <td class="${dirClass(r.exp)}">${dirSymbol(r.exp)}</td>
-      <td class="${dirClass(r.m_pred)}">${dirSymbol(r.m_pred)}</td>
-      <td class="${dirClass(r.c_pred)}">${dirSymbol(r.c_pred)}</td>
-      <td class="${r.m_ok?'match-y':'match-n'}">${r.m_ok?'✓':'✗'}</td>
-      <td class="${r.c_ok?'match-y':'match-n'}">${r.c_ok?'✓':'✗'}</td>
-    `;
-    tbody.appendChild(tr);
-  });
-})();
 
 // SLOT:START:DOI_DATA
 // Must define:
@@ -1065,6 +1120,84 @@ const SP1_DOIS = {};
 const SP2_DOIS = {};
 const DOI_META = {};
 // SLOT:END:DOI_DATA
+
+/* ── Populate shared test table ───────────────────────── */
+/* Deliberately placed AFTER the DOI_DATA slot: the citation column reads
+   DOI_META, which that slot defines. Moving this back above it does not error —
+   it silently drops every tooltip. */
+(function(){
+  const tbody = document.getElementById('shared-tbody');
+  if(!tbody || !SHARED_TESTS.length) return;
+  const tbl = document.getElementById('shared-test-table');
+  if(tbl) tbl.style.display = '';
+  function dirClass(d){ return d==='increased'?'direction-up':d==='decreased'?'direction-dn':'direction-nc'; }
+  function dirSymbol(d){ return d==='increased'?'↑':d==='decreased'?'↓':'—'; }
+  function badge(ok){
+    return ok ? '<span class="badge badge-pass">Pass</span>'
+              : '<span class="badge badge-fail">Fail</span>';
+  }
+  function esc(v){
+    return String(v==null?'':v).replace(/[&<>"]/g,
+      c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  }
+  /* The cell shows "Author, year" (DOI_META.sh, computed in render_sections.py
+     so this and the species tables cannot drift apart); the tooltip carries the
+     title, the full author list and the DOI as a link to the paper. A blank
+     entry means nothing resolved, so the cell falls back to the bare DOI —
+     still linked, since the DOI itself is always known. */
+  function citeOne(doi, cls){
+    const m  = (typeof DOI_META !== 'undefined' && DOI_META[doi]) || {};
+    const ti = (m.ti || '').trim();
+    const au = (m.au || '').trim();
+    const sh = (m.sh || '').trim();
+    const link = `<a class="ct-doi" href="https://doi.org/${esc(doi)}"`
+               + ` target="_blank" rel="noopener">doi:${esc(doi)}</a>`;
+    const text  = sh || esc(doi);
+    const label = cls ? `<span class="${cls}">${text}</span>` : text;
+    return `<span class="cite" tabindex="0">${label}<span class="cite-tip">`
+         + (ti ? `<span class="ct-ti">${esc(ti)}</span>` : '')
+         + (au ? `<span class="ct-au">${esc(au)}</span>` : '')
+         + link
+         + `</span></span>`;
+  }
+  /* One DOI when both networks cite the same paper — the usual case. Both,
+     tinted by species, when they differ: species-specific field trials reach
+     the same result from different literature, and collapsing them to one would
+     attribute one species' evidence to the other. */
+  function citeCell(r){
+    const a = r.m_d, b = r.c_d;
+    if(!a && !b) return '<td class="dim">—</td>';
+    if(a && b && a === b) return `<td class="dim">${citeOne(a)}</td>`;
+    const parts = [];
+    if(a) parts.push(citeOne(a, 'cite-sp1'));
+    if(b) parts.push(citeOne(b, 'cite-sp2'));
+    return `<td class="dim">${parts.join('<br>')}</td>`;
+  }
+  /* Rows are styled exactly as the species-only tables in the sibling tabs:
+     default background, no bold, and a Pass/Fail badge rather than a tick or
+     cross. A reader switching tabs is comparing the same kind of result, so the
+     two must not use two different visual languages for it. A failing row is
+     identified by its badge, not by a tinted row.
+
+     Gene names are printed verbatim, underscores included, as the species
+     tables print them. They are identifiers, not prose: SMXL6_SMXL7_SMXL8 is
+     one triple-mutant name, and rewriting it with spaces makes it read as
+     three separate genes. */
+  SHARED_TESTS.forEach(r=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${esc(r.gene)}</td>
+      <td><code>${esc(r.pt)}</code></td>
+      <td class="${dirClass(r.exp)}">${dirSymbol(r.exp)}</td>
+      <td class="${dirClass(r.m_pred)}">${dirSymbol(r.m_pred)}</td>
+      <td class="${dirClass(r.c_pred)}">${dirSymbol(r.c_pred)}</td>
+      <td>${badge(r.m_ok)}</td>
+      <td>${badge(r.c_ok)}</td>
+      ${citeCell(r)}
+    `;
+    tbody.appendChild(tr);
+  });
+})();
 
 /* ── Force-directed graph renderer ───────────────────── */
 const NODE_COLORS = {

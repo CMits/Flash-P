@@ -258,6 +258,12 @@ def main():
             # When it fails we know the prediction was wrong but not what it was.
             m_pred = ed_norm if m_ok else None
             c_pred = ed_norm if c_ok else None
+            # Both species' citations are carried, not just one. A test shared
+            # by the two networks is usually backed by the same paper, but not
+            # always: species-specific field trials (GA, temperature, nitrogen)
+            # reach the same conclusion from different literature, and showing
+            # one species' DOI for both would misattribute the other's evidence.
+            # extract_network.py has already nulled any DOI that is on no edge.
             entry = {
                 "gene":   gene,
                 "pt":     pt_norm,
@@ -268,6 +274,8 @@ def main():
                 "exp":    ed_norm,
                 "m_ok":   m_ok,
                 "c_ok":   c_ok,
+                "m_d":    p1.get("d"),
+                "c_d":    p2.get("d"),
             }
             shared_tests.append(entry)
             # Divergent: one passes, one fails (predictions demonstrably differ).

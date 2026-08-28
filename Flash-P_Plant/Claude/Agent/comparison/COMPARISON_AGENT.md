@@ -374,6 +374,12 @@ It prints a summary of counts (nodes, edges, rewiring events, perturbation match
   `m_pred` / `c_pred`: `ed` if the test passed, `null` if it failed (prediction unknown).
   Divergent = one passes and the other fails (predictions demonstrably differ).
 - **DOI union**: all unique `d` values from both edge lists.
+- **Per-species citations on shared tests** (`m_d` / `c_d`): both are carried, never one.
+  A shared test is usually backed by the same paper in both networks, but not always —
+  species-specific field trials (GA, temperature, nitrogen) reach the same result from
+  different literature. Collapsing the two would attribute one species' evidence to the
+  other. `extract_network.py` has already nulled any DOI that sits on no edge, so what
+  survives here is citable.
 
 ### Output: `_comparison_data.json`
 
@@ -395,7 +401,7 @@ It prints a summary of counts (nodes, edges, rewiring events, perturbation match
     }
   ],
   "shared_tests": [
-    {"gene":"MAX3_CCD7","m_tid":"T001","c_tid":"T001","m_pred":"increased","c_pred":"increased","exp":"increased","m_ok":true,"c_ok":true,"pt":"ko"}
+    {"gene":"MAX3_CCD7","m_tid":"T001","c_tid":"T001","m_pred":"increased","c_pred":"increased","exp":"increased","m_ok":true,"c_ok":true,"pt":"ko","m_d":"10.1038/nature07271","c_d":"10.1038/nature07271"}
   ],
   "divergent_tests": [...],
   "sp1_unique_tests": [
@@ -519,8 +525,8 @@ renders without that sentence, which is what crash recovery needs.
 |------|--------------------|------------------|
 | `_sec_accuracy.html` | both accuracy tables, ★ on every method tied for top accuracy | one `.acc-note` per species |
 | `_sec_header.html` | eyebrow, `<h1>`, both species stat cards | subtitle + intro paragraph |
-| `_sec_perturbations.html` | stat cards, shared-failure box shell, legend, unique-test tables | verdict callout, failure head lines + root causes, panel notes |
-| `_sec_dois.js` | `SP1_DOIS` / `SP2_DOIS` from edge provenance | `DOI_META` author/title/year |
+| `_sec_perturbations.html` | stat cards, shared-failure box shell, legend, the three-tab group, the shared-table shell and both unique-test tables with their arrows, badges and citation cells | verdict callout, failure head lines + root causes, panel notes |
+| `_sec_dois.js` | `SP1_DOIS` / `SP2_DOIS` from edge provenance, plus `sh` (the "Author, year" short form) on every `DOI_META` entry | `DOI_META` author/title/year |
 | `_sec_edge_source_rows.html` | *Applies to* + *Evidence source species*, per module | module name, interaction gloss, species gloss, basis |
 | `_sec_rewiring.html` | card number, species accent, and each edge as a `<code>` span with its sign's arrow | one title + explanation per group |
 | `_sec_provenance.html` | species tabs, per-source-species dropdowns with counts, type key, test tables, citations | one rationale paragraph per source species |
@@ -610,16 +616,38 @@ right by hand.
 | Best-performing row(s) | Append `★` to the label text: `RWR ★`. On a tie for the highest accuracy, **every** tied method is starred | A separate "best?" column or a badge; starring only one of several tied methods |
 | Pass / fail / limited result | `<span class="badge badge-pass">Pass</span>` (`badge-fail`, `badge-limit`) | Bare cell text `Pass` / `Fail` |
 | Direction of change | `<span class="direction-up">↑</span>` / `direction-dn">↓` / `direction-nc">— no change` | The literal words `increased` / `decreased` / `unchanged` in a cell |
-| Correct/incorrect prediction | `<span class="match-y">✓</span>` / `<span class="match-n">✗</span>` | Colored plain text, or the words `correct`/`incorrect` |
+| Correct/incorrect prediction | The same `.badge badge-pass` / `badge-fail` as any other pass/fail cell | A ✓/✗ glyph, colored plain text, or the words `correct`/`incorrect` |
 | Species-only badge | `badge-sp1` / `badge-sp2`; shared uses `badge-shared` | An ad hoc color not tied to a species class |
 | Species classification in a cell | `<span class="applies applies-sp1\|applies-sp2\|applies-shared">` — bold, in that species' colour, `applies-shared` for "Both" | Plain text, or a tint naming a different species from the word it labels |
 | Centered column | `<td class="tc">` | Inline `style="text-align:center"` |
 | Numeric alignment | Nothing extra — `table { font-variant-numeric: tabular-nums }` is global | Per-cell `font-variant-numeric` overrides |
 | Inline styling | Only for a one-off accent with no existing class (e.g. `style="color:var(--shared)"`) | Repeating a font-size or color a table class already sets |
+| Gene / perturbation name | Verbatim, underscores included &mdash; `SMXL6_SMXL7_SMXL8` | Rewriting underscores as spaces; they are identifiers, and one triple-mutant name then reads as three genes |
+| Citation | `cite_hover()` &mdash; "Author, year" in the cell, full title + author list + a linked DOI on hover | A bare DOI as the visible text, or a full citation widening the column |
 
 This is a **house style, not a per-report choice**. If a table needs a new kind of cell the
 classes above don't cover, add the CSS rule to `comparison_template.html` rather than reaching
 for an inline `style=`.
+
+### Citations in test tables
+
+Every test table under *Shared Perturbation Tests & Outcomes* carries a Citation column in one
+format, produced by `cite_hover()` (Python, for the server-rendered species tables) and by
+`citeOne()` in the template's script (for the shared table, whose rows are built at load).
+
+The visible cell is **"Author, year"** &mdash; `Dun et al., 2011`, `Fletcher &amp; Mader, 2007`,
+`Mach, 2015`. That short form is computed **once**, by `short_cite()` in `render_sections.py`, and
+carried into `DOI_META` as `sh`. Both renderers read `sh`; neither reimplements the abbreviation
+rules. Two implementations of "how do we shorten an author list" drift, and the two halves of one
+table then cite the same paper two different ways.
+
+On hover the tooltip adds the title, the full author list, and the DOI as a link to the paper.
+Degradation is deliberate and two-stage: an unresolved `DOI_META` entry falls back to the bare DOI
+(still linked, since the DOI is always known), and a test with no DOI at all renders an em dash. A
+blank entry is a statement that the metadata is unknown &mdash; never a licence to invent a citation.
+
+**A shared test carries two DOIs, `m_d` and `c_d`.** Render one when they match and both,
+tinted `cite-sp1` / `cite-sp2`, when they differ. See the merge notes above for why.
 
 ---
 
@@ -640,10 +668,18 @@ itself, not only on its header strip:
 | Species-unique stat card | `<div class="pert-stat-card sp1">` |
 | Species-unique test panel | `<div class="unique-panel sp1">` + `<div class="unique-panel-head sp1">` |
 | Structural-differences column | `<div class="diff-col sp1-col">` |
+| Shared-tests panel | `<div class="unique-panel shared">` + `<div class="unique-panel-head shared">` |
+| Rewiring card spanning both networks | `<div class="diff-card both-diff">` |
 
 The modifier goes on **both** `.unique-panel` and `.unique-panel-head` — the first gives the card
 its species border, the second its tinted header. A panel with the modifier only on the header
 reads as a neutral grey card in a document where every other species element is coloured.
+
+**`shared` is a species modifier like `sp1` and `sp2`.** The three test tabs are one family, so
+the shared table takes the same `.unique-panel` shell as the two species tables and is headed in
+`--shared` — the colour this document already uses for *applies to both*. Anything that belongs
+to both networks rather than to one takes that colour: the shared panel, `both-diff` rewiring
+cards, `applies-shared` cells, `badge-shared`.
 
 **Species text colour comes from `--sp1-dk` / `--sp2-dk` / `--shared-dk`, never `--sp1` / `--sp2`
 / `--shared`.** The `-dk` tokens are the *ink* role — dark on a light ground, light on a dark one
@@ -656,6 +692,42 @@ Any new dark-ground value has to be added in **all five** places — the two dar
 `:root[data-theme="light"]` block that restores the light ink, `render_sp_colors_css()` and the
 `PALETTES` array feeding `applyPaletteVars()`. Missing the last one is silent: the switcher writes
 an inline custom property, which outranks every stylesheet rule.
+
+**The `--shared*` tokens are the exception: they are palette-independent.** `applyPaletteVars()`
+sets only `--sp1*` and `--sp2*`, because the two species colours change with the palette while
+"both" stays one fixed green. So a new `--shared*` token belongs in the **four stylesheet blocks
+only** (`:root`, the `prefers-color-scheme: dark` media query, and both `:root[data-theme=…]`
+blocks) and must NOT be added to `PALETTES`. `--shared-lt`, the light ground behind the shared
+panel header, was added this way. Declaring a token in only some of the four is the classic
+silent failure: it works in whichever theme you happened to test.
+
+### Anything that overflows a table must be `position: fixed`
+
+The citation tooltip taught this the hard way. A `.table-wrap` is `overflow-x: auto`, and per the
+CSS spec a non-`visible` value on one axis forces the other to compute to `auto` — so it clips
+**vertically** as well. `.unique-panel` is `overflow: hidden` on top of that. An absolutely
+positioned popover therefore gets cut off at the table's edge, and **no `z-index` rescues it**: a
+stacking order cannot escape an overflow clip. The symptom reads like a stacking bug (a tooltip on
+the first row looks like it is hidden behind the panel header), which sends you to the wrong fix.
+
+`.cite-tip` is `position: fixed` and placed by `placeCiteTip()` in the template: above the trigger
+when there is room, flipped below when there is not — the first rows of a table never have room —
+and clamped to the viewport horizontally so the last column does not run off the right edge. The
+listener is delegated from `document`, which is what lets one implementation serve both the
+server-rendered species tables and the shared table whose rows are built by script after load.
+
+Two things that will silently break this:
+
+- **A `transform`, `filter`, `perspective`, `will-change` or `contain` on any ancestor.** Each
+  makes `position: fixed` resolve against that element instead of the viewport, reinstating the
+  clip. Check before adding one to a table container — as of now the only transforms in the
+  stylesheet are the fullscreen canvas legend and the provenance disclosure arrow, neither of
+  which is an ancestor of a table.
+- **Removing the `.cite-tip::before` bridge.** The tooltip holds a clickable DOI, so the pointer
+  has to travel into it; the bridge is an `inset: -10px` transparent ring that keeps the hover
+  alive across the gap. It is a ring rather than a strip below the tooltip precisely because the
+  tooltip flips sides. Visibility is on `:focus-within`, not `:focus`, so tabbing onto the link
+  inside does not dismiss it.
 
 ### `.diff-grid` column widths are pinned
 
@@ -1042,6 +1114,25 @@ the same tab markup as `#sub-pert-sources`, and `switchTab` is scoped to the nea
 `.tab-group`, so the two groups on the page operate independently — but their pane ids must stay
 distinct (`tab-shared-tests` / `tab-sp1-tests` / `tab-sp2-tests` versus `tab-sp{1,2}-pert`). The
 tab button stays a plain `.tab-btn`; the species tint lives on the `.unique-panel` inside it.
+
+**All three tables use one row format.** The shared table's rows are built by the template's
+script rather than rendered here, which is exactly why it drifted from the species tables and had
+to be brought back: it once carried a red row tint, bold text on failures, ✓/✗ glyphs, an inline
+`Courier New` on the type cell, and gene names with the underscores stripped. A reader switching
+tabs is comparing the same kind of result, so two visual languages for it is a defect, not a
+style choice. The shared format is now:
+
+| Cell | Rendering |
+|------|-----------|
+| Gene / perturbation | plain `<td>`, verbatim including underscores |
+| Type | `<td><code>` with no inline font |
+| Expected / predicted | `direction-up` / `direction-dn` / `direction-nc` arrow |
+| Result | `.badge badge-pass` / `badge-fail` &mdash; **not** a ✓/✗ glyph |
+| Citation | `cite_hover()` / `citeOne()` &mdash; see *Citations in test tables* |
+| Row | no background tint, no bold; a failure is marked by its badge alone |
+
+If you change one of these, change it in both `render_unique_panel()` and the template's
+`SHARED_TESTS.forEach` block in the same edit.
 
 ---
 

@@ -517,9 +517,72 @@ def render_header(cmp_data, prose):
     )
 
 
-def render_unique_panel(cmp_data, key, prose):
+def short_cite(meta):
+    """'Dun et al., 2011' — the compact form for a table cell.
+
+    `au` from fetch_doi_meta.py is up to three family names plus "et al.", which
+    is 48 characters at worst and too wide for a column that sits beside six
+    others. This is the conventional in-text short form instead: one name, two
+    joined by an ampersand, or the first name and "et al." beyond that.
+
+    Computed once here and carried into DOI_META so the server-rendered species
+    tables and the template's script for the shared table cannot drift into two
+    different citation styles.
+    """
+    au = (meta.get("au") or "").strip()
+    yr = meta.get("yr")
+    if not au:
+        return str(yr) if yr else ""
+    names = [n.strip() for n in au.split(",") if n.strip()]
+    many = len(names) > 2 or au.endswith("et al.")
+    first = names[0].replace(" et al.", "").strip() if names else ""
+    # Escaped here, not by the caller: the result is inserted as markup on both
+    # paths (Python cell and DOI_META.sh read by the template's script), so it
+    # has to be safe HTML by the time it leaves this function.
+    if many:
+        who = f"{esc(first)} et al."
+    elif len(names) == 2:
+        who = f"{esc(names[0])} &amp; {esc(names[1])}"
+    else:
+        who = esc(first)
+    return f"{who}, {yr}" if yr else who
+
+
+def cite_hover(doi, doi_meta):
+    """A citation cell reading 'Author, year', with the detail on hover.
+
+    The short form is what a reader scans down the column; the full title,
+    author list and a link to the paper matter only when one row is being
+    checked, so they go in a tooltip rather than widening the column the way the
+    evidence-provenance tables do.
+
+    Degrades twice: to a bare DOI when no metadata resolved (a blank DOI_META
+    entry is a fact about our knowledge, not a licence to invent a citation),
+    and to an em dash when there is no DOI at all.
+    """
+    if not doi:
+        return '<td class="dim">&mdash;</td>'
+    meta = doi_meta.get(doi) or {}
+    title = (meta.get("ti") or "").strip()
+    au = esc((meta.get("au") or "").strip())
+    short = short_cite(meta)
+    link = (f'<a class="ct-doi" href="https://doi.org/{esc(doi)}" '
+            f'target="_blank" rel="noopener">doi:{esc(doi)}</a>')
+    if not short:
+        # Nothing resolved — show the DOI itself, still linked.
+        return f'<td class="dim"><span class="cite" tabindex="0">{esc(doi)}' \
+               f'<span class="cite-tip">{link}</span></span></td>'
+    tip = ((f'<span class="ct-ti">{esc(title)}</span>' if title else "")
+           + (f'<span class="ct-au">{au}</span>' if au else "")
+           + link)
+    return (f'<td class="dim"><span class="cite" tabindex="0">{short}'
+            f'<span class="cite-tip">{tip}</span></span></td>')
+
+
+def render_unique_panel(cmp_data, key, prose, doi_meta=None):
     sp = cmp_data.get(key, {})
     tests = cmp_data.get(f"{key}_unique_tests", [])
+    doi_meta = doi_meta or {}
     show_cite = any(t.get("d") for t in tests)
     head = ("<th>Gene / Perturbation</th><th>Type</th><th>Expected</th>"
             "<th>Predicted</th><th>Correct?</th>")
@@ -530,11 +593,7 @@ def render_unique_panel(cmp_data, key, prose):
     for t in tests:
         badge = ('<span class="badge badge-pass">Pass</span>' if t.get("ok")
                  else '<span class="badge badge-fail">Fail</span>')
-        cite = ""
-        if show_cite:
-            doi = t.get("d")
-            cite = (f'<td class="dim">{esc(doi)}</td>' if doi
-                    else '<td class="dim">&mdash;</td>')
+        cite = cite_hover(t.get("d"), doi_meta) if show_cite else ""
         rows.append(
             f'          <tr><td>{esc(t.get("gene", ""))}</td>'
             f'<td><code>{esc(t.get("pt", ""))}</code></td>'
@@ -634,13 +693,14 @@ def render_fail_row(rec, note, trait):
     )
 
 
-def render_perturbations(cmp_data, prose, warnings=None):
+def render_perturbations(cmp_data, prose, doi_meta=None, warnings=None):
     shared = cmp_data.get("shared_tests", [])
     failures = cmp_data.get("shared_failures", [])
     divergent = cmp_data.get("divergent_tests", [])
     sp1_u = cmp_data.get("sp1_unique_tests", [])
     sp2_u = cmp_data.get("sp2_unique_tests", [])
     sp1, sp2 = cmp_data.get("sp1", {}), cmp_data.get("sp2", {})
+    doi_meta = doi_meta or {}
 
     # A shared test is divergent when one species passes and the other fails —
     # that is the only case where the two predictions are demonstrably
@@ -695,14 +755,23 @@ def render_perturbations(cmp_data, prose, warnings=None):
     # the gene column to wrap. One at a time each spans the page. `switchTab` is
     # scoped to the nearest .tab-group, so this group and the one in
     # #sub-pert-sources operate independently.
+    # Same .unique-panel shell as the two species tabs, in the --shared colour
+    # this document uses everywhere else for "applies to both". The rows
+    # themselves are filled by the template's script from SHARED_TESTS.
     shared_table = (
-        '    <div class="table-wrap"><table class="pert-table" id="shared-test-table">\n'
-        '      <thead><tr><th>Gene / Perturbation</th><th>Type</th><th>Expected</th>'
+        '    <div class="unique-panel shared">\n'
+        '      <div class="unique-panel-head shared">Shared perturbations '
+        f'&mdash; tested in both networks ({len(shared)})</div>\n'
+        '      <div class="table-wrap">\n'
+        '        <table class="pert-table" id="shared-test-table">\n'
+        '          <thead><tr><th>Gene / Perturbation</th><th>Type</th><th>Expected</th>'
         f'<th>{esc(common_name(sp1))} pred.</th><th>{esc(common_name(sp2))} pred.</th>'
-        f'<th>{esc(common_name(sp1))} &#10003;</th>'
-        f'<th>{esc(common_name(sp2))} &#10003;</th></tr></thead>\n'
-        '      <tbody id="shared-tbody"></tbody>\n'
-        '    </table></div>\n'
+        f'<th>{esc(common_name(sp1))} result</th>'
+        f'<th>{esc(common_name(sp2))} result</th><th>Citation</th></tr></thead>\n'
+        '          <tbody id="shared-tbody"></tbody>\n'
+        '        </table>\n'
+        '      </div>\n'
+        '    </div>\n'
     )
     out += (
         '<div class="tab-group">\n'
@@ -721,10 +790,10 @@ def render_perturbations(cmp_data, prose, warnings=None):
         f'{shared_table}'
         '  </div>\n'
         '  <div id="tab-sp1-tests" class="tab-pane">\n'
-        f'{render_unique_panel(cmp_data, "sp1", prose)}\n'
+        f'{render_unique_panel(cmp_data, "sp1", prose, doi_meta)}\n'
         '  </div>\n'
         '  <div id="tab-sp2-tests" class="tab-pane">\n'
-        f'{render_unique_panel(cmp_data, "sp2", prose)}\n'
+        f'{render_unique_panel(cmp_data, "sp2", prose, doi_meta)}\n'
         '  </div>\n'
         '</div>\n'
     )
@@ -743,9 +812,14 @@ def render_dois(cmp_data, prose):
     sp1_dois = edge_map(cmp_data.get("sp1", {}))
     sp2_dois = edge_map(cmp_data.get("sp2", {}))
     known = set(cmp_data.get("doi_union", []))
-    meta = {d: m for d, m in (prose or {}).items() if d in known}
+    meta = {d: dict(m) for d, m in (prose or {}).items() if d in known}
     for d in sorted(known):
         meta.setdefault(d, {"au": "", "ti": "", "yr": 0})
+    # `sh` is the short "Author, year" the table cells display. Derived here so
+    # the template's script renders the same string as cite_hover() does for the
+    # species tables, rather than reimplementing the abbreviation rules in JS.
+    for d, m in meta.items():
+        m["sh"] = short_cite(m)
 
     return (
         "// Generated by Agent/comparison/render_sections.py — do not hand-edit.\n"
@@ -1243,7 +1317,7 @@ def main():
                 cmp_data, load_prose(wd, "_prose_header.json", warnings)),
             "_sec_perturbations.html": render_perturbations(
                 cmp_data, load_prose(wd, "_prose_perturbations.json", warnings),
-                warnings),
+                doi_meta, warnings),
             "_sec_dois.js": render_dois(cmp_data, doi_meta),
             "_sec_provenance.html": render_pert_sources(
                 cmp_data, load_prose(wd, "_prose_pert_sources.json", warnings),
