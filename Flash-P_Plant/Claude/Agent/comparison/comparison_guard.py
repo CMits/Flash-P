@@ -89,12 +89,37 @@ def extract_dois(text):
             found.add(doi)
     return found
 
-# Style constants — must match Agent/comparison/hierarchical_layout.py.
-X_MIN, X_MAX = 130.0, 503.0
-Y_TOP, Y_BOTTOM = 50.0, 610.0
-PORT_INSET = 8.2
-AXIS_EPS = 0.6          # a segment leg shorter than this counts as zero
-NODE_CLEARANCE = 12.0   # drawn node radius (10) plus a little
+# Style constants come from the layout module itself rather than being restated
+# here. They used to be duplicated, which silently made this file the second
+# opinion on the house geometry; the moment the layout grew its canvas the two
+# disagreed and the gate rejected correct output. hierarchical_layout.py sits
+# in this directory and, like every script here, runs as a script — so a plain
+# import works, but resolve the path from __file__ so an odd cwd cannot break it.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hierarchical_layout as HL     # noqa: E402
+
+X_MIN, X_MAX = HL.X_MIN, HL.X_MAX
+Y_TOP = HL.Y_TOP
+Y_BOTTOM_MAX = HL.Y_BOTTOM_MAX      # the y band is sized per run; see check_canvas_style
+PORT_INSET = HL.PORT_INSET
+AXIS_EPS = HL.AXIS_EPS              # a segment leg shorter than this counts as zero
+
+# Bend budget. A single-hop edge between two nodes at different x cannot draw
+# with fewer than two bends, so a mean near 2 is the floor an orthogonal layout
+# can reach. Across every comparison in the archive the mean lands between 1.8
+# and 2.5, so it is the reliable regression detector: it moves as soon as
+# chains start staircasing again.
+#
+# One badly bent edge is NOT a regression. Some long edges genuinely cannot
+# straighten — Gibberellin→Bud_Outgrowth crosses ten layers and every column it
+# could occupy puts it on top of another edge or through a node glyph — so its
+# bends are earned. What distinguishes a constrained edge from a broken router
+# is how many there are: the archive runs 0–5 such edges out of 75–106 (under
+# 5%), where a router that has stopped straightening chains would put most of
+# its long edges over the line at once.
+MAX_MEAN_BENDS = 3.0
+MAX_EDGE_BENDS = 10        # above this, an edge is jogging most layers it crosses
+MAX_JAGGED_SHARE = 0.10    # tolerated fraction of edges allowed to be that bent
 
 
 class Report:
@@ -1077,44 +1102,78 @@ def check_css_classes(sections, rep):
 
 # ── verify: canvas style ──────────────────────────────────────────────────
 
-def check_canvas_style(panels, rep):
+def check_canvas_style(panels, rep, band=None):
+    """Orthogonality, port attachment and band containment.
+
+    `band` is the extent hierarchical_layout.py recorded for THIS run. Neither
+    edge of the drawing is a constant any more — the height has been an output
+    of size_bands() for a while and the width is now an output of solve_width()
+    — so checking against the module constants flagged every node below
+    y=1400 on a normal 17-layer drawing, and would flag every node right of
+    x=570 now. The constants remain the fallback for a run with no audit.
+    """
     if not panels:
         return
     sp1, sp2 = panels["SP1_DATA"], panels["SP2_DATA"]
+    bx = (band or {}).get("x") or [X_MIN, X_MAX]
+    by = (band or {}).get("y") or [Y_TOP, Y_BOTTOM_MAX]
 
     diagonals = 0
-    collisions = []
+    collisions = set()
     out_of_band = []
     bad_ports = 0
     for panel in (sp1, sp2):
         nodes = {n["id"]: n for n in panel.get("nodes", [])}
         for n in nodes.values():
-            if not (X_MIN - 1 <= n["x"] <= X_MAX + 1 and Y_TOP - 1 <= n["y"] <= Y_BOTTOM + 1):
+            if not (bx[0] - 1 <= n["x"] <= bx[1] + 1
+                    and by[0] - 1 <= n["y"] <= by[1] + 1):
                 out_of_band.append(n["id"])
         for e in panel.get("edges", []):
             bp = e.get("bp") or []
             if len(bp) < 2:
                 rep.fail("NO-WAYPOINTS", f"edge {e['s']}→{e['t']} has no bp polyline")
                 continue
-            s, t = nodes.get(e["s"]), nodes.get(e["t"])
-            if s and abs(abs(bp[0][1] - s["y"]) - PORT_INSET) > 1.5:
-                bad_ports += 1
-            if t and abs(abs(bp[-1][1] - t["y"]) - PORT_INSET) > 1.5:
-                bad_ports += 1
-            for a, b in zip(bp, bp[1:]):
-                dx, dy = abs(b[0] - a[0]), abs(b[1] - a[1])
-                if dx > AXIS_EPS and dy > AXIS_EPS:
-                    diagonals += 1
+            # A port sits a fixed inset from the node centre — normally on the
+            # top or bottom boundary, so the offset is in y; but a node with
+            # more edges on one side than its glyph can hold sends the overflow
+            # out of its left or right face, where the same inset is in x. Both
+            # are attachments; what would not be one is a polyline end that is
+            # near neither.
+            for node, end, arriving in ((nodes.get(e["s"]), bp[0], False),
+                                        (nodes.get(e["t"]), bp[-1], True)):
+                if not node:
                     continue
-                for n in nodes.values():
-                    if n["id"] in (e["s"], e["t"]):
-                        continue
-                    x0, x1 = sorted((a[0], b[0]))
-                    y0, y1 = sorted((a[1], b[1]))
-                    if dx <= AXIS_EPS and abs(n["x"] - a[0]) < NODE_CLEARANCE and y0 < n["y"] < y1:
-                        collisions.append((e["s"], e["t"], n["id"]))
-                    elif dy <= AXIS_EPS and abs(n["y"] - a[1]) < NODE_CLEARANCE and x0 < n["x"] < x1:
-                        collisions.append((e["s"], e["t"], n["id"]))
+                # Both coordinates matter. Checking only the inset lets an end
+                # sit the right distance below its node and sixty px to the side
+                # of it — still a detached edge, and one that reads as belonging
+                # to whatever it happens to land on instead.
+                #
+                # The inset is not one number: it is whatever clears the shape
+                # this node draws as, and a species-unique node draws larger.
+                # The guard cannot see which panel owns a unique node, so accept
+                # either size — the point is to catch ends nowhere near their
+                # node, not to re-derive the layout's arithmetic.
+                ty = node.get("ty", "GENE")
+                dx, dy = abs(end[0] - node["x"]), abs(end[1] - node["y"])
+                insets = {HL.glyph_metrics(ty, u)[1] for u in (False, True)}
+                if not arriving:
+                    insets.add(PORT_INSET)   # a leaving stub draws no symbol
+                x_max = HL.glyph_metrics(ty)[2]
+                on_face = (any(abs(dy - i) <= 1.5 for i in insets)
+                           and dx <= x_max + 1.5)
+                on_side = (any(abs(dx - i) <= 1.5 for i in insets)
+                           and dy <= HL.SIDE_PORT_Y_MAX + 1.5)
+                if not (on_face or on_side):
+                    bad_ports += 1
+            for a, b in zip(bp, bp[1:]):
+                if abs(b[0] - a[0]) > AXIS_EPS and abs(b[1] - a[1]) > AXIS_EPS:
+                    diagonals += 1
+        # "Crosses an unrelated node" is defined once, in hierarchical_layout,
+        # because simplify_bends consults it before it keeps a bend-removing
+        # move. Two definitions would let the layout straighten an edge through
+        # a glyph the gate then complains about.
+        collisions |= HL.audit_node_hits(panel.get("nodes", []),
+                                         panel.get("edges", []))
 
     if diagonals:
         rep.fail("NON-ORTHOGONAL",
@@ -1129,8 +1188,8 @@ def check_canvas_style(panels, rep):
                     f"(±{PORT_INSET}px)")
     if out_of_band:
         rep.fail("OUT-OF-BAND",
-                 f"{len(out_of_band)} node(s) fall outside the canvas band "
-                 f"x∈[{X_MIN},{X_MAX}] y∈[{Y_TOP},{Y_BOTTOM}]: "
+                 f"{len(out_of_band)} node(s) fall outside the band this run "
+                 f"recorded, x∈[{bx[0]},{bx[1]}] y∈[{by[0]},{by[1]}]: "
                  f"{', '.join(out_of_band[:6])}")
     if collisions:
         uniq = sorted(set(collisions))
@@ -1161,6 +1220,124 @@ def check_canvas_style(panels, rep):
                  "differently in the two panels.")
     elif shared_e:
         rep.passed(f"all {len(shared_e)} conserved edges are routed identically")
+
+
+def check_edge_overlap(panels, rep):
+    """Edges the reader cannot pick apart.
+
+    Overlap is defined once, in hierarchical_layout.audit_overlaps, so the gate
+    and the layout's own audit can never drift into two different notions of it.
+
+    Coincident segments are a hard failure: they are the same ink, so no amount
+    of zooming separates them and clicking one gives you the other's citation.
+    Sub-threshold pairs out in open field are a routing bug and warn. Sub-
+    threshold pairs against a node are the port fan — a high-degree node cannot
+    spread its stubs across a 20px glyph, and the renderer's edge chooser is
+    what resolves those — so they are not reported.
+    """
+    if not panels:
+        return
+    for name, panel in (("SP1", panels["SP1_DATA"]), ("SP2", panels["SP2_DATA"])):
+        r = HL.audit_overlaps(panel.get("nodes", []), panel.get("edges", []))
+        if r["collinear"]:
+            detail = "; ".join(r["worst"][:3])
+            rep.fail("EDGE-OVERLAP",
+                     f"{name}: {r['collinear']} pair(s) of edge segments are drawn on top "
+                     f"of each other ({detail}). Regenerate with hierarchical_layout.py.")
+        elif r["segments"]:
+            rep.passed(f"{name}: no coincident edge segments ({r['segments']} legs)")
+        if r["open_field"]:
+            rep.warning("EDGE-CROWDED",
+                        f"{name}: {r['open_field']} edge-segment pair(s) sit closer than the "
+                        f"{r['threshold_world']:.1f}-unit pick threshold away from any node "
+                        f"(fit scale ≈ {r['fit_scale_estimate']}).")
+
+        # Jaggedness is the other half of readability, and it moves against
+        # overlap: the cheapest way to separate two edges is to bend one of
+        # them. Warn rather than fail — a bend is always followable, unlike
+        # coincident ink — but say so, because a drawing that has drifted back
+        # to a staircase per layer is one nobody can trace by eye.
+        edges = panel.get("edges", [])
+        bends = [max(0, len(e.get("bp") or []) - 2) for e in edges]
+        if bends:
+            mean = sum(bends) / len(bends)
+            jagged = sum(1 for b in bends if b > MAX_EDGE_BENDS)
+            if mean > MAX_MEAN_BENDS or jagged > MAX_JAGGED_SHARE * len(bends):
+                rep.warning("EDGE-JAGGED",
+                            f"{name}: {sum(bends)} bends over {len(edges)} edges "
+                            f"({mean:.1f} mean, {max(bends)} worst, {jagged} edge(s) over "
+                            f"{MAX_EDGE_BENDS} bends; budget {MAX_MEAN_BENDS} mean and "
+                            f"{MAX_JAGGED_SHARE:.0%} of edges). Long edges should read as "
+                            "columns — check straighten_chains and simplify_bends in "
+                            "hierarchical_layout.py.")
+
+
+def load_layout_audit(work_dir):
+    """`_layout_audit.json`, or None. The band and the label size are solved
+    per run, so the checks that depend on them read the run's own record."""
+    path = os.path.join(work_dir, "_layout_audit.json")
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def check_labels_and_band(work_dir, panels, rep, audit=None):
+    """Node names that collide, and rows squeezed past their own separations.
+
+    Both are recorded by hierarchical_layout.py on every run and neither was
+    gated. `layer_overflow` in particular only ever printed a WARNING to
+    stdout, so a row compressed until its glyphs touched shipped silently.
+
+    The label size is solved per run, so it is read back from the audit and the
+    measurement redone here rather than trusted — same posture as the overlap
+    gate, which recomputes instead of reading a number off the file.
+    """
+    if not panels:
+        return
+    if audit is None:
+        audit = load_layout_audit(work_dir)
+    if audit is None:
+        rep.fail("LAYOUT-AUDIT-UNREADABLE",
+                 "_layout_audit.json is missing or unparseable — re-run "
+                 "hierarchical_layout.py.")
+        return
+
+    overflow = audit.get("layer_overflow") or {}
+    if overflow:
+        worst = max(overflow.values())
+        rep.fail("LAYER-OVERFLOW",
+                 f"{len(overflow)} layer(s) were compressed past their minimum "
+                 f"separations to fit the x band (worst {worst:.0f} units over): "
+                 f"{overflow}. Glyphs and names end up closer than they are drawn "
+                 "wide. The band is solved from demand in hierarchical_layout.py — "
+                 "an overflow here means it could not reach what the row needed.")
+    else:
+        band = audit.get("x_band") or {}
+        rep.passed(f"no layer overflowed the x band "
+                   f"(band {band.get('width', '?')} for a demand of "
+                   f"{band.get('natural_demand', '?')})")
+
+    size = (audit.get("label") or {}).get("world_size")
+    if not size:
+        return
+    ids = [n["id"] for p in panels.values() for n in p.get("nodes", [])]
+    HL.plan_labels(sorted(set(ids)), size)
+    hits = sorted(set(HL.audit_label_overlaps(panels["SP1_DATA"].get("nodes", [])))
+                  | set(HL.audit_label_overlaps(panels["SP2_DATA"].get("nodes", []))))
+    if hits:
+        rep.fail("LABEL-OVERLAP",
+                 f"{len(hits)} pair(s) of node names are drawn on top of each other "
+                 f"({'; '.join(hits[:4])}). A name overlapping its neighbour's reads "
+                 "as neither. sep() reserves for this — regenerate with "
+                 "hierarchical_layout.py.")
+    else:
+        rendered = (audit.get("label") or {}).get("rendered_px")
+        rep.passed(f"no node names overlap (drawn at {size} world units, "
+                   f"≈{rendered} px at the panel fit)")
 
 
 # ── verify entry point ────────────────────────────────────────────────────
@@ -1203,7 +1380,10 @@ def verify(work_dir, strict=False):
     check_css_classes(sections, rep)
     check_layout_overrides(sections, rep)
     panels = check_canvas_ids(sections, cmp_data, rep)
-    check_canvas_style(panels, rep)
+    layout_audit = load_layout_audit(work_dir)
+    check_canvas_style(panels, rep, (layout_audit or {}).get("bounds"))
+    check_edge_overlap(panels, rep)
+    check_labels_and_band(work_dir, panels, rep, layout_audit)
 
     return rep.render(strict)
 

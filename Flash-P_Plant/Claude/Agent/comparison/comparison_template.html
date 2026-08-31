@@ -169,6 +169,8 @@ canvas { display: block; width: 100%; cursor: default; }
 .ett-sign.act { color: rgba(44,127,184,1); }
 .ett-sign.inh { color: rgba(215,48,31,1); }
 .ett-doi-link { color: #4A90E2; word-break: break-all; display: block; }
+.ett-choice { padding: 5px 7px; margin: 2px -3px; border-radius: 4px; cursor: pointer; line-height: 1.4; }
+.ett-choice:hover { background: var(--bg2); }
 .ett-ref { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
 .ett-ref-title { font-style: italic; line-height: 1.4; margin-bottom: 3px; }
 .ett-ref-meta { font-size: .72rem; color: var(--fg2); margin-bottom: 3px; }
@@ -978,17 +980,22 @@ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 // SLOT:START:SP_COLORS
 // Species colour constants — filled by Canvas agent.
-// Must define: SP1_HEX, SP1_LT_L, SP1_LT_D, SP1_DK,
-//              SP2_HEX, SP2_LT_L, SP2_LT_D, SP2_DK,
+// Must define: SP1_HEX, SP1_LT_L, SP1_LT_D, SP1_DK, SP1_DK_D,
+//              SP2_HEX, SP2_LT_L, SP2_LT_D, SP2_DK, SP2_DK_D,
 //              SP1_ACCENT, SP2_ACCENT, SP1_LABEL, SP2_LABEL
+// SP*_DK_D is the dark-ground ink — PALETTES below reads it, so leaving it out
+// of these defaults threw a ReferenceError that took the whole script block
+// with it, and the canvases never got built at all.
 const SP1_HEX   = '#C2600A';
 const SP1_LT_L  = '#FEF3E8';
 const SP1_LT_D  = '#2A1A08';
 const SP1_DK    = '#7A3605';
+const SP1_DK_D  = '#F5933D';
 const SP2_HEX   = '#2775B8';
 const SP2_LT_L  = '#EAF3FC';
 const SP2_LT_D  = '#0B1E30';
 const SP2_DK    = '#1A4F88';
+const SP2_DK_D  = '#77B1E2';
 const SP1_ACCENT = SP1_HEX;
 const SP2_ACCENT = SP2_HEX;
 const SP1_LABEL = 'Species 1-specific node';
@@ -1211,6 +1218,15 @@ const NODE_COLORS = {
    panel's own subset — is what keeps a conserved node on the same pixel in both
    canvases. Fitting per panel would rescale the smaller network and destroy the
    registration the joint layout exists to guarantee. */
+/* Label geometry, solved by hierarchical_layout.py and emitted beside the
+   coordinates. The layout reserved each row's width for exactly this size and
+   this wrap (see sep()), so the renderer must not pick its own — drawing a
+   label larger than what was reserved puts it back through the neighbour.
+   The fallback is only for a _sec_canvas.js written before labels moved out
+   of the glyphs. */
+const LB = (typeof LABEL_STYLE!=='undefined' && LABEL_STYLE)
+  ? LABEL_STYLE : {size:6.5, lineGap:1.15, glyphGap:2.5, block:17.5};
+
 let _unionBB = null;
 function unionBounds(){
   if(_unionBB) return _unionBB;
@@ -1219,15 +1235,29 @@ function unionBounds(){
   [ (typeof SP1_DATA!=='undefined') ? SP1_DATA : null,
     (typeof SP2_DATA!=='undefined') ? SP2_DATA : null ].forEach(d=>{
     if(!d) return;
-    (d.nodes||[]).forEach(n=>eat(n.x??0, n.y??0));
+    /* Names hang below their glyphs and are part of the drawing, so the fit
+       has to cover them or the bottom row's label is cropped by the panel.
+       Measured per node — most names are one line, and reserving two for all
+       of them pads the whole drawing for the few that wrap. */
+    (d.nodes||[]).forEach(n=>{
+      const ln = (n.lb && n.lb.length) ? n.lb.length : 1;
+      eat(n.x??0, n.y??0);
+      eat(n.x??0, (n.y??0) + LB.glyphGap + ln*LB.size*LB.lineGap);
+    });
     (d.edges||[]).forEach(e=>(e.bp||[]).forEach(p=>eat(p[0],p[1])));
   });
   if(!isFinite(x0)){ x0=y0=0; x1=y1=1; }
-  const M=16;   // largest node radius (14) plus label overhang
+  const M=16;   // largest node radius (14) plus a little air
   _unionBB={x0:x0-M, y0:y0-M, x1:x1+M, y1:y1+M};
   return _unionBB;
 }
 const FIT_PAD = 14;   // screen-px breathing room left around a fitted graph
+/* Panel height. PANEL_H mirrors PANEL_CANVAS_H in hierarchical_layout.py — the
+   layout solves the band width, label size and lane spacing against it, so
+   changing one without the other silently invalidates all three. PANEL_H_CHROME
+   is what the page needs around the canvas (section heading, preamble, panel
+   header, caption) for the whole panel to land in one screen. */
+const PANEL_H = 700, PANEL_H_CHROME = 140, PANEL_H_MIN = 420;
 const FS_LEGEND_GUTTER = 40;   // 20px clear either side of the fullscreen legend
 
 /* Build the vertical legend shown inside a maximised panel. The node-type rows
@@ -1258,7 +1288,7 @@ function fillFSLegend(box){
   box.dataset.filled = '1';
 }
 
-class ForceGraph {
+class HierarchicGraph {
   constructor(canvasId, data, accentColor, uniqueSet, tooltipId, doiMap){
     this.canvas = document.getElementById(canvasId);
     this.ctx = this.canvas.getContext('2d');
@@ -1269,7 +1299,7 @@ class ForceGraph {
     this.edgeTipEl = document.getElementById(canvasId.replace('canvas-','ett-'));
     this.fsLegendEl = document.getElementById(canvasId.replace('canvas-','fs-legend-'));
     this.doiMap = doiMap || {};
-    this.nodes = data.nodes.map(n=>({...n, x: n.x ?? 0, y: n.y ?? 0, vx:0, vy:0}));
+    this.nodes = data.nodes.map(n=>({...n, x: n.x ?? 0, y: n.y ?? 0}));
     this.nodeMap = Object.fromEntries(this.nodes.map(n=>[n.id,n]));
     this.dpr = Math.min(window.devicePixelRatio||1,2);
     this.W = 0; this.H = 0;
@@ -1359,7 +1389,16 @@ class ForceGraph {
     const rect = wrap.getBoundingClientRect();
     const isFS = document.fullscreenElement===wrap || document.webkitFullscreenElement===wrap;
     this.W = rect.width;
-    this.H = isFS ? rect.height : 660;
+    /* PANEL_H mirrors PANEL_CANVAS_H in hierarchical_layout.py, which solves
+       the band width, the label size and the lane spacing against it — so the
+       two must not drift. It is then clamped again to what the window can
+       actually show, because a panel taller than the viewport makes the reader
+       scroll a diagram whose whole point is being taken in at a glance. The
+       drawing is fitted either way, so a shorter panel costs zoom, not content;
+       the maximise button is there when a dense graph needs the room. */
+    this.H = isFS ? rect.height
+                  : Math.max(PANEL_H_MIN,
+                             Math.min(PANEL_H, window.innerHeight - PANEL_H_CHROME));
     this.canvas.width  = this.W * this.dpr;
     this.canvas.height = this.H * this.dpr;
     this.canvas.style.width  = this.W + 'px';
@@ -1428,8 +1467,13 @@ class ForceGraph {
       const sx=e.clientX-rect.left, sy=e.clientY-rect.top;
       const {x,y}=this.screenToWorld(sx,sy);
       if(!this.nodeAt(x,y)){
-        const edge=this.edgeAt(x,y);
-        if(edge){ this.selectedEdge=edge; this.showEdgeTip(edge,sx,sy); }
+        /* A high-degree node's fan cannot be spread far enough for its edges
+           to be individually clickable — the layout keeps them off each other,
+           but several still land within the threshold. Offer the choice rather
+           than picking one silently. */
+        const cands=this.edgesAt(x,y);
+        if(cands.length>1){ this.showEdgeChooser(cands,sx,sy); }
+        else if(cands.length===1){ this.selectedEdge=cands[0]; this.showEdgeTip(cands[0],sx,sy); }
         else { this.selectedEdge=null; this.edgeTipEl.classList.remove('visible'); }
         this.draw();
       }
@@ -1453,21 +1497,35 @@ class ForceGraph {
     })||null;
   }
 
-  edgeAt(wx,wy){
+  /* Every edge within the pick threshold, nearest first.
+
+     This used to return the first edge inside the threshold, in whatever order
+     species_payload() happened to emit them — so in a crowded region the edge
+     you got was arbitrary, and often not the one under the cursor. Ranking by
+     true distance makes hovering deterministic, and returning the whole list
+     lets a click offer the alternatives instead of guessing. */
+  edgesAt(wx,wy){
     const THRESH=7/this.scale;
+    const hits=[];
     for(const e of this.data.edges){
       const pts=e.bp;
       if(!pts||pts.length<2) continue;
+      let best=Infinity;
       for(let i=0;i<pts.length-1;i++){
         const [x1,y1]=pts[i],[x2,y2]=pts[i+1];
         const dx=x2-x1,dy=y2-y1,len2=dx*dx+dy*dy;
         if(len2<0.01) continue;
         const t=Math.max(0,Math.min(1,((wx-x1)*dx+(wy-y1)*dy)/len2));
-        if(Math.hypot(wx-(x1+t*dx),wy-(y1+t*dy))<THRESH) return e;
+        const d=Math.hypot(wx-(x1+t*dx),wy-(y1+t*dy));
+        if(d<best) best=d;
       }
+      if(best<THRESH) hits.push({edge:e,dist:best});
     }
-    return null;
+    hits.sort((a,b)=>a.dist-b.dist);
+    return hits.map(h=>h.edge);
   }
+
+  edgeAt(wx,wy){ return this.edgesAt(wx,wy)[0]||null; }
 
   showNodeTip(n,sx,sy){
     const tt=this.tooltipEl;
@@ -1484,6 +1542,38 @@ class ForceGraph {
     if(ty+120>this.H) ty=sy-110;
     tt.style.left=tx+'px'; tt.style.top=ty+'px';
     tt.classList.add('visible');
+  }
+
+  /* Position the edge tip beside the cursor, flipping left near the wall. */
+  _placeEdgeTip(sx,sy){
+    const wrap=this.canvas.parentElement.getBoundingClientRect();
+    let tx=sx+14;
+    if(tx+290>wrap.width) tx=Math.max(4,sx-294);
+    this.edgeTipEl.style.left=tx+'px';
+    this.edgeTipEl.style.top=Math.max(4,sy-20)+'px';
+    this.edgeTipEl.classList.add('visible');
+  }
+
+  /* One row per edge under the cursor. Hovering a row highlights that edge on
+     the canvas, so the reader can tell the candidates apart before committing;
+     clicking one opens its citation. */
+  showEdgeChooser(cands,sx,sy){
+    const rows=cands.map((e,i)=>{
+      const sign=e.x>0?'→':'⊣';
+      const sc=e.x>0?'act':'inh';
+      return `<div class="ett-choice" data-i="${i}">${e.s.replace(/_/g,' ')} `
+           + `<span class="ett-sign ${sc}">${sign}</span> ${e.t.replace(/_/g,' ')}</div>`;
+    }).join('');
+    this.edgeTipEl.innerHTML=
+      `<button class="ett-close" onclick="this.parentElement.classList.remove('visible')">✕</button>`
+      + `<div class="ett-hdr">${cands.length} edges here</div>${rows}`;
+    this.edgeTipEl.querySelectorAll('.ett-choice').forEach(el=>{
+      const e=cands[+el.dataset.i];
+      el.addEventListener('mouseenter',()=>{ this.hoveredEdge=e; this.draw(); });
+      el.addEventListener('mouseleave',()=>{ this.hoveredEdge=null; this.draw(); });
+      el.addEventListener('click',()=>{ this.selectedEdge=e; this.showEdgeTip(e,sx,sy); this.draw(); });
+    });
+    this._placeEdgeTip(sx,sy);
   }
 
   showEdgeTip(e,sx,sy){
@@ -1506,64 +1596,14 @@ class ForceGraph {
       <button class="ett-close" onclick="this.parentElement.classList.remove('visible')">✕</button>
       <div class="ett-hdr">${e.s.replace(/_/g,' ')} <span class="ett-sign ${sc}">${sign}</span> ${e.t.replace(/_/g,' ')}</div>
       ${refHtml}`;
-    const wrap=this.canvas.parentElement.getBoundingClientRect();
-    let tx=sx+14;
-    if(tx+290>wrap.width) tx=Math.max(4,sx-294);
-    this.edgeTipEl.style.left=tx+'px';
-    this.edgeTipEl.style.top=Math.max(4,sy-20)+'px';
-    this.edgeTipEl.classList.add('visible');
+    this._placeEdgeTip(sx,sy);
   }
 
-  init(){
-    const W=this.W, H=this.H;
-    this.nodes.forEach(n=>{
-      if(n.ty==='PHENOTYPE'){ n.x=W/2; n.y=H*0.85; }
-      else if(n.ty==='ENVIRONMENT'||n.src){ n.x=W*0.15+Math.random()*W*0.7; n.y=H*0.08+Math.random()*H*0.12; }
-      else { n.x=W*0.1+Math.random()*W*0.8; n.y=H*0.15+Math.random()*H*0.7; }
-      n.vx=0; n.vy=0;
-    });
-  }
-
-  simulate(steps){
-    const W=this.W, H=this.H, N=this.nodes.length;
-    const k = Math.sqrt(W*H/N)*0.85;
-    const PAD = 26;
-    for(let iter=0;iter<steps;iter++){
-      const alpha = 1 - iter/steps*0.85;
-      for(let i=0;i<N;i++){
-        const a=this.nodes[i];
-        for(let j=i+1;j<N;j++){
-          const b=this.nodes[j];
-          let dx=a.x-b.x, dy=a.y-b.y;
-          const d=Math.max(Math.hypot(dx,dy),0.5);
-          const f=k*k/d*alpha;
-          const ux=dx/d, uy=dy/d;
-          a.vx+=ux*f; a.vy+=uy*f;
-          b.vx-=ux*f; b.vy-=uy*f;
-        }
-      }
-      this.data.edges.forEach(e=>{
-        const a=this.nodeMap[e.s], b=this.nodeMap[e.t];
-        if(!a||!b)return;
-        let dx=b.x-a.x, dy=b.y-a.y;
-        const d=Math.max(Math.hypot(dx,dy),0.5);
-        const f=d*d/k*alpha*0.6;
-        const ux=dx/d, uy=dy/d;
-        a.vx+=ux*f; a.vy+=uy*f;
-        b.vx-=ux*f; b.vy-=uy*f;
-      });
-      this.nodes.forEach(n=>{
-        n.vx+=(W/2-n.x)*0.004*alpha;
-        n.vy+=(H*0.6-n.y)*0.004*alpha;
-      });
-      const maxStep = 8;
-      this.nodes.forEach(n=>{
-        n.x=Math.max(PAD,Math.min(W-PAD, n.x+Math.sign(n.vx)*Math.min(Math.abs(n.vx),maxStep)));
-        n.y=Math.max(PAD,Math.min(H-PAD, n.y+Math.sign(n.vy)*Math.min(Math.abs(n.vy),maxStep)));
-        n.vx*=0.6; n.vy*=0.6;
-      });
-    }
-  }
+  /* The force simulation that used to live here has been removed. It was
+     never called — positions come pre-computed from hierarchical_layout.py,
+     which lays both species out on one union graph so the panels stay
+     pixel-registered. Re-running a force sim in the browser would move the
+     two panels independently and destroy that registration. */
 
   draw(){
     const ctx=this.ctx, dpr=this.dpr;
@@ -1578,19 +1618,67 @@ class ForceGraph {
     ctx.setTransform(this.scale*dpr, 0, 0, this.scale*dpr, this.panX*dpr, this.panY*dpr);
 
     const R=10;
-    this.data.edges.forEach(e=>{
+    /* Hovering a NODE puts its own edges in focus and pushes everything else
+       back. In a panel carrying 100+ edges this is the only way to read what
+       one gene actually connects to; before it, hovering a node changed
+       nothing about the edges at all and the reader had to trace them by eye
+       through the bundle. */
+    const focus = this.hoveredNode;
+    const incident = e => !focus || e.s===focus.id || e.t===focus.id;
+
+    /* Highlighted edges last: a thickened edge drawn in list order is
+       promptly overpainted by every edge after it, which is exactly the
+       feedback the reader needs when picking one out of a crowded bundle. */
+    const rank = e => ((this.hoveredEdge===e||this.selectedEdge===e)?2:0)
+                    + ((focus&&incident(e))?1:0);
+    const ordered=[...this.data.edges].sort((a,b)=>rank(a)-rank(b));
+    ordered.forEach(e=>{
       const pts=e.bp;
       if(!pts||pts.length<2) return;
       const hi = this.hoveredEdge===e||this.selectedEdge===e;
       const ekey=`${e.s}||${e.t}`;
       const uniqEdge = SP1_EDGE_ONLY.has(ekey)||SP2_EDGE_ONLY.has(ekey);
+      /* This is a comparison document, so "present in one species only" is
+         the reading the drawing exists to support — it has to be the loudest
+         thing on the canvas. It used to be carried by a 0.1 opacity step and
+         a hue shift of about ten units, which is invisible; the difference is
+         now categorical. A shared edge is quiet grey-toned ink that recedes,
+         a species-unique edge is full-chroma and casing-backed. */
+      const dim = focus && !incident(e);
+      /* Shared edges carry most of the biology, so they stay properly legible
+         ink — they are quieter than a unique edge, not ghosts. The separation
+         is width, chroma and the casing below, not opacity alone. */
+      const a = dim ? 0.12 : hi ? 0.95 : uniqEdge ? 0.92 : 0.62;
+      const col = e.x>0 ? (uniqEdge?`rgba(16,94,158,${a})`:`rgba(108,144,172,${a})`)
+                        : (uniqEdge?`rgba(186,26,13,${a})`:`rgba(190,116,105,${a})`);
+      const lw = hi ? (uniqEdge?4:2.6) : (uniqEdge?2.6:1.15);
+
+      /* Orthogonal corners are drawn as small arcs. Hard 90-degree joins are
+         what make a routed drawing look like a circuit diagram rather than a
+         pathway figure, and rounding them costs nothing: arcTo stays inside
+         the corner, so no leg moves and no audit changes. */
+      const rad = Math.min(4, 4/Math.max(this.scale,0.35));
       ctx.beginPath();
       ctx.moveTo(pts[0][0],pts[0][1]);
-      for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]);
-      ctx.strokeStyle = uniqEdge
-        ? (e.x>0 ? `rgba(35,102,147,${hi?.9:.55})` : `rgba(172,38,25,${hi?.9:.55})`)
-        : (e.x>0 ? `rgba(44,127,184,${hi?.9:.45})` : `rgba(215,48,31,${hi?.9:.45})`);
-      ctx.lineWidth = hi ? (uniqEdge?4:2) : (uniqEdge?2.4:1.2);
+      for(let i=1;i<pts.length-1;i++){
+        const [x1,y1]=pts[i];
+        const [x0,y0]=pts[i-1], [x2,y2]=pts[i+1];
+        const r=Math.min(rad, Math.hypot(x1-x0,y1-y0)/2, Math.hypot(x2-x1,y2-y1)/2);
+        if(r>0.5) ctx.arcTo(x1,y1,x2,y2,r);
+        else ctx.lineTo(x1,y1);
+      }
+      ctx.lineTo(pts[pts.length-1][0],pts[pts.length-1][1]);
+      /* A species-unique edge gets a background-coloured casing under it, so
+         it stays legible where it runs through a bundle of shared ones. */
+      if(uniqEdge && !dim){
+        ctx.strokeStyle = isDark ? '#162219' : '#FFFFFF';
+        ctx.lineWidth = lw + 2.2;
+        ctx.lineJoin='round'; ctx.lineCap='round';
+        ctx.stroke();
+      }
+      ctx.strokeStyle = col;
+      ctx.lineWidth = lw;
+      ctx.lineJoin='round'; ctx.lineCap='round';
       ctx.stroke();
       const n=pts.length;
       const [ex,ey]=pts[n-1], [px,py]=pts[n-2];
@@ -1602,13 +1690,13 @@ class ForceGraph {
         ctx.lineTo(ex-al*Math.cos(angle-0.4),ey-al*Math.sin(angle-0.4));
         ctx.lineTo(ex-al*Math.cos(angle+0.4),ey-al*Math.sin(angle+0.4));
         ctx.closePath();
-        ctx.fillStyle=uniqEdge?`rgba(35,102,147,${hi?.95:.7})`:`rgba(44,127,184,${hi?.95:.7})`;
+        ctx.fillStyle=col;
         ctx.fill();
       } else {
         ctx.beginPath();
         ctx.moveTo(ex-5*Math.sin(angle),ey+5*Math.cos(angle));
         ctx.lineTo(ex+5*Math.sin(angle),ey-5*Math.cos(angle));
-        ctx.strokeStyle=uniqEdge?`rgba(172,38,25,${hi?1:.8})`:`rgba(215,48,31,${hi?1:.8})`;
+        ctx.strokeStyle=col;
         ctx.lineWidth=hi?2.5:2;
         ctx.stroke();
       }
@@ -1648,20 +1736,51 @@ class ForceGraph {
       } else {
         ctx.arc(n.x,n.y,r,0,Math.PI*2);
       }
-      ctx.fillStyle=isHov?'#fff':(isDark?shiftDark(fc):fc);
+      /* Hover keeps the type colour. Repainting the glyph white discarded the
+         shape-and-colour encoding at exactly the moment the reader was asking
+         about that node; a ring says "this one" without erasing what it is. */
+      ctx.fillStyle=isDark?shiftDark(fc):fc;
       ctx.fill();
-      const borderCol=isSP1Only?SP1_ACCENT:isSP2Only?SP2_ACCENT:(isDark?'#4A6A52':'#888888');
+      const borderCol=isHov?(isDark?'#FFFFFF':'#1B2A1F')
+        :isSP1Only?SP1_ACCENT:isSP2Only?SP2_ACCENT:(isDark?'#4A6A52':'#888888');
       ctx.strokeStyle=borderCol;
-      ctx.lineWidth=(isSP1Only||isSP2Only)?2.5:1.2;
+      ctx.lineWidth=isHov?2.8:(isSP1Only||isSP2Only)?2.5:1.2;
       ctx.stroke();
       ctx.restore();
-      const label=n.id.length>12?n.id.replace('_','\n'):n.id;
-      ctx.fillStyle=isDark?'#E0EBE3':'#1B2A1F';
-      ctx.font=`bold ${n.ty==='PHENOTYPE'?7.5:6.5}px Helvetica,Arial,sans-serif`;
-      ctx.textAlign='center'; ctx.textBaseline='middle';
-      const lines=label.split('\n');
-      if(lines.length===1){ ctx.fillText(label,n.x,n.y); }
-      else { ctx.fillText(lines[0],n.x,n.y-4); ctx.fillText(lines[1],n.x,n.y+4); }
+    });
+
+    /* Labels last, and in their own pass, so a name is never painted over by
+       a node drawn after it. */
+    this.nodes.forEach(n=>{
+      const isHov=this.hoveredNode===n;
+      const isSP1Only=SP1_ONLY.has(n.id), isSP2Only=SP2_ONLY.has(n.id);
+      const baseR=(isSP1Only||isSP2Only)?R*1.2:R;
+      const r=n.ty==='PHENOTYPE'?baseR+4:baseR;
+      /* Names sit BELOW the glyph, at the size and wrap the layout reserved
+         room for. Inside the glyph never worked: half the node names in this
+         repository are wider than the 20px circle they were centred on, and
+         the longest are three times its width, so they ran straight through
+         the neighbouring gene. Below, the glyph is a pure type-and-species
+         token and the name gets the width it needs. */
+      const lines = (n.lb && n.lb.length) ? n.lb : [n.id.replace(/_/g,' ')];
+      const size = LB.size * (n.ty==='PHENOTYPE'?1.15:1);
+      const step = size*LB.lineGap;
+      ctx.font=`bold ${size}px Helvetica,Arial,sans-serif`;
+      ctx.textAlign='center'; ctx.textBaseline='top';
+      let ly = n.y + r + LB.glyphGap;
+      lines.forEach(t=>{
+        /* The label crosses the routing lanes under its own node — that is
+           the price of putting it outside, and the halo is what pays it.
+           Stroking the background colour underneath punches the text clear of
+           whatever edges pass behind it. */
+        ctx.lineJoin='round';
+        ctx.lineWidth=Math.max(2.4, size*0.34);
+        ctx.strokeStyle=isDark?'#162219':'#FFFFFF';
+        ctx.strokeText(t,n.x,ly);
+        ctx.fillStyle=isHov?(isDark?'#FFFFFF':'#000000'):(isDark?'#E0EBE3':'#1B2A1F');
+        ctx.fillText(t,n.x,ly);
+        ly += step;
+      });
     });
   }
 }
@@ -1675,10 +1794,10 @@ let g1, g2;
 window.addEventListener('load',()=>{
   applyPaletteVars();
   if(SP1_DATA.nodes.length){
-    g1 = new ForceGraph('canvas-sp1', SP1_DATA, SP1_ACCENT, SP1_ONLY, 'tt-sp1', SP1_DOIS);
+    g1 = new HierarchicGraph('canvas-sp1', SP1_DATA, SP1_ACCENT, SP1_ONLY, 'tt-sp1', SP1_DOIS);
   }
   if(SP2_DATA.nodes.length){
-    g2 = new ForceGraph('canvas-sp2', SP2_DATA, SP2_ACCENT, SP2_ONLY, 'tt-sp2', SP2_DOIS);
+    g2 = new HierarchicGraph('canvas-sp2', SP2_DATA, SP2_ACCENT, SP2_ONLY, 'tt-sp2', SP2_DOIS);
   }
   document.querySelector('.theme-btn').addEventListener('click',()=>{
     setTimeout(()=>{
