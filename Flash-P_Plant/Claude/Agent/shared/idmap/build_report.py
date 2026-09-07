@@ -45,6 +45,22 @@ HYPOTHESES = [
      "Requires the curated gold set to test properly; until then the report only records how often routes agree."),
 ]
 
+ROUTE_HELP = {
+    "stated_id": "A paper cited as evidence for this node states the identifier directly, as an appositive accession.",
+    "cache_exact": "The gene symbol matched an entry in the offline name cache exactly.",
+    "cache_prefix_stripped": 'Matched the name cache only after stripping a species prefix from the symbol, e.g. "Sl" from "SlPIF3".',
+    "db_on_reference": "A live gene database (Ensembl / NCBI / UniProt) returned this identifier on the species' current reference annotation.",
+    "db_other_release": "A live database returned this identifier, but from an older annotation release or a different identifier system than the current reference.",
+    "origin_then_project": "The name was resolved in its species of origin, then projected into the network's species by ortholog mapping.",
+    "anchor_then_project": 'The name was resolved in a related "anchor" species chosen for relatedness to the network\'s species, then projected by ortholog mapping.',
+    "symbol_probe_then_project": "The symbol was probed against a database to find which species it belongs to, then projected into the network's species by ortholog mapping.",
+    "description_shortlist": "Genes whose functional annotation matches the node's described function. Narrows to a family, never to a single gene, on its own.",
+    "description_agrees": "A functional-annotation match that corroborates a candidate already proposed by another route.",
+    "family_member": "One member of a node that stands for a gene family.",
+    "complex_component": "A subunit of a node that stands for a protein complex.",
+    "proxy_ortholog": "An ortholog in a proxy species, used because the network's own species has no reference annotation.",
+}
+
 FAQ = [
     ("Why not just write the identifiers into network.json?",
      "Flash-P's schema drops keys it does not recognise when the file is next read and written, so an identifier added there would be silently lost. The mapping is written alongside as network.idmapped.json instead, and the original is never modified."),
@@ -80,6 +96,10 @@ dl dd{margin:.15rem 0 0 1.2rem;color:#333}
 .faq p{margin:.2rem 0 0}
 .small{font-size:13px;color:var(--muted)}
 tr.lowconf td{background:#fcf7f7}
+.tip{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;
+  border-radius:50%;background:#e7edf3;color:var(--accent);font:600 11px/1em -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  text-align:center;margin-left:.35em;cursor:help;border:1px solid #c7d4e0;vertical-align:middle}
+td,th{overflow-wrap:anywhere}
 """
 
 
@@ -87,7 +107,11 @@ def esc(x):
     return html.escape(str(x if x is not None else ""))
 
 
-def table(caption, headers, rows, numeric=()):
+def table(caption, headers, rows, numeric=(), widths=None):
+    # Numbered as emitted, because the disagreements table only appears when something
+    # actually disagreed -- hard-coded numbers skipped one whenever it did not.
+    table.n += 1
+    caption = f"Table {table.n}. {caption}"
     h = "".join(f'<th class="{"num" if i in numeric else ""}">{esc(x)}</th>'
                 for i, x in enumerate(headers))
     body = []
@@ -96,8 +120,25 @@ def table(caption, headers, rows, numeric=()):
         cells = "".join(f'<td class="{"num" if i in numeric else ""}">{c if str(c).startswith("<") else esc(c)}</td>'
                         for i, c in enumerate(r))
         body.append(f"<tr{cls}>{cells}</tr>")
-    return (f'<table><caption>{esc(caption)}</caption><thead><tr>{h}</tr></thead>'
+    colgroup = ""
+    style = ""
+    if widths:
+        colgroup = "<colgroup>" + "".join(f'<col style="width:{w}%">' for w in widths) + "</colgroup>"
+        style = ' style="table-layout:fixed"'
+    return (f'<table{style}>{colgroup}<caption>{esc(caption)}</caption><thead><tr>{h}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table>')
+
+
+table.n = 0
+
+
+def route_cell(route):
+    """Route name plus a hover tooltip (circled i) explaining what that route means."""
+    label = esc(route)
+    tip = ROUTE_HELP.get(route)
+    if not tip:
+        return f"<span>{label}</span>"
+    return f'<span>{label}<span class="tip" title="{esc(tip)}">i</span></span>'
 
 
 def read_tsv(path):
@@ -106,6 +147,7 @@ def read_tsv(path):
 
 
 def network_report(outdir):
+    table.n = 0
     doss = common.load_json(os.path.join(outdir, "node_dossiers.json"))
     rows = read_tsv(os.path.join(outdir, "mapping.tsv"))
     s = doss["summary"]
@@ -138,7 +180,7 @@ def network_report(outdir):
       not mapped.</p>""")
 
     parts.append(table(
-        "Table 1. Reference annotation available for this species, which sets the ceiling on direct name lookup",
+        "Reference annotation available for this species, which sets the ceiling on direct name lookup",
         ["Property", "Value"],
         [["Species as declared by Flash-P", s["network_species"]],
          ["Reference annotation", prof.get("ensembl_name") or "none available"],
@@ -153,7 +195,7 @@ def network_report(outdir):
       from another organism's literature — a distinction that decides how each name has to be
       resolved, because a borrowed name will not be found in this species' own annotation.</p>""")
     parts.append(table(
-        "Table 2. Gene nodes by the species their supporting literature comes from",
+        "Gene nodes by the species their supporting literature comes from",
         ["Origin of the name", "Nodes", "Share"],
         [[k, v, f"{100*v/max(1,n):.0f}%"] for k, v in basis.most_common()],
         numeric=(1, 2)))
@@ -163,7 +205,7 @@ def network_report(outdir):
       given at least one identifier. Of those, {n_multi_route} were supported by more than one
       independent route, which is the strongest evidence available short of a curated reference.</p>""")
     parts.append(table(
-        "Table 3. Outcome for each gene node, by what multiple identifiers mean",
+        "Outcome for each gene node, by what multiple identifiers mean",
         ["Relation", "Meaning", "Nodes"],
         [[k, {"one2one": "a single gene", "homoeolog_set": "copies of one gene in a polyploid",
               "family_set": "the node stands for a gene family",
@@ -174,14 +216,14 @@ def network_report(outdir):
          for k, v in rel.most_common()],
         numeric=(2,)))
     parts.append(table(
-        "Table 4. Confidence in the identifiers given",
+        "Confidence in the identifiers given",
         ["Confidence", "Nodes", "Share of all gene nodes"],
         [[k, v, f"{100*v/max(1,n):.0f}%"] for k, v in conf.most_common()],
         numeric=(1, 2)))
     if routes:
         parts.append(table(
-            "Table 5. How the resolved nodes were reached (a node may appear under more than one route)",
-            ["Route", "Nodes"], [[k, v] for k, v in routes.most_common()], numeric=(1,)))
+            "How the resolved nodes were reached (a node may appear under more than one route)",
+            ["Route", "Nodes"], [[route_cell(k), v] for k, v in routes.most_common()], numeric=(1,)))
 
     conflicts = [r for r in rows if r["conflicts"]]
     if conflicts:
@@ -189,14 +231,14 @@ def network_report(outdir):
         parts.append("<p>These nodes had routes that returned different identifiers. They are "
                      "recorded rather than resolved silently, because either source can be the "
                      "wrong one.</p>")
-        parts.append(table("Table 6. Nodes where independent sources disagreed",
+        parts.append(table("Nodes where independent sources disagreed",
                            ["Node", "Identifier given", "Disagreement"],
                            [[r["node_id"], r["target_gene_ids"] or "—", r["conflicts"]]
                             for r in conflicts[:25]]))
 
     parts.append("<h2>Every gene node</h2>")
     parts.append(table(
-        "Table 7. Full result for each gene node, with the reasoning behind it",
+        "Full result for each gene node, with the reasoning behind it",
         ["Node", "Name origin", "Identifier in origin species", "Identifier here",
          "Relation", "Routes agreeing", "Reasoning", "Confidence"],
         [[r["node_id"],
@@ -204,7 +246,8 @@ def network_report(outdir):
           f'<span class="mono">{esc(r["source_gene_ids"] or "—")}</span>',
           f'<span class="mono">{esc(r["target_gene_ids"] or "—")}</span>',
           r["relation"], r["routes_agreeing"].replace(";", ", ") or "—",
-          r["rationale"] or "—", r["confidence"]] for r in rows]))
+          r["rationale"] or "—", r["confidence"]] for r in rows],
+        widths=(8, 8, 10, 8, 7, 12, 38, 9)))
 
     parts.append("<h2>Hypotheses behind the method</h2>")
     parts.append("<p>These are the assumptions the approach rests on, recorded so that they can "
@@ -218,7 +261,7 @@ def network_report(outdir):
         "H4": f"{routes.get('description_agrees',0)} resolved nodes had a description that corroborated the candidate.",
         "H5": f"{n_multi_route} of {len(with_id)} resolved nodes were supported by more than one route.",
     }
-    parts.append(table("Table 8. Working hypotheses and what this run says about them",
+    parts.append(table("Working hypotheses and what this run says about them",
                        ["", "Hypothesis", "How it would be tested", "This run"],
                        [[h, t, howto, obs.get(h, "")] for h, t, howto in HYPOTHESES]))
 

@@ -668,7 +668,12 @@ def gather_node(node, target_ens, offline=False, use_plaza=True):
                 r["description_by_source"] = d["by_source"]
                 r["annotation_sources_agree"] = d.get("sources_agree")
 
+    # Two different things used to share this list: sources that actually disagree, and
+    # notes telling the mapper what to read before judging. Only the first is a finding --
+    # the notes are spent once judging is done, and reporting them as disagreements said
+    # "these sources conflict" about nodes where nothing conflicted.
     conflicts = []
+    judging_notes = []
     # A symbol probe whose every anchor gene is annotated as something the node is not.
     # Scoring cannot express this: with no better-annotated rival there is nothing to prefer,
     # so the discount does not apply and the candidate stands alone looking well supported.
@@ -687,13 +692,13 @@ def gather_node(node, target_ens, offline=False, use_plaza=True):
             "peroxidase -- in which case the projection is sound and the source is wrong. "
             "Check the source gene's own annotation before accepting any of these.")
     if len(ranked) < 3:
-        conflicts.append(
+        judging_notes.append(
             "few candidates; gathered.mined_identifiers lists every identifier the cited "
             "papers named, with its annotation. One of them may be this gene even though "
             "no route proposed it -- judge those on what the annotation says, not on where "
             "the accession sat, and admit any you accept with project_anchor.py")
     if anchors_for_review:
-        conflicts.append(
+        judging_notes.append(
             f"{len(anchors_for_review)} identifier(s) from cited papers are awaiting "
             "adjudication; read gathered.anchors_for_review before judging this node")
     stated = {r["gene_id"] for r in ranked if "stated_id" in r["route_kinds"]}
@@ -707,7 +712,8 @@ def gather_node(node, target_ens, offline=False, use_plaza=True):
     return {"candidates": ranked[:MAX_CANDIDATES], "anchors_for_review": anchors_for_review,
             "homoeolog_sets": homoeologs,
             "shortlist_size": len(shortlist),
-            "conflicts": conflicts, "n_total_candidates": len(cands),
+            "conflicts": conflicts, "judging_notes": judging_notes,
+            "n_total_candidates": len(cands),
             "components": components, "family_members": family,
             "proxy_species": proxy_species}
 

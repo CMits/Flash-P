@@ -202,7 +202,7 @@ comparison to `anchor_agreement.tsv`.
 
 Every identifier the cited papers named is listed there with its annotation, including the
 ones too far from the node's name to be offered as a pairing. Look at it whenever a node is
-thin on candidates — `conflicts` says so when it is.
+thin on candidates — `gathered.judging_notes` says so when it is.
 
 Judge these on **what the annotation says**, not on where the accession sat. `same_paper`
 means the gene's name occurs nowhere within 400 characters of the accession, so the snippet
@@ -266,6 +266,8 @@ something, fix the judgement — do not pass `--allow-partial` to get around it.
   `score`, and a functional `description`.
 - `gathered.conflicts` — routes that disagree. Read these; they are the cases most likely
   to be got wrong.
+- `gathered.judging_notes` — what to read before judging this node (a thin candidate set,
+  anchors awaiting adjudication). Housekeeping, not a finding: spent once you have judged.
 
 ## How much to trust each route
 
