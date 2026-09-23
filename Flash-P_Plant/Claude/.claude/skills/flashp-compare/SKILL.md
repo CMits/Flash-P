@@ -132,8 +132,10 @@ python Agent/comparison/fetch_doi_meta.py
 
 Resolves every DOI in `doi_union` against Crossref, falling back to DataCite, and writes
 `_doi_meta.json`. Deterministic and safe to re-run; results cache in `_doi_cache.json`. Needs
-network access — `--offline` emits whatever the cache holds. A DOI neither agency can identify
-falls back to recall, then to a bare DOI link, never to an invented title.
+network access — `--offline` emits whatever the cache holds. Requests go out anonymously unless
+`$FLASHP_MAILTO` (or `--mailto`) supplies a contact address for Crossref's polite pool; the
+metadata is the same either way, so do not put someone else's address there. A DOI neither
+agency can identify falls back to recall, then to a bare DOI link, never to an invented title.
 
 ## Phase 3 — prose and biology
 

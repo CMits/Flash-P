@@ -21,6 +21,11 @@ cache means a re-run costs no network calls.
 
 Usage:
     python Agent/comparison/fetch_doi_meta.py [--work-dir DIR] [--offline]
+                                              [--mailto ADDRESS]
+
+Crossref's polite pool wants a contact address. Set $FLASHP_MAILTO (or pass
+--mailto) to use it; leave it unset and the requests go out anonymously on the
+common pool, which resolves the same metadata a little more slowly.
 
 Reads:
     networks/_comparisons/_work/_comparison_data.json   (doi_union)
@@ -55,9 +60,12 @@ DEFAULT_WORK_DIR = os.path.join(COMPARISONS_DIR, "_work")
 DEFAULT_CACHE = os.path.join(COMPARISONS_DIR, "_doi_cache.json")
 
 # Crossref asks for a contact address so it can reach you about a misbehaving
-# script; supplying one also routes the request through its faster pool.
-MAILTO = "n.fortuna@uq.edu.au"
-UA = f"FLASH-P-comparison/1.0 (mailto:{MAILTO})"
+# script; supplying one also routes the request through its faster ("polite")
+# pool. It is optional — without one the request still resolves, just on the
+# common pool — so it comes from whoever runs the pipeline rather than being
+# baked into a shared script, and no address is sent unless they supply one.
+MAILTO = os.environ.get("FLASHP_MAILTO", "").strip()
+UA = "FLASH-P-comparison/1.0" + (f" (mailto:{MAILTO})" if MAILTO else "")
 TIMEOUT = 20
 WORKERS = 4
 RETRIES = 3      # Crossref throttles bursts; a rejected request is not a missing DOI
@@ -152,9 +160,9 @@ def first_year(*candidates):
 
 
 def from_crossref(doi):
-    url = ("https://api.crossref.org/works/"
-           + urllib.parse.quote(doi, safe="")
-           + "?mailto=" + urllib.parse.quote(MAILTO))
+    url = "https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="")
+    if MAILTO:
+        url += "?mailto=" + urllib.parse.quote(MAILTO)
     msg = get_json(url).get("message") or {}
     title = (msg.get("title") or [""])[0]
     if not title:
@@ -226,7 +234,15 @@ def main():
     ap.add_argument("--cache", default=DEFAULT_CACHE)
     ap.add_argument("--offline", action="store_true",
                     help="use only the cache; make no network requests")
+    ap.add_argument("--mailto", default=None,
+                    help="contact address for Crossref's polite pool "
+                         "(default: $FLASHP_MAILTO; omitted entirely if unset)")
     args = ap.parse_args()
+
+    if args.mailto is not None:
+        global MAILTO, UA
+        MAILTO = args.mailto.strip()
+        UA = "FLASH-P-comparison/1.0" + (f" (mailto:{MAILTO})" if MAILTO else "")
 
     data_path = os.path.join(args.work_dir, "_comparison_data.json")
     if not os.path.exists(data_path):
