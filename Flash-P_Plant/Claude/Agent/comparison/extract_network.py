@@ -39,7 +39,15 @@ def load(path, required=True):
             raise SystemExit(f"ERROR: required input missing: {path}")
         return None
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        text = f.read()
+    if text.lstrip().startswith("#meta"):
+        # Light/TOON compact file (Step 1 output since v1.1): "#meta {json}" then a
+        # tab-delimited table. Read it raw (short keys), which is what this
+        # extractor already expects from the JSON form.
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "shared"))
+        import light_io
+        return light_io._read_raw(path, light_io.kind_of(path))
+    return json.loads(text)
 
 
 def normalise_accuracy(raw):
