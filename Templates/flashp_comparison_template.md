@@ -1359,7 +1359,7 @@ const DOI_PENDING = new Set();
 function fetchDoiMeta(doi, onDone){
   if(doi in DOI_META || DOI_PENDING.has(doi)) return;
   DOI_PENDING.add(doi);
-  fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}?mailto=n.fortuna@uq.edu.au`,
+  fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`,
         {headers:{Accept:'application/json'}})
     .then(r=>r.ok?r.json():Promise.reject())
     .then(data=>{
