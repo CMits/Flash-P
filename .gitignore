@@ -26,17 +26,6 @@ Thumbs.db
 ~$*.*
 .~lock.*
 
-# Personal/local version variants — not tracked upstream
-# (must precede the .claude/ negations below: gitignore takes the last
-# matching rule for a path, so these broad "ignore everything in the
-# directory" patterns have to be overridden *after* they're declared,
-# not before, or the negations are silently shadowed)
-Flash-P_Paper_Version/*
-Flash-P_Plant/Codex/*
-Flash-P_Plant/OpenCode_Aider_Any_Other/*
-Flash-P_Animal/*
-Flash-P_Medical/*
-
 # Local scratch / Claude Code state
 .claude/
 # ...but each shipped version carries its Claude Code config (slash command, subagents, settings).
@@ -94,7 +83,6 @@ README_files/
 Outcome/FLASH-P_VS_KG/KB_Cleaned/merged_arabidopsis_network/validation/ode_steady_state_dump.json
 Outcome/FLASH-P_VS_KG/KB_Cleaned/merged_arabidopsis_network/validation/rwr_steady_state_dump.json
 Outcome/FLASH-P_VS_KG/KB_Cleaned/merged_arabidopsis_network/validation/steady_state_dump.json
-Outcome/*
 
 # personally generated networks
 Flash-P_Plant/Claude/networks/
