@@ -15,10 +15,13 @@ record with the best status (co-mentioned > substituted > database > ungrounded)
 order on ties.
 
 A composite or family node (``mb``: its members, PIPELINE_REFERENCE *Composite nodes*)
-has no evidence of its own: curation records its members. When an edge has no direct
-record and an endpoint is a composite, the join looks up every member substitution
-(source member x target member; a plain endpoint stands for itself) and keeps the best
-status found, first in member order on ties.
+has no evidence of its own: curation records its members. A node with aliases (``al``:
+BUILDER_AGENT.md §9.1) is curated under its own name and under each alias. Either way,
+when an endpoint has a grounding set (its members, or itself plus its aliases), the join
+looks up every substitution (source member/alias x target member/alias; a plain endpoint
+stands for itself) alongside the direct (s, t) match, and keeps the best status found
+across all of them — a direct match never wins just for being tried first; first in
+grounding-set order on ties, with the direct match itself tried first.
 """
 
 from __future__ import annotations
@@ -125,26 +128,45 @@ def match_edge_detail(edge: Dict[str, Any],
                       members: Optional[Dict[str, List[str]]] = None,
                       ) -> Tuple[Optional[Dict[str, Any]], Optional[Tuple[str, str]]]:
     """(record, (member_source, member_target)) for one edge; the pair is None for a
-    direct match or no match. Accepts long keys source/target/sign or short s/t/x."""
+    direct match or no match. Accepts long keys source/target/sign or short s/t/x.
+
+    A direct record never blocks a better reading of the *same* citation found under
+    another name a node is also curated as (its alias, or a composite member's own
+    name): a node can be ungrounded under its own name and grounded under an alias
+    because both were read from the same paper under different gene names, and the
+    better status must win there, not whichever key was tried first. But a direct
+    match that cites a specific paper still beats a member's unrelated paper: a
+    composite's own citation, even ungrounded, is not replaced by a sibling member's
+    evidence for a different DOI, which supports that member's own claim, not this
+    composite's specific one."""
     s = edge.get("source", edge.get("s"))
     t = edge.get("target", edge.get("t"))
     x = edge.get("sign", edge.get("x"))
     doi = light_io.get_doi(edge)
     direct = pick_record(by_key.get(edge_key(s, t, x), []), doi)
-    if direct is not None or not members:
+    if not members:
         return direct, None
     upper = {str(k).upper(): v for k, v in members.items()}
     s_mb, t_mb = upper.get(str(s).upper()), upper.get(str(t).upper())
     if not s_mb and not t_mb:
-        return None, None
-    best, via, best_rank = None, None, None
+        return direct, None
+    direct_dois = {_bare(direct.get("doi")), _bare(direct.get("previous_doi"))} - {""} \
+        if direct is not None else set()
+    direct_rank = _STATUS_RANK.get(status_of(direct), 3) if direct is not None else None
+    best, via, best_rank = direct, None, direct_rank
     for ms in s_mb or [str(s)]:
         for mt in t_mb or [str(t)]:
             rec = pick_record(by_key.get(edge_key(ms, mt, x), []), doi)
             if rec is None:
                 continue
+            # A member/alias match may only beat a direct one for the same citation
+            # (same paper, read under a different name); a different DOI is evidence
+            # for that member's own claim, not grounds to override this edge's own.
+            if direct is not None and direct_dois and not (
+                    direct_dois & {_bare(rec.get("doi")), _bare(rec.get("previous_doi"))}):
+                continue
             rank = _STATUS_RANK.get(status_of(rec), 3)
-            if best_rank is None or rank < best_rank:          # strict: first wins a tie
+            if best_rank is None or rank < best_rank:          # strict: direct (seeded first) wins a tie
                 best, via, best_rank = rec, (ms, mt), rank
     return best, via
 

@@ -94,6 +94,25 @@ def test_check6_grounds_a_node_edge_through_its_alias(tmp_path):
                                         "via_target": "SL", "status": "co-mentioned"}]
 
 
+def test_check6_grounds_through_the_alias_even_when_the_direct_record_is_ungrounded(tmp_path):
+    """The trim3 bug this guards against: RMS1 -> SL has its own evidence record, but it is
+    ungrounded; the same edge is also grounded through the alias MAX4 -> SL, same paper. The
+    grounded record must win — match_edge_detail must not stop at the first key it tries."""
+    nodes = [{"id": "RMS1", "ty": "G", "src": True, "al": ["MAX4"]},
+             {"id": "SL", "ty": "H", "src": False}, PH]
+    edges = [{"s": "RMS1", "t": "SL", "x": 1, "d": "10.1111/max4"},
+             {"s": "SL", "t": "Ph", "x": -1, "d": "10.1111/sl"}]
+    ev = [_rec("RMS1", "SL", "ungrounded", "10.1111/max4"),
+          _rec("MAX4", "SL", "co-mentioned", "10.1111/max4"),
+          _rec("SL", "Ph", "co-mentioned", "10.1111/sl", x=-1)]
+    pairs = [("RMS1", "SL"), ("MAX4", "SL"), ("SL", "Ph")]
+    net = _write_net(tmp_path, nodes, edges, ev, pairs)
+    c6 = cns.audit_network(net / "network" / "network.json")["check_6_evidence"]
+    assert c6["passed"], c6
+    assert c6["composite_matches"] == [{"source": "RMS1", "target": "SL", "via_source": "MAX4",
+                                        "via_target": "SL", "status": "co-mentioned"}]
+
+
 def test_check6_without_the_alias_leaves_the_edge_unchecked(tmp_path):
     net = _pea(tmp_path, aliases=())
     c6 = cns.audit_network(net / "network" / "network.json")["check_6_evidence"]
