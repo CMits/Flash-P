@@ -23,19 +23,11 @@
 
 ## TL;DR — run it in 4 steps
 
-New here? This is the whole thing:
+1. Download the repository and open a terminal in [Flash-P_Plant](Flash-P_Plant/).
+2. Follow the [plant installation instructions](Flash-P_Plant/README.md#install) and sign in to your preferred CLI.
+3. For **Claude Code**, start `claude` and enter `/run-flashp Grain size in Oryza sativa`. For **OpenAI Codex**, run `python run_codex.py "Grain size in Oryza sativa" rice_grain_size`.
+4. Open `networks/Flash-P_Studio.html` to explore the completed network and evidence.
 
-1. **Download the repo** — green **`Code ▸ Download ZIP`** at the top of this page (or `git clone`),
-   then unzip it. Pick your version folder — start with **[`Flash-P_Plant/`](Flash-P_Plant)**.
-2. **Open a terminal in the `Claude` subfolder** of that version — i.e. inside
-   **`Flash-P_Plant/Claude/`** — and start **[Claude Code](https://claude.com/claude-code)** there
-   (run `claude`). That subfolder is the project root Claude Code should open.
-3. **Run a command** — e.g. `/run-flashp <trait> in <species>`. Don't want to approve every step?
-   Press **`shift + tab`** to turn on auto-accept and let it run.
-4. **Go do something fun ☕** — come back to a finished, DOI-backed network. Then
-   `/run-flashp-studio networks` to browse, perturb, and export it.
-
-Want the details? Keep reading. New to the commands? Run **`/run-flashp-help`** inside Claude Code.
 
 ---
 
@@ -72,11 +64,11 @@ accuracy than a cleaned knowledge-base baseline at a fraction of the size &mdash
 
 ## Versions
 
-Pick the folder for your domain, then open the subfolder for your coding agent.
+Pick the folder for your domain and follow its setup guide.
 
 | Version | Use it for | Notes |
 |---|---|---|
-| **[`Flash-P_Plant/`](Flash-P_Plant)** | Plant & crop traits | **Start here.** The lean, current pipeline, tested most extensively. Ships Claude Code, Codex, and OpenCode variants. |
+| **[`Flash-P_Plant/`](Flash-P_Plant)** | Plant & crop traits | **Start here.** Shared standalone workflow for Claude Code and OpenAI Codex. Earlier provider-specific versions are also included. |
 | **[`Flash-P_Medical/`](Flash-P_Medical)** | Medical traits | 🚧 **Alpha.** Same pipeline, medical tuning. Works, but **not yet tested as extensively** as Plant. Claude Code setup. |
 | **[`Flash-P_Animal/`](Flash-P_Animal)** | Animal traits | 🚧 **Alpha.** Same pipeline, animal tuning. Works, but **not yet tested as extensively** as Plant. Claude Code setup. |
 | **[`Flash-P_Paper_Version/`](Flash-P_Paper_Version)** | Reproducing the manuscript | The **original** pipeline behind the paper &mdash; full provenance and multi-pass judges, so **heavy on tokens**. Kept for reproducibility. The current versions above are far leaner with the same science. |
@@ -88,50 +80,14 @@ Pick the folder for your domain, then open the subfolder for your coding agent.
 
 ## How to run
 
-Open the version folder for your domain, then the subfolder for your coding agent, and run the
-pipeline for a trait and species (e.g. *Shoot Branching* in *Arabidopsis*).
+For the standalone plant workflow, follow the [Claude Code](Flash-P_Plant/README.md#run-with-claude-code) or [OpenAI Codex](Flash-P_Plant/README.md#run-with-openai-codex) instructions. Both start in `Flash-P_Plant/` and use the same scientific agents.
 
-### Claude Code
+Earlier provider-specific plant workflows remain available in their original folders. See the [earlier plant guide](Flash-P_Plant/README-legacy.md) for those commands. For Medical or Animal, open the Claude subfolder of the corresponding version.
 
-```bash
-# install agentic coding platform (e.g. Claude Code)
-npm install -g @anthropic-ai/claude-code   # or get the desktop app: https://www.claude.com/product/claude-code
-
-# Download Flash-P from github. No actual installation required
-git clone https://github.com/CMits/FlashP.git
-
-# run your agent platform from the correct directory within Flash-P
-cd FlashP/Flash-P_Plant/Claude
-claude
-```
-
-Then run:
-
-```text
-/run-flashp Shoot Branching in Arabidopsis
-```
-
-It runs the whole pipeline (Steps 1&rarr;6) autonomously and writes the network, validation, and
-supplementary tables into a new `networks/<trait>/` folder.
-
-### Codex / OpenCode / Aider / Goose
-
-Open the matching subfolder &mdash; `Flash-P_Plant/Codex/` or `Flash-P_Plant/OpenCode_Aider_Any_Other/` &mdash;
-start your agent there, and paste:
-
-```text
-Run the full FLASH-P pipeline for <trait> in <species>.
-```
-
-> **Open the agent subfolder, not the repo root** &mdash; the pipeline reads its orchestrator file
-> (`CLAUDE.md` / `AGENTS.md`) and `Agent/*.md` as relative paths.
->
-> **Medical & Animal** currently ship the Claude Code setup (`CLAUDE.md` + `Agent/`); open that
-> folder in Claude Code and use the same `/run-flashp` command.
 
 ---
 
-## Commands
+## Earlier provider-specific commands
 
 Once your agent is running in a version folder (e.g. `Flash-P_Plant/Claude`), these slash commands are
 available. Run **`/run-flashp-help`** at any time to print this list from inside Claude Code.
@@ -184,6 +140,14 @@ model). Stay tuned at <https://flash-p.com/>. **Status: not yet released.**
 ## Creators
 
 **Christos Mitsanis** &middot; **David Kainer** &mdash; *The University of Queensland*
+
+## Contributors
+
+Thank you to the people who contributed to Flash-P and its scientific workflow.
+
+| <a href="https://github.com/CMits"><img src="https://github.com/CMits.png?size=128" width="64" height="64" alt="Christos Mitsanis"></a> | <a href="https://github.com/dkainer"><img src="https://github.com/dkainer.png?size=128" width="64" height="64" alt="David Kainer"></a> | <a href="https://github.com/clairehyh99"><img src="https://github.com/clairehyh99.png?size=128" width="64" height="64" alt="Claire"></a> | <a href="https://github.com/scicrow"><img src="https://github.com/scicrow.png?size=128" width="64" height="64" alt="Thomas"></a> | <a href="https://github.com/NicoleZFortuna"><img src="https://github.com/NicoleZFortuna.png?size=128" width="64" height="64" alt="Nicole"></a> |
+| :---: | :---: | :---: | :---: | :---: |
+| [Christos Mitsanis](https://github.com/CMits) | [David Kainer](https://github.com/dkainer) | [Claire](https://github.com/clairehyh99) | [Thomas](https://github.com/scicrow) | [Nicole](https://github.com/NicoleZFortuna) |
 
 ## Contact
 
