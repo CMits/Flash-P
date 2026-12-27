@@ -1,0 +1,22 @@
+C00162	Fatty acid
+C00638	Long-chain fatty acid; Higher fatty acid
+C01229	Phospholipid olefinic fatty acid
+C02403	Fatty acid anion; Alkanate; Alkane acid
+C03395	Fatty acid methyl ester
+C03547	omega-Hydroxy fatty acid
+C04215	Phospholipid methylene fatty acid
+C04340	Phospholipid cyclopropane fatty acid
+C05102	alpha-Hydroxy fatty acid; 2-Hydroxy fatty acid
+C05996	Branched chain fatty acid
+C19861	3-Hydroxy fatty acid
+C21886	omega-Hydroxy-long-chain fatty acid
+C21925	Medium-chain fatty acid
+C22228	(2R)-2-Hydroxy fatty acid
+C22352	Ultra-long-chain fatty acid
+C22353	Ultra-long-chain omega-hydroxy fatty acid
+C22387	(2R)-2-Hydroperoxyfatty acid
+C22516	(3R)-3-[(Carboxylmethyl)amino]fatty acid
+C22517	(3R)-3-{[Carboxy(hydroxy)methyl]amino}fatty acid
+C22518	(3R)-3-Isocyanyl-fatty acid
+C22900	Fatty acid phytyl ester
+C22969	Unsaturated fatty acid

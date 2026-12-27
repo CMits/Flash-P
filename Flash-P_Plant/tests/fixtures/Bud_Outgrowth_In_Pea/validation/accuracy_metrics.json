@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-gb369673",
+    "phenotype": "Bud Outgrowth in Pea",
+    "species": "Pisum sativum",
+    "created": "2026-09-08"
+  },
+  "tests": {
+    "total": 66,
+    "tested": 66,
+    "skipped": 0
+  },
+  "algebraic": {
+    "accuracy": 0.955,
+    "correct": 63,
+    "total_tested": 66,
+    "kappa": 0.9068,
+    "mcc": 0.9528,
+    "convergence_rate": 0.773,
+    "failures": [
+      "T021",
+      "T022",
+      "T023"
+    ]
+  },
+  "ode": {
+    "accuracy": 0.955,
+    "correct": 63,
+    "total_tested": 66,
+    "kappa": 0.9068,
+    "mcc": 0.9528,
+    "convergence_rate": 0.985,
+    "failures": [
+      "T021",
+      "T022",
+      "T023"
+    ],
+    "best_K": 0.5,
+    "best_n": 2
+  },
+  "rwr": {
+    "accuracy": 0.939,
+    "correct": 62,
+    "total_tested": 66,
+    "kappa": 0.8746,
+    "mcc": 0.9183,
+    "convergence_rate": 1.0,
+    "failures": [
+      "T021",
+      "T022",
+      "T023",
+      "T067"
+    ],
+    "best_alpha": 0.6
+  }
+}

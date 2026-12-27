@@ -1,0 +1,148 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-g13347c5e-dirty",
+    "build_variant": "",
+    "phenotype": "Stay Green",
+    "species": "Sorghum bicolor",
+    "created": "2026-08-12"
+  },
+  "manifest_schema_version": "1",
+  "network_directory": "networks\\Stay_Green_In_Sorghum",
+  "steps": [
+    {
+      "step": 6,
+      "step_name": "Export",
+      "started": "2026-08-12T12:25:51.548133+00:00",
+      "completed": "2026-08-12T12:25:51.548133+00:00",
+      "model": "claude-haiku-4-5",
+      "model_version": "",
+      "flash_p_version": "1.1.0-3-g13347c5e-dirty",
+      "inputs": [
+        {
+          "path": "network/network.json",
+          "checksum_sha256": "ffed74f8f89f9b378f01ef849fb7682c3b75d564e97ac41e3fc9d212e9e068c4",
+          "size_bytes": 30025,
+          "created": "2026-08-12T12:25:36.371250+00:00"
+        },
+        {
+          "path": "network/algebraic_equations.json",
+          "checksum_sha256": "e6cb1708b48910df8a20a60c6427fb6959df608537a0449cd4ce471aba5289a2",
+          "size_bytes": 22407,
+          "created": "2026-08-12T12:25:36.412933+00:00"
+        },
+        {
+          "path": "validation/script_validation_results.json",
+          "checksum_sha256": "e613a60d712a129c8d068c39b17a264ea3968f7a43a0246c4b44929b517cd7f4",
+          "size_bytes": 88988,
+          "created": "2026-08-12T12:20:26.622179+00:00"
+        },
+        {
+          "path": "validation/ode_validation_results.json",
+          "checksum_sha256": "358fc2e3ffbb5dc5f39451ea34b464767a0db4110b3e40d7fcd39f0b64afe3c6",
+          "size_bytes": 88904,
+          "created": "2026-08-12T12:21:46.618981+00:00"
+        },
+        {
+          "path": "validation/rwr_validation_results.json",
+          "checksum_sha256": "3997c82f59777999906d0f2611f43a4bd1855d28d5858c2b12a8b30b7c6442f2",
+          "size_bytes": 88683,
+          "created": "2026-08-12T12:21:51.871877+00:00"
+        },
+        {
+          "path": "validation/method_comparison.json",
+          "checksum_sha256": "6cb603db5aef92180c52690b7276fb91c0763ec55987412d88c48356348cd6bf",
+          "size_bytes": 2048,
+          "created": "2026-08-12T12:22:00.098447+00:00"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "supplementary/Table_S1_edges.csv",
+          "checksum_sha256": "70bc95ffd577baccf064c7fc36dea13914ae2280b8e6f543072f6d2da9fe7813",
+          "size_bytes": 9904,
+          "created": "2026-08-12T12:25:41.424709+00:00"
+        },
+        {
+          "path": "supplementary/Table_S2_perturbations.csv",
+          "checksum_sha256": "235a86e7f1c12fa80aa60687cbe817a8b2e05e81f56c36b478f6b3d3cc471273",
+          "size_bytes": 7507,
+          "created": "2026-08-12T12:25:41.426718+00:00"
+        },
+        {
+          "path": "supplementary/Table_S3_reconciled_perturbations.csv",
+          "checksum_sha256": "30709430b04da8284cbfd217c9c3c883a5bb140eb58d8798b3a9db80fed31c77",
+          "size_bytes": 2286,
+          "created": "2026-08-12T12:25:41.428718+00:00"
+        },
+        {
+          "path": "supplementary/Table_S4_algebraic_equations.csv",
+          "checksum_sha256": "4b67f0bd0c20f514bd1c6b93f3b0fc5decce1c5fe3f63fd60712f8153b5c69bd",
+          "size_bytes": 598,
+          "created": "2026-08-12T12:25:41.429718+00:00"
+        },
+        {
+          "path": "supplementary/Table_S5_ode_equations.csv",
+          "checksum_sha256": "88901c6ab582c0674219df9b4ec1327e0fe50c8471c689511d792475ab3349ab",
+          "size_bytes": 8023,
+          "created": "2026-08-12T12:25:41.431718+00:00"
+        },
+        {
+          "path": "supplementary/Table_S7a_algebraic_results.csv",
+          "checksum_sha256": "c79562eeac54bf0d942e4b59e0a8c775c530406e5a2502e18f56d0013d7234ed",
+          "size_bytes": 12940,
+          "created": "2026-08-12T12:20:26.600178+00:00"
+        },
+        {
+          "path": "supplementary/Table_S7b_ode_results.csv",
+          "checksum_sha256": "28a63537babbaa3b2b74c73e7590f320700a03579286b67e6851f6532a0afb10",
+          "size_bytes": 12812,
+          "created": "2026-08-12T12:21:46.435884+00:00"
+        },
+        {
+          "path": "supplementary/Table_S7c_rwr_results.csv",
+          "checksum_sha256": "42b527c1307b7f42bdb4e3b3245cb656c0512a12cd9d4f8da59b5dc32d3a7e4b",
+          "size_bytes": 12780,
+          "created": "2026-08-12T12:21:51.754402+00:00"
+        },
+        {
+          "path": "supplementary/Table_S8_method_comparison.csv",
+          "checksum_sha256": "316479b24c7ac7586d49b6acc9f33d062ee07bc1737a78060ff8f54d126d3005",
+          "size_bytes": 877,
+          "created": "2026-08-12T12:25:41.445245+00:00"
+        },
+        {
+          "path": "supplementary/Table_S9_stratified_results.csv",
+          "checksum_sha256": "2b7ac41c8c44cfbff7960d27bd87e94023fe06b03101a905c536583782038908",
+          "size_bytes": 471,
+          "created": "2026-08-12T12:25:41.448243+00:00"
+        },
+        {
+          "path": "supplementary/master_test_level.csv",
+          "checksum_sha256": "6009b2e0e19e5704d9ea9f78cb864b27d4d579d8e9d519c56f11a7cad2d7da32",
+          "size_bytes": 76203,
+          "created": "2026-08-12T12:25:41.456244+00:00"
+        },
+        {
+          "path": "supplementary/Fig_Data/network_summary.csv",
+          "checksum_sha256": "041169048dbf197c7d25645cd98288d0cc903b27e2c232d4d40698dfc43120d1",
+          "size_bytes": 391,
+          "created": "2026-08-12T12:25:41.475243+00:00"
+        },
+        {
+          "path": "network/cytoscape/network.graphml",
+          "checksum_sha256": "7b7d1aeaf58c2f706d7d6a077cda5437bf577ddc046876b7474774a9fc158e22",
+          "size_bytes": 62169,
+          "created": "2026-08-12T12:25:44.889523+00:00"
+        },
+        {
+          "path": "network/cytoscape/network.sif",
+          "checksum_sha256": "5803d034631698f042043f4135beab91e09f4c0c29523df5cdc85e7f7eb12ee4",
+          "size_bytes": 3821,
+          "created": "2026-08-12T12:25:44.890522+00:00"
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "current_step": 6
+}

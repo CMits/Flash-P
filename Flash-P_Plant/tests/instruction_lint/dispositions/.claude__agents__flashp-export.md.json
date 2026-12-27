@@ -1,0 +1,50 @@
+{
+ "file": ".claude/agents/flashp-export.md",
+ "rules": {
+  ".claude/agents/flashp-export.md#001": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "read-only for those directories"
+  },
+  ".claude/agents/flashp-export.md#002": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "or recompute any metric"
+  },
+  ".claude/agents/flashp-export.md#003": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "Do not copy a refinement file into `network/`"
+  },
+  ".claude/agents/flashp-export.md#004": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "using `2>&1 | tail -n 25` where the command reports its exit status"
+  },
+  ".claude/agents/flashp-export.md#005": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "prints why SVG/PNG were skipped — it never fails the export"
+  },
+  ".claude/agents/flashp-export.md#006": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "Verify that the GraphML node and edge counts match the best model's network file"
+  },
+  ".claude/agents/flashp-export.md#007": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "Read the headline row of `<NET>/supplementary/Fig_Data/network_summary.csv`"
+  },
+  ".claude/agents/flashp-export.md#008": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "Return the paper-ready headline in under 15 lines"
+  },
+  ".claude/agents/flashp-export.md#009": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "HTML always; SVG/PNG if the Node toolchain is installed"
+  }
+ }
+}

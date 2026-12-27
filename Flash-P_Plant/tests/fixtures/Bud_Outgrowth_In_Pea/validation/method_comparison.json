@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-gb369673",
+    "phenotype": "Bud Outgrowth in Pea",
+    "species": "Pisum sativum",
+    "created": "2026-09-08"
+  },
+  "comparison": [
+    {
+      "method": "algebraic",
+      "accuracy": 0.955,
+      "kappa": 0.9068,
+      "mcc": 0.9528,
+      "convergence_rate": 0.773,
+      "best_params": "fixed (geometric-mean activation, bounded-inverse inhibition)",
+      "strengths": "Achieves 95.5% accuracy with simple deterministic framework and low computational cost. Excellent Matthews Correlation Coefficient (0.9528).",
+      "weaknesses": "Convergence rate lowest among three methods (77.3%). No parameter tuning; uses fixed formulas. Cannot differentiate between framework limitations and fixable errors.",
+      "failures": [
+        "T021",
+        "T022",
+        "T023"
+      ]
+    },
+    {
+      "method": "ode",
+      "accuracy": 0.955,
+      "kappa": 0.9068,
+      "mcc": 0.9528,
+      "convergence_rate": 0.985,
+      "best_params": "K=0.5, n=2 (optimal from sensitivity sweep)",
+      "strengths": "Matches algebraic accuracy (95.5%) with Hill function dynamics. Highest convergence rate (98.5%) suggests robust temporal integration. Sensitivity analysis identified optimal parameters.",
+      "weaknesses": "Same three failures as algebraic (T021/T022/T023), indicating framework-level issue. Higher computational cost due to numerical ODE solving.",
+      "failures": [
+        "T021",
+        "T022",
+        "T023"
+      ]
+    },
+    {
+      "method": "rwr",
+      "accuracy": 0.939,
+      "kappa": 0.8746,
+      "mcc": 0.9183,
+      "convergence_rate": 1.0,
+      "best_params": "alpha=0.6 (optimal from sensitivity sweep)",
+      "strengths": "Perfect convergence rate (100.0%). Graph diffusion provides alternative signal propagation perspective. Good overall performance (93.9% accuracy).",
+      "weaknesses": "2.0% lower accuracy than algebraic/ODE. One additional failure (T067) specific to RWR method. Slightly lower Kappa and MCC compared to algebraic/ODE.",
+      "failures": [
+        "T021",
+        "T022",
+        "T023",
+        "T067"
+      ]
+    }
+  ],
+  "summary": {
+    "best_method": "ode",
+    "best_accuracy": 0.955,
+    "best_kappa": 0.9068,
+    "best_mcc": 0.9528,
+    "recommendation": "Proceed to refinement (optional). All three methods achieve excellent performance (>93% accuracy). The ODE method is recommended as primary model due to superior convergence rate (98.5%) and robust parameter optimization. Three shared failures are framework limitations from exogenous hormone saturation. One RWR-specific failure on rescue experiments.",
+    "proceed_to_refinement": "optional"
+  }
+}

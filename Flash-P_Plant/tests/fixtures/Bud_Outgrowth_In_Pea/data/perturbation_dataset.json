@@ -1,0 +1,72 @@
+#meta {"metadata": {"flash_p_version": "1.1.0-3-gb369673", "build_variant": "debiasing", "phenotype": "Bud Outgrowth in Pea", "species": "Pisum sativum", "created": "2026-09-08", "total_perturbations": 70}}
+perturbations[70]{id,g,pt,ed,sp,d,v}:
+T001	RMS1	knockout	up	Pisum sativum	10.1104/pp.109.135475	
+T002	RMS1	loss_of_function	up	Pisum sativum	10.1104/pp.123.2.689	
+T003	RMS5	knockout	up	Pisum sativum	10.1104/pp.109.135475	
+T004	RMS5	loss_of_function	up	Pisum sativum	10.1104/pp.109.135475	
+T005	RMS3	knockout	up	Pisum sativum	10.1038/nchembio.2147	
+T006	RMS3	loss_of_function	up	Pisum sativum	10.1101/752147	
+T007	RMS4	knockout	up	Pisum sativum	10.1104/pp.114.239996	q
+T008	RMS4	loss_of_function	up	Pisum sativum	10.1104/pp.106.093708	q
+T009	RMS2	knockout	up	Pisum sativum	10.1104/pp.123.2.689	
+T010	RMS2	loss_of_function	up	Pisum sativum	10.1104/pp.123.2.689	
+T011	RMS6	knockout	up	Pisum sativum	10.1034/j.1399-3054.2002.1150316.x	q
+T012	RMS7	knockout	up	Pisum sativum	10.1023/A:1010718020095	q
+T013	PsBRC1	knockout	up	Pisum sativum	10.1111/jipb.70310	
+T014	PsBRC1	overexpression	dn	Arabidopsis thaliana	10.3389/fpls.2014.00741	
+T015	PsSMXL7	knockout	dn	Pisum sativum	10.1111/tpj.15415	
+T016	PsSMXL7	gain_of_function	up	Oryza sativa	10.1111/tpj.15415	
+T017	D27	knockdown	up	Oryza sativa	10.3389/fpls.2016.01260	q
+T018	PsMAX1	knockout	up	Arabidopsis thaliana	10.1104/pp.109.137646	
+T019	Strigolactone	treatment	dn	Pisum sativum	10.1104/pp.108.134783	
+T020	Strigolactone	rescue	dn	Pisum sativum	10.1104/pp.108.134783	
+T021	Strigolactone	treatment	nc	Pisum sativum	10.1073/pnas.2416674122	
+T022	Strigolactone	treatment	nc	Pisum sativum	10.1073/pnas.2416674122	
+T023	Strigolactone	treatment	nc	Pisum sativum	10.1104/pp.111.186783	
+T024	Cytokinin	treatment	up	Pisum sativum	10.1104/pp.111.186783	
+T025	Cytokinin	treatment	up	Pisum sativum	10.1104/pp.109.135475	
+T026	Cytokinin	rescue	up	Pisum sativum	10.1104/pp.111.186783	
+T027	Auxin	treatment	dn	Pisum sativum	10.1104/pp.108.134783	
+T028	Auxin	treatment	dn	Pisum sativum	10.1111/j.1365-313X.2010.04443.x	
+T029	Decapitation	treatment	up	Pisum sativum	10.1101/2022.10.24.513542	
+T030	Decapitation	treatment	up	Pisum sativum	10.1111/j.1365-313X.2006.02656.x	
+T031	Sucrose	treatment	up	Pisum sativum	10.1038/s41598-025-34251-5	
+T032	Sucrose	treatment	up	Rosa hybrida	10.1111/nph.16201	
+T033	Sucrose	combined	up	Oryza sativa	10.1038/s41598-025-34251-5	
+T034	PsIPT1	overexpression	up	Pisum sativum	10.1111/j.1365-313X.2006.02656.x	q
+T035	PsIPT1	knockdown	dn	Arabidopsis thaliana	10.1007/s11103-008-9416-3	q
+T036	PsCKX	overexpression	dn	Arabidopsis thaliana	10.1007/s11103-008-9416-3	q
+T037	PsCKX	knockout	up	Arabidopsis thaliana	10.1007/s11103-008-9416-3	q
+T038	PsPIN1	knockdown	dn	Pisum sativum	10.1186/s12870-025-06256-9	
+T039	PsPIN1	treatment	dn	Pisum sativum	10.1186/s12870-025-06256-9	
+T040	PsTIR1	knockout	up	Arabidopsis thaliana	10.1371/journal.pgen.1007089	q
+T041	PsARF	knockout	up	Arabidopsis thaliana	10.1371/journal.pgen.1007089	q
+T042	PsAHK	knockout	dn	Arabidopsis thaliana	10.1104/pp.17.01691	q
+T043	PsRR	knockout	dn	Arabidopsis thaliana	10.1104/pp.17.01691	q
+T044	PsDRM1	overexpression	dn	Oryza sativa	10.1007/s004250050354	q
+T045	PsNCED	overexpression	dn	Arabidopsis thaliana	10.3389/fpls.2014.00741	q
+T046	ABA	treatment	dn	Arabidopsis thaliana	10.3389/fpls.2014.00741	
+T047	Gibberellin	treatment	up	Pisum sativum	10.1111/pbi.70313	
+T048	PsGA20ox	overexpression	up	Jatropha curcas	10.1093/pcp/pcv089	q
+T049	PsTPS1	knockdown	dn	Arabidopsis thaliana	10.1111/nph.20072	q
+T050	PsSnRK1	overexpression	dn	Arabidopsis thaliana	10.1111/nph.20072	q
+T051	Trehalose_6_Phosphate	treatment	up	Arabidopsis thaliana	10.1111/pbi.70313	
+T052	Shade	treatment	dn	Arabidopsis thaliana	10.3389/fpls.2014.00741	
+T053	PsPHYB	knockout	dn	Arabidopsis thaliana	10.3389/fpls.2014.00741	
+T054	Light_Intensity	treatment	up	Pisum sativum	10.64898/2026.01.27.702021	
+T055	Nitrate_Supply	treatment	up	Arabidopsis thaliana	10.1111/tpj.12862	
+T056	Nitrate_Supply	treatment	up	Oryza sativa	10.3389/fpls.2022.837136	
+T057	Phosphate_Supply	treatment	up	Oryza sativa	10.1093/pcp/pcq084	
+T058	Phosphate_Supply	treatment	up	Pisum sativum	10.1038/s41598-025-34251-5	
+T059	RMS1	double_knockout	up	Pisum sativum	10.1104/pp.123.2.689	
+T060	RMS3	double_knockout	up	Pisum sativum	10.1101/752147	
+T061	RMS2	double_knockout	up	Pisum sativum	10.1104/pp.123.2.689	
+T062	RMS6	double_knockout	up	Pisum sativum	10.1034/j.1399-3054.2002.1150316.x	q
+T063	RMS1	overexpression	dn	Arabidopsis thaliana	10.1242/dev.051987	q
+T064	RMS4	overexpression	dn	Oryza sativa	10.1101/2020.11.10.377549	q
+T065	RMS2	overexpression	dn	Pisum sativum	10.1104/pp.123.2.689	
+T066	Strigolactone	combined	dn	Pisum sativum	10.1073/pnas.2416674122	
+T067	Auxin	rescue	dn	Pisum sativum	10.1111/ppl.70056	
+T068	Cytokinin	combined	up	Pisum sativum	10.1104/pp.109.135475	
+T069	Photosynthesis	treatment	up	Pisum sativum	10.1093/jxb/erag445	
+T070	Sucrose	treatment	up	Pisum sativum	10.1038/s41598-025-34251-5	

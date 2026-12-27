@@ -1,0 +1,5 @@
+# Plan 4 headless-run transcripts and archived run folders (addendum §1).
+/runs/
+
+# Project-local Python environment
+/.venv/

@@ -1,0 +1,1508 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-g13347c5e-dirty",
+    "build_variant": "debiasing",
+    "phenotype": "Stay Green",
+    "species": "Sorghum bicolor",
+    "created": "2026-08-12",
+    "phenotype_node": "Stay_Green",
+    "total_nodes": 92,
+    "total_edges": 134,
+    "source_nodes": 31,
+    "source_percentage": 33.7
+  },
+  "nodes": [
+    {
+      "id": "Stay_Green",
+      "ty": "P",
+      "fn": "Stay-green (retained green leaf area during grain filling)",
+      "src": false
+    },
+    {
+      "id": "Post_Anthesis_Drought",
+      "ty": "E",
+      "fn": "Post-anthesis (terminal) water deficit",
+      "src": true
+    },
+    {
+      "id": "Nitrogen_Supply",
+      "ty": "E",
+      "fn": "Soil nitrogen supply",
+      "src": true
+    },
+    {
+      "id": "Darkness",
+      "ty": "E",
+      "fn": "Darkness / extended dark treatment",
+      "src": true
+    },
+    {
+      "id": "High_Temperature",
+      "ty": "E",
+      "fn": "High temperature (heat stress)",
+      "src": true
+    },
+    {
+      "id": "Leaf_Age",
+      "ty": "E",
+      "fn": "Leaf developmental age",
+      "src": true
+    },
+    {
+      "id": "STG1",
+      "ty": "G",
+      "fn": "Stay-green QTL Stg1 (SBI-03)",
+      "src": true
+    },
+    {
+      "id": "STG2",
+      "ty": "G",
+      "fn": "Stay-green QTL Stg2 (SBI-03)",
+      "src": true
+    },
+    {
+      "id": "STG3",
+      "ty": "G",
+      "fn": "Stay-green QTL Stg3 (SBI-02)",
+      "src": true
+    },
+    {
+      "id": "STG4",
+      "ty": "G",
+      "fn": "Stay-green QTL Stg4 (SBI-05)",
+      "src": true
+    },
+    {
+      "id": "Tillering",
+      "ty": "PR",
+      "fn": "Tiller number",
+      "src": false
+    },
+    {
+      "id": "Canopy_Leaf_Area",
+      "ty": "PR",
+      "fn": "Canopy green leaf area",
+      "src": false
+    },
+    {
+      "id": "Transpiration",
+      "ty": "PR",
+      "fn": "Canopy transpiration (pre-anthesis water use)",
+      "src": false
+    },
+    {
+      "id": "Root_Water_Uptake",
+      "ty": "PR",
+      "fn": "Root water extraction capacity",
+      "src": false
+    },
+    {
+      "id": "Post_Anthesis_Water_Availability",
+      "ty": "PR",
+      "fn": "Soil water available during grain filling",
+      "src": false
+    },
+    {
+      "id": "NCED3",
+      "ty": "G",
+      "fn": "9-cis-epoxycarotenoid dioxygenase 3",
+      "src": true
+    },
+    {
+      "id": "AAO3",
+      "ty": "G",
+      "fn": "Abscisic aldehyde oxidase 3",
+      "src": true
+    },
+    {
+      "id": "ABA",
+      "ty": "H",
+      "fn": "Abscisic acid",
+      "src": false
+    },
+    {
+      "id": "PYL",
+      "ty": "G",
+      "fn": "PYR/PYL/RCAR ABA receptor (family composite)",
+      "src": false
+    },
+    {
+      "id": "ABI1",
+      "ty": "G",
+      "fn": "ABA INSENSITIVE 1 (clade-A PP2C)",
+      "src": false
+    },
+    {
+      "id": "SNRK2",
+      "ty": "G",
+      "fn": "SnRK2 kinase (SnRK2.2/2.3/2.6 composite)",
+      "src": false
+    },
+    {
+      "id": "ABF3",
+      "ty": "G",
+      "fn": "ABRE-binding factor 3",
+      "src": false
+    },
+    {
+      "id": "ABI5",
+      "ty": "G",
+      "fn": "ABA INSENSITIVE 5 (bZIP)",
+      "src": false
+    },
+    {
+      "id": "NAP",
+      "ty": "G",
+      "fn": "NAC-LIKE ACTIVATED BY AP3/PI (ANAC029)",
+      "src": false
+    },
+    {
+      "id": "SAG113",
+      "ty": "G",
+      "fn": "SENESCENCE-ASSOCIATED GENE 113 (clade-A PP2C phosphatase)",
+      "src": false
+    },
+    {
+      "id": "IPT",
+      "ty": "G",
+      "fn": "Isopentenyltransferase (cytokinin biosynthesis)",
+      "src": true
+    },
+    {
+      "id": "CKX3",
+      "ty": "G",
+      "fn": "Cytokinin oxidase/dehydrogenase 3",
+      "src": true
+    },
+    {
+      "id": "Cytokinin",
+      "ty": "H",
+      "fn": "Cytokinin pool",
+      "src": false
+    },
+    {
+      "id": "AHK3",
+      "ty": "G",
+      "fn": "Histidine kinase 3 cytokinin receptor",
+      "src": false
+    },
+    {
+      "id": "ARR2",
+      "ty": "G",
+      "fn": "Type-B response regulator ARR2",
+      "src": false
+    },
+    {
+      "id": "CGA1",
+      "ty": "G",
+      "fn": "CYTOKININ-RESPONSIVE GATA1 (GNC-like)",
+      "src": false
+    },
+    {
+      "id": "ACS2",
+      "ty": "G",
+      "fn": "ACC synthase 2",
+      "src": false
+    },
+    {
+      "id": "ACO1",
+      "ty": "G",
+      "fn": "ACC oxidase 1",
+      "src": true
+    },
+    {
+      "id": "Ethylene",
+      "ty": "H",
+      "fn": "Ethylene",
+      "src": false
+    },
+    {
+      "id": "ETR1",
+      "ty": "G",
+      "fn": "ETHYLENE RESPONSE 1 receptor",
+      "src": false
+    },
+    {
+      "id": "EIN2",
+      "ty": "G",
+      "fn": "ETHYLENE INSENSITIVE 2",
+      "src": false
+    },
+    {
+      "id": "EIN3",
+      "ty": "G",
+      "fn": "ETHYLENE INSENSITIVE 3",
+      "src": false
+    },
+    {
+      "id": "miR164",
+      "ty": "R",
+      "fn": "microRNA164",
+      "src": false
+    },
+    {
+      "id": "ORE1",
+      "ty": "G",
+      "fn": "ORESARA1 / ANAC092 senescence NAC",
+      "src": false
+    },
+    {
+      "id": "Jasmonate",
+      "ty": "H",
+      "fn": "Jasmonic acid / JA-Ile",
+      "src": true
+    },
+    {
+      "id": "COI1",
+      "ty": "G",
+      "fn": "CORONATINE INSENSITIVE 1 (JA receptor F-box)",
+      "src": false
+    },
+    {
+      "id": "JAZ",
+      "ty": "G",
+      "fn": "JASMONATE ZIM-DOMAIN repressor (family composite)",
+      "src": false
+    },
+    {
+      "id": "MYC2",
+      "ty": "G",
+      "fn": "MYC2 bHLH master JA transcription factor",
+      "src": false
+    },
+    {
+      "id": "ICS1",
+      "ty": "G",
+      "fn": "Isochorismate synthase 1",
+      "src": true
+    },
+    {
+      "id": "Salicylic_Acid",
+      "ty": "H",
+      "fn": "Salicylic acid",
+      "src": false
+    },
+    {
+      "id": "NPR1",
+      "ty": "G",
+      "fn": "NONEXPRESSER OF PR GENES 1",
+      "src": false
+    },
+    {
+      "id": "WRKY46",
+      "ty": "G",
+      "fn": "WRKY46",
+      "src": false
+    },
+    {
+      "id": "WRKY6",
+      "ty": "G",
+      "fn": "WRKY6",
+      "src": false
+    },
+    {
+      "id": "ROS",
+      "ty": "M",
+      "fn": "Reactive oxygen species",
+      "src": false
+    },
+    {
+      "id": "CAT2",
+      "ty": "G",
+      "fn": "CATALASE 2",
+      "src": false
+    },
+    {
+      "id": "NAC075",
+      "ty": "G",
+      "fn": "NAC075 transcription factor",
+      "src": true
+    },
+    {
+      "id": "WRKY25",
+      "ty": "G",
+      "fn": "WRKY25",
+      "src": false
+    },
+    {
+      "id": "WRKY18",
+      "ty": "G",
+      "fn": "WRKY18",
+      "src": true
+    },
+    {
+      "id": "WRKY53",
+      "ty": "G",
+      "fn": "WRKY53",
+      "src": false
+    },
+    {
+      "id": "WRKY71",
+      "ty": "G",
+      "fn": "WRKY71",
+      "src": true
+    },
+    {
+      "id": "Photosynthesis",
+      "ty": "PR",
+      "fn": "Photosynthetic capacity",
+      "src": false
+    },
+    {
+      "id": "Sugar",
+      "ty": "M",
+      "fn": "Soluble sugar / leaf carbon status",
+      "src": false
+    },
+    {
+      "id": "HXK1",
+      "ty": "G",
+      "fn": "HEXOKINASE 1 (sugar sensor)",
+      "src": false
+    },
+    {
+      "id": "SNRK1",
+      "ty": "G",
+      "fn": "SnRK1 energy-sensor kinase (KIN10)",
+      "src": false
+    },
+    {
+      "id": "TOR",
+      "ty": "G",
+      "fn": "TARGET OF RAPAMYCIN kinase",
+      "src": false
+    },
+    {
+      "id": "ATG5",
+      "ty": "G",
+      "fn": "AUTOPHAGY-RELATED 5",
+      "src": true
+    },
+    {
+      "id": "ATG7",
+      "ty": "G",
+      "fn": "AUTOPHAGY-RELATED 7",
+      "src": true
+    },
+    {
+      "id": "Autophagy",
+      "ty": "PR",
+      "fn": "Autophagic flux",
+      "src": false
+    },
+    {
+      "id": "SAG12",
+      "ty": "G",
+      "fn": "SENESCENCE-ASSOCIATED GENE 12 cysteine protease",
+      "src": false
+    },
+    {
+      "id": "GS1",
+      "ty": "G",
+      "fn": "Cytosolic glutamine synthetase 1",
+      "src": true
+    },
+    {
+      "id": "NAMB1",
+      "ty": "G",
+      "fn": "NAM-B1 NAC (senescence / remobilisation TF)",
+      "src": true
+    },
+    {
+      "id": "Nitrogen_Remobilization",
+      "ty": "PR",
+      "fn": "Nitrogen remobilisation from leaf to grain",
+      "src": false
+    },
+    {
+      "id": "PHYB",
+      "ty": "G",
+      "fn": "PHYTOCHROME B",
+      "src": false
+    },
+    {
+      "id": "PIF4",
+      "ty": "G",
+      "fn": "PHYTOCHROME INTERACTING FACTOR 4",
+      "src": false
+    },
+    {
+      "id": "PIF5",
+      "ty": "G",
+      "fn": "PHYTOCHROME INTERACTING FACTOR 5",
+      "src": false
+    },
+    {
+      "id": "Gibberellin",
+      "ty": "H",
+      "fn": "Gibberellin (bioactive GA)",
+      "src": true
+    },
+    {
+      "id": "DELLA",
+      "ty": "G",
+      "fn": "DELLA growth repressor (family composite)",
+      "src": false
+    },
+    {
+      "id": "Auxin",
+      "ty": "H",
+      "fn": "Auxin (IAA)",
+      "src": true
+    },
+    {
+      "id": "ARF2",
+      "ty": "G",
+      "fn": "AUXIN RESPONSE FACTOR 2",
+      "src": false
+    },
+    {
+      "id": "SGR",
+      "ty": "G",
+      "fn": "STAY-GREEN / Mg-dechelatase (SGR)",
+      "src": false
+    },
+    {
+      "id": "NYC1",
+      "ty": "G",
+      "fn": "NON-YELLOW COLORING 1 (chlorophyll b reductase)",
+      "src": false
+    },
+    {
+      "id": "HCAR",
+      "ty": "G",
+      "fn": "7-hydroxymethyl chlorophyll a reductase",
+      "src": true
+    },
+    {
+      "id": "PPH",
+      "ty": "G",
+      "fn": "PHEOPHYTINASE",
+      "src": true
+    },
+    {
+      "id": "PAO",
+      "ty": "G",
+      "fn": "PHEOPHORBIDE A OXYGENASE",
+      "src": false
+    },
+    {
+      "id": "RCCR",
+      "ty": "G",
+      "fn": "RED CHLOROPHYLL CATABOLITE REDUCTASE",
+      "src": true
+    },
+    {
+      "id": "Chlorophyll_Degradation",
+      "ty": "PR",
+      "fn": "Chlorophyll catabolic flux (PAO/phyllobilin pathway)",
+      "src": false
+    },
+    {
+      "id": "HEMA1",
+      "ty": "G",
+      "fn": "Glutamyl-tRNA reductase 1",
+      "src": false
+    },
+    {
+      "id": "GUN4",
+      "ty": "G",
+      "fn": "GENOMES UNCOUPLED 4 (Mg-chelatase activator)",
+      "src": true
+    },
+    {
+      "id": "CHLH",
+      "ty": "G",
+      "fn": "Mg-chelatase H subunit",
+      "src": false
+    },
+    {
+      "id": "POR",
+      "ty": "G",
+      "fn": "Protochlorophyllide oxidoreductase",
+      "src": true
+    },
+    {
+      "id": "CAO",
+      "ty": "G",
+      "fn": "Chlorophyllide a oxygenase",
+      "src": true
+    },
+    {
+      "id": "GLK1",
+      "ty": "G",
+      "fn": "GOLDEN2-LIKE 1",
+      "src": false
+    },
+    {
+      "id": "GLK2",
+      "ty": "G",
+      "fn": "GOLDEN2-LIKE 2",
+      "src": false
+    },
+    {
+      "id": "LHCB",
+      "ty": "G",
+      "fn": "Light-harvesting chlorophyll a/b binding protein",
+      "src": false
+    },
+    {
+      "id": "RBCS",
+      "ty": "G",
+      "fn": "Rubisco small subunit",
+      "src": false
+    },
+    {
+      "id": "Chlorophyll",
+      "ty": "M",
+      "fn": "Leaf chlorophyll pool",
+      "src": false
+    },
+    {
+      "id": "Leaf_Senescence",
+      "ty": "PR",
+      "fn": "Leaf senescence program",
+      "src": false
+    }
+  ],
+  "edges": [
+    {
+      "s": "Post_Anthesis_Drought",
+      "t": "ABA",
+      "x": 1,
+      "eid": "E002",
+      "d": "10.4141/cjps82-050"
+    },
+    {
+      "s": "Post_Anthesis_Drought",
+      "t": "ROS",
+      "x": 1,
+      "eid": "E003",
+      "d": "10.3389/fpls.2025.1665967"
+    },
+    {
+      "s": "Post_Anthesis_Drought",
+      "t": "Sugar",
+      "x": 1,
+      "eid": "E004",
+      "d": "10.1371/journal.pone.0137026"
+    },
+    {
+      "s": "Post_Anthesis_Drought",
+      "t": "Post_Anthesis_Water_Availability",
+      "x": -1,
+      "eid": "E005",
+      "d": "10.1093/jxb/eru232"
+    },
+    {
+      "s": "Nitrogen_Supply",
+      "t": "Leaf_Senescence",
+      "x": -1,
+      "eid": "E006",
+      "d": "10.1007/s00484-026-03252-y"
+    },
+    {
+      "s": "Darkness",
+      "t": "PHYB",
+      "x": -1,
+      "eid": "E010",
+      "d": "10.3390/ijms22083936"
+    },
+    {
+      "s": "High_Temperature",
+      "t": "PIF4",
+      "x": 1,
+      "eid": "E011",
+      "d": "10.1093/jxb/erab158"
+    },
+    {
+      "s": "High_Temperature",
+      "t": "PIF5",
+      "x": 1,
+      "eid": "E012",
+      "d": "10.1080/15592324.2023.2231202"
+    },
+    {
+      "s": "Leaf_Age",
+      "t": "ORE1",
+      "x": 1,
+      "eid": "E013",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "s": "Leaf_Age",
+      "t": "miR164",
+      "x": -1,
+      "eid": "E014",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "s": "STG1",
+      "t": "Tillering",
+      "x": -1,
+      "eid": "E015",
+      "d": "10.3389/fpls.2025.1665967"
+    },
+    {
+      "s": "STG2",
+      "t": "Tillering",
+      "x": -1,
+      "eid": "E016",
+      "d": "10.1071/fp11073"
+    },
+    {
+      "s": "STG1",
+      "t": "Canopy_Leaf_Area",
+      "x": -1,
+      "eid": "E020",
+      "d": "10.1093/jxb/eru232"
+    },
+    {
+      "s": "STG2",
+      "t": "Canopy_Leaf_Area",
+      "x": -1,
+      "eid": "E019",
+      "d": "10.1111/nph.12869"
+    },
+    {
+      "s": "STG3",
+      "t": "Canopy_Leaf_Area",
+      "x": -1,
+      "eid": "E017",
+      "d": "10.1111/nph.12869"
+    },
+    {
+      "s": "STG4",
+      "t": "Canopy_Leaf_Area",
+      "x": -1,
+      "eid": "E018",
+      "d": "10.1111/nph.12869"
+    },
+    {
+      "s": "STG2",
+      "t": "Root_Water_Uptake",
+      "x": 1,
+      "eid": "E021",
+      "d": "10.1093/aobpla/plad040"
+    },
+    {
+      "s": "Tillering",
+      "t": "Canopy_Leaf_Area",
+      "x": 1,
+      "eid": "E026",
+      "d": "10.1111/nph.12869"
+    },
+    {
+      "s": "Canopy_Leaf_Area",
+      "t": "Transpiration",
+      "x": 1,
+      "eid": "E027",
+      "d": "10.1093/jxb/eru232"
+    },
+    {
+      "s": "Transpiration",
+      "t": "Post_Anthesis_Water_Availability",
+      "x": -1,
+      "eid": "E028",
+      "d": "10.3389/fpls.2026.1826562"
+    },
+    {
+      "s": "Root_Water_Uptake",
+      "t": "Post_Anthesis_Water_Availability",
+      "x": 1,
+      "eid": "E029",
+      "d": "10.1038/s41598-025-88705-x"
+    },
+    {
+      "s": "Post_Anthesis_Water_Availability",
+      "t": "Leaf_Senescence",
+      "x": -1,
+      "eid": "E030",
+      "d": "10.1071/fp13355"
+    },
+    {
+      "s": "NCED3",
+      "t": "ABA",
+      "x": 1,
+      "eid": "E031",
+      "d": "10.3390/plants14050813"
+    },
+    {
+      "s": "AAO3",
+      "t": "ABA",
+      "x": 1,
+      "eid": "E032",
+      "d": "10.1105/tpc.114.133769"
+    },
+    {
+      "s": "ABA",
+      "t": "PYL",
+      "x": 1,
+      "eid": "E034",
+      "d": "10.3390/plants13111451"
+    },
+    {
+      "s": "PYL",
+      "t": "ABI1",
+      "x": -1,
+      "eid": "E035",
+      "d": "10.1016/j.molp.2016.06.006"
+    },
+    {
+      "s": "ABI1",
+      "t": "SNRK2",
+      "x": -1,
+      "eid": "E036",
+      "d": "10.1016/j.molp.2016.06.006"
+    },
+    {
+      "s": "SNRK2",
+      "t": "ABF3",
+      "x": 1,
+      "eid": "E037",
+      "d": "10.1016/j.molp.2016.06.006"
+    },
+    {
+      "s": "SNRK2",
+      "t": "ABI5",
+      "x": 1,
+      "eid": "E038",
+      "d": "10.1093/plphys/kiaf674"
+    },
+    {
+      "s": "ABF3",
+      "t": "NYC1",
+      "x": 1,
+      "eid": "E040",
+      "d": "10.1016/j.jbc.2023.103060"
+    },
+    {
+      "s": "ABF3",
+      "t": "PAO",
+      "x": 1,
+      "eid": "E041",
+      "d": "10.1016/j.jbc.2023.103060"
+    },
+    {
+      "s": "ABI5",
+      "t": "SGR",
+      "x": 1,
+      "eid": "E042",
+      "d": "10.1126/sciadv.adp0345"
+    },
+    {
+      "s": "ABA",
+      "t": "NAP",
+      "x": 1,
+      "eid": "E045",
+      "d": "10.3390/genes14020293"
+    },
+    {
+      "s": "NAP",
+      "t": "SAG113",
+      "x": 1,
+      "eid": "E047",
+      "d": "10.1007/s00299-019-02474-2"
+    },
+    {
+      "s": "SAG113",
+      "t": "Leaf_Senescence",
+      "x": 1,
+      "eid": "E048",
+      "d": "10.1186/s43897-023-00072-1"
+    },
+    {
+      "s": "IPT",
+      "t": "Cytokinin",
+      "x": 1,
+      "eid": "E052",
+      "d": "10.1126/science.270.5244.1986"
+    },
+    {
+      "s": "CKX3",
+      "t": "Cytokinin",
+      "x": -1,
+      "eid": "E053",
+      "d": "10.1111/nph.20128"
+    },
+    {
+      "s": "Cytokinin",
+      "t": "AHK3",
+      "x": 1,
+      "eid": "E054",
+      "d": "10.1073/pnas.0505150103"
+    },
+    {
+      "s": "AHK3",
+      "t": "ARR2",
+      "x": 1,
+      "eid": "E055",
+      "d": "10.1073/pnas.0505150103"
+    },
+    {
+      "s": "ARR2",
+      "t": "Leaf_Senescence",
+      "x": -1,
+      "eid": "E056",
+      "d": "10.1073/pnas.0505150103"
+    },
+    {
+      "s": "Cytokinin",
+      "t": "CGA1",
+      "x": 1,
+      "eid": "E059",
+      "d": "10.3390/genes11091026"
+    },
+    {
+      "s": "CGA1",
+      "t": "Chlorophyll",
+      "x": 1,
+      "eid": "E060",
+      "d": "10.1007/s00122-026-05232-7"
+    },
+    {
+      "s": "ACS2",
+      "t": "Ethylene",
+      "x": 1,
+      "eid": "E061",
+      "d": "10.3389/fpls.2025.1696915"
+    },
+    {
+      "s": "ACO1",
+      "t": "Ethylene",
+      "x": 1,
+      "eid": "E062",
+      "d": "10.1016/j.plaphy.2026.111378"
+    },
+    {
+      "s": "Ethylene",
+      "t": "ETR1",
+      "x": -1,
+      "eid": "E063",
+      "d": "10.1126/sciadv.adw9241"
+    },
+    {
+      "s": "ETR1",
+      "t": "EIN2",
+      "x": -1,
+      "eid": "E064",
+      "d": "10.13345/j.cjb.250683"
+    },
+    {
+      "s": "EIN2",
+      "t": "EIN3",
+      "x": 1,
+      "eid": "E065",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "s": "EIN3",
+      "t": "miR164",
+      "x": -1,
+      "eid": "E066",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "s": "miR164",
+      "t": "ORE1",
+      "x": -1,
+      "eid": "E067",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "s": "EIN3",
+      "t": "ORE1",
+      "x": 1,
+      "eid": "E068",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "s": "EIN3",
+      "t": "SGR",
+      "x": 1,
+      "eid": "E069",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "s": "EIN3",
+      "t": "NYC1",
+      "x": 1,
+      "eid": "E070",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "s": "EIN3",
+      "t": "PAO",
+      "x": 1,
+      "eid": "E071",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "s": "ORE1",
+      "t": "SGR",
+      "x": 1,
+      "eid": "E072",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "s": "ORE1",
+      "t": "NYC1",
+      "x": 1,
+      "eid": "E073",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "s": "ORE1",
+      "t": "PAO",
+      "x": 1,
+      "eid": "E074",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "s": "ORE1",
+      "t": "GLK1",
+      "x": -1,
+      "eid": "E075",
+      "d": "10.1038/embor.2013.24"
+    },
+    {
+      "s": "ORE1",
+      "t": "GLK2",
+      "x": -1,
+      "eid": "E076",
+      "d": "10.1038/embor.2013.24"
+    },
+    {
+      "s": "ORE1",
+      "t": "Leaf_Senescence",
+      "x": 1,
+      "eid": "E077",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "s": "WRKY71",
+      "t": "EIN2",
+      "x": 1,
+      "eid": "E082",
+      "d": "10.1111/tpj.15433"
+    },
+    {
+      "s": "WRKY71",
+      "t": "ORE1",
+      "x": 1,
+      "eid": "E083",
+      "d": "10.1111/tpj.15433"
+    },
+    {
+      "s": "WRKY71",
+      "t": "ACS2",
+      "x": 1,
+      "eid": "E084",
+      "d": "10.1111/tpj.15433"
+    },
+    {
+      "s": "ICS1",
+      "t": "Salicylic_Acid",
+      "x": 1,
+      "eid": "E086",
+      "d": "10.3390/insects17060631"
+    },
+    {
+      "s": "Salicylic_Acid",
+      "t": "NPR1",
+      "x": 1,
+      "eid": "E087",
+      "d": "10.1371/journal.pone.0318506"
+    },
+    {
+      "s": "NPR1",
+      "t": "WRKY46",
+      "x": 1,
+      "eid": "E088",
+      "d": "10.1111/jipb.13044"
+    },
+    {
+      "s": "WRKY46",
+      "t": "WRKY6",
+      "x": 1,
+      "eid": "E089",
+      "d": "10.1111/jipb.13044"
+    },
+    {
+      "s": "WRKY6",
+      "t": "Leaf_Senescence",
+      "x": 1,
+      "eid": "E090",
+      "d": "10.1111/jipb.13044"
+    },
+    {
+      "s": "WRKY25",
+      "t": "WRKY53",
+      "x": 1,
+      "eid": "E093",
+      "d": "10.1038/s41598-025-13023-1"
+    },
+    {
+      "s": "WRKY18",
+      "t": "WRKY53",
+      "x": -1,
+      "eid": "E094",
+      "d": "10.1038/s41598-025-13023-1"
+    },
+    {
+      "s": "ROS",
+      "t": "WRKY25",
+      "x": 1,
+      "eid": "E095",
+      "d": "10.3389/fpls.2025.1702577"
+    },
+    {
+      "s": "WRKY53",
+      "t": "Leaf_Senescence",
+      "x": 1,
+      "eid": "E096",
+      "d": "10.1038/s41598-025-13023-1"
+    },
+    {
+      "s": "WRKY53",
+      "t": "SAG12",
+      "x": 1,
+      "eid": "E097",
+      "d": "10.1093/plphys/kiad395"
+    },
+    {
+      "s": "ROS",
+      "t": "Leaf_Senescence",
+      "x": 1,
+      "eid": "E155",
+      "d": "10.1186/s11658-021-00300-w"
+    },
+    {
+      "s": "CAT2",
+      "t": "ROS",
+      "x": -1,
+      "eid": "E156",
+      "d": "10.3389/fpls.2021.634040"
+    },
+    {
+      "s": "NAC075",
+      "t": "CAT2",
+      "x": 1,
+      "eid": "E157",
+      "d": "10.3389/fpls.2021.634040"
+    },
+    {
+      "s": "Jasmonate",
+      "t": "COI1",
+      "x": 1,
+      "eid": "E098",
+      "d": "10.1186/s12864-021-08255-0"
+    },
+    {
+      "s": "COI1",
+      "t": "JAZ",
+      "x": -1,
+      "eid": "E099",
+      "d": "10.3389/fpls.2026.1771671"
+    },
+    {
+      "s": "JAZ",
+      "t": "MYC2",
+      "x": -1,
+      "eid": "E100",
+      "d": "10.1186/s12870-026-08297-0"
+    },
+    {
+      "s": "MYC2",
+      "t": "PAO",
+      "x": 1,
+      "eid": "E101",
+      "d": "10.1016/j.jare.2024.09.026"
+    },
+    {
+      "s": "MYC2",
+      "t": "SGR",
+      "x": 1,
+      "eid": "E102",
+      "d": "10.3390/ijms24108510"
+    },
+    {
+      "s": "MYC2",
+      "t": "CAT2",
+      "x": -1,
+      "eid": "E103",
+      "d": "10.3389/fpls.2022.985057"
+    },
+    {
+      "s": "PHYB",
+      "t": "PIF4",
+      "x": -1,
+      "eid": "E106",
+      "d": "10.1093/plphys/kiad004"
+    },
+    {
+      "s": "PHYB",
+      "t": "PIF5",
+      "x": -1,
+      "eid": "E107",
+      "d": "10.1016/j.xplc.2026.101773"
+    },
+    {
+      "s": "PIF4",
+      "t": "EIN3",
+      "x": 1,
+      "eid": "E108",
+      "d": "10.1038/ncomms5636"
+    },
+    {
+      "s": "PIF5",
+      "t": "EIN3",
+      "x": 1,
+      "eid": "E109",
+      "d": "10.1038/ncomms5636"
+    },
+    {
+      "s": "PIF4",
+      "t": "ABI5",
+      "x": 1,
+      "eid": "E110",
+      "d": "10.1038/ncomms5636"
+    },
+    {
+      "s": "PIF4",
+      "t": "ORE1",
+      "x": 1,
+      "eid": "E111",
+      "d": "10.1007/s11033-025-11030-z"
+    },
+    {
+      "s": "PIF5",
+      "t": "ORE1",
+      "x": 1,
+      "eid": "E112",
+      "d": "10.1093/plphys/kiad004"
+    },
+    {
+      "s": "PHYB",
+      "t": "HEMA1",
+      "x": 1,
+      "eid": "E115",
+      "d": "10.13287/j.1001-9332.202507.007"
+    },
+    {
+      "s": "SNRK1",
+      "t": "EIN3",
+      "x": -1,
+      "eid": "E116",
+      "d": "10.1038/s41598-017-03506-1"
+    },
+    {
+      "s": "SNRK1",
+      "t": "Leaf_Senescence",
+      "x": -1,
+      "eid": "E117",
+      "d": "10.1038/s41598-017-03506-1"
+    },
+    {
+      "s": "SNRK1",
+      "t": "TOR",
+      "x": -1,
+      "eid": "E118",
+      "d": "10.1093/aob/mcad057"
+    },
+    {
+      "s": "Sugar",
+      "t": "HXK1",
+      "x": 1,
+      "eid": "E119",
+      "d": "10.1093/jxb/erae166"
+    },
+    {
+      "s": "HXK1",
+      "t": "SNRK1",
+      "x": -1,
+      "eid": "E120",
+      "d": "10.1093/hr/uhae099"
+    },
+    {
+      "s": "TOR",
+      "t": "Autophagy",
+      "x": -1,
+      "eid": "E122",
+      "d": "10.1093/hr/uhae099"
+    },
+    {
+      "s": "Photosynthesis",
+      "t": "Sugar",
+      "x": 1,
+      "eid": "E123",
+      "d": "10.1111/ppl.12196"
+    },
+    {
+      "s": "ATG5",
+      "t": "Autophagy",
+      "x": 1,
+      "eid": "E124",
+      "d": "10.3390/plants10010012"
+    },
+    {
+      "s": "ATG7",
+      "t": "Autophagy",
+      "x": 1,
+      "eid": "E125",
+      "d": "10.3390/cells13141226"
+    },
+    {
+      "s": "Autophagy",
+      "t": "Leaf_Senescence",
+      "x": -1,
+      "eid": "E127",
+      "d": "10.1093/aob/mcaf050"
+    },
+    {
+      "s": "Autophagy",
+      "t": "Nitrogen_Remobilization",
+      "x": 1,
+      "eid": "E126",
+      "d": "10.1093/aob/mcaf050"
+    },
+    {
+      "s": "SAG12",
+      "t": "Nitrogen_Remobilization",
+      "x": 1,
+      "eid": "E128",
+      "d": "10.1186/s13068-016-0568-0"
+    },
+    {
+      "s": "SAG12",
+      "t": "RBCS",
+      "x": -1,
+      "eid": "E129",
+      "d": "10.1093/jxb/ert285"
+    },
+    {
+      "s": "GS1",
+      "t": "Nitrogen_Remobilization",
+      "x": 1,
+      "eid": "E130",
+      "d": "10.3390/biom13121771"
+    },
+    {
+      "s": "NAMB1",
+      "t": "Nitrogen_Remobilization",
+      "x": 1,
+      "eid": "E133",
+      "d": "10.1371/journal.pone.0222080"
+    },
+    {
+      "s": "Nitrogen_Remobilization",
+      "t": "Leaf_Senescence",
+      "x": 1,
+      "eid": "E132",
+      "d": "10.1126/science.1133649"
+    },
+    {
+      "s": "Gibberellin",
+      "t": "DELLA",
+      "x": -1,
+      "eid": "E173",
+      "d": "10.20944/preprints202607.0535.v1"
+    },
+    {
+      "s": "DELLA",
+      "t": "WRKY6",
+      "x": -1,
+      "eid": "E174",
+      "d": "10.1007/s00299-018-2282-9"
+    },
+    {
+      "s": "Auxin",
+      "t": "ARF2",
+      "x": -1,
+      "eid": "E177",
+      "d": "10.1093/jxb/erq010"
+    },
+    {
+      "s": "ARF2",
+      "t": "Leaf_Senescence",
+      "x": 1,
+      "eid": "E176",
+      "d": "10.1093/jxb/erq010"
+    },
+    {
+      "s": "SGR",
+      "t": "NYC1",
+      "x": 1,
+      "eid": "E145",
+      "d": "10.1007/s11033-025-11030-z"
+    },
+    {
+      "s": "SGR",
+      "t": "Chlorophyll_Degradation",
+      "x": 1,
+      "eid": "E136",
+      "d": "10.1105/tpc.16.00428"
+    },
+    {
+      "s": "NYC1",
+      "t": "Chlorophyll_Degradation",
+      "x": 1,
+      "eid": "E138",
+      "d": "10.1111/j.1365-313X.2008.03670.x"
+    },
+    {
+      "s": "HCAR",
+      "t": "Chlorophyll_Degradation",
+      "x": 1,
+      "eid": "E141",
+      "d": "10.1186/s40529-020-00302-5"
+    },
+    {
+      "s": "PPH",
+      "t": "Chlorophyll_Degradation",
+      "x": 1,
+      "eid": "E142",
+      "d": "10.3389/fpls.2021.786570"
+    },
+    {
+      "s": "PAO",
+      "t": "Chlorophyll_Degradation",
+      "x": 1,
+      "eid": "E143",
+      "d": "10.3389/fpls.2025.1536534"
+    },
+    {
+      "s": "RCCR",
+      "t": "Chlorophyll_Degradation",
+      "x": 1,
+      "eid": "E144",
+      "d": "10.3389/fpls.2025.1536534"
+    },
+    {
+      "s": "Leaf_Senescence",
+      "t": "Chlorophyll_Degradation",
+      "x": 1,
+      "eid": "E162",
+      "d": "10.1371/journal.pone.0222080"
+    },
+    {
+      "s": "Chlorophyll_Degradation",
+      "t": "Chlorophyll",
+      "x": -1,
+      "eid": "E146",
+      "d": "10.1186/s40529-020-00302-5"
+    },
+    {
+      "s": "Chlorophyll_Degradation",
+      "t": "LHCB",
+      "x": -1,
+      "eid": "E147",
+      "d": "10.3390/antiox14080954"
+    },
+    {
+      "s": "HEMA1",
+      "t": "Chlorophyll",
+      "x": 1,
+      "eid": "E148",
+      "d": "10.3390/ijms24108510"
+    },
+    {
+      "s": "GUN4",
+      "t": "CHLH",
+      "x": 1,
+      "eid": "E150",
+      "d": "10.3389/fpls.2022.821683"
+    },
+    {
+      "s": "CHLH",
+      "t": "Chlorophyll",
+      "x": 1,
+      "eid": "E149",
+      "d": "10.1093/jxb/eraf177"
+    },
+    {
+      "s": "POR",
+      "t": "Chlorophyll",
+      "x": 1,
+      "eid": "E151",
+      "d": "10.3389/fpls.2026.1781319"
+    },
+    {
+      "s": "CAO",
+      "t": "Chlorophyll",
+      "x": 1,
+      "eid": "E152",
+      "d": "10.1016/j.heliyon.2025.e42368"
+    },
+    {
+      "s": "GLK1",
+      "t": "Chlorophyll",
+      "x": 1,
+      "eid": "E078",
+      "d": "10.1093/pcp/pcag087"
+    },
+    {
+      "s": "GLK2",
+      "t": "Chlorophyll",
+      "x": 1,
+      "eid": "E079",
+      "d": "10.3389/fpls.2024.1445875"
+    },
+    {
+      "s": "GLK1",
+      "t": "LHCB",
+      "x": 1,
+      "eid": "E080",
+      "d": "10.1111/pbi.70267"
+    },
+    {
+      "s": "Chlorophyll",
+      "t": "Photosynthesis",
+      "x": 1,
+      "eid": "E159",
+      "d": "10.1093/jxb/eru232"
+    },
+    {
+      "s": "LHCB",
+      "t": "Photosynthesis",
+      "x": 1,
+      "eid": "E160",
+      "d": "10.1007/s12298-025-01680-5"
+    },
+    {
+      "s": "RBCS",
+      "t": "Photosynthesis",
+      "x": 1,
+      "eid": "E161",
+      "d": "10.3390/ijms26157424"
+    },
+    {
+      "s": "Leaf_Senescence",
+      "t": "Photosynthesis",
+      "x": -1,
+      "eid": "E163",
+      "d": "10.1093/jxb/eru232"
+    },
+    {
+      "s": "Chlorophyll",
+      "t": "Stay_Green",
+      "x": 1,
+      "eid": "E165",
+      "d": "10.1093/jxb/eru232"
+    },
+    {
+      "s": "Photosynthesis",
+      "t": "Stay_Green",
+      "x": 1,
+      "eid": "E166",
+      "d": "10.2135/cropsci2000.4051295x"
+    },
+    {
+      "s": "Leaf_Senescence",
+      "t": "Stay_Green",
+      "x": -1,
+      "eid": "E164",
+      "d": "10.1093/jxb/erl225"
+    }
+  ]
+}

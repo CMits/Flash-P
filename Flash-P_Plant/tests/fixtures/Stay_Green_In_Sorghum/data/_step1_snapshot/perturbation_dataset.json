@@ -1,0 +1,820 @@
+{
+ "metadata": {
+  "flash_p_version": "1.1.0-3-g13347c5e-dirty",
+  "build_variant": "debiasing",
+  "phenotype": "Stay Green",
+  "species": "Sorghum bicolor",
+  "created": "2026-08-12",
+  "total_perturbations": 101
+ },
+ "perturbations": [
+  {
+   "id": "T001",
+   "g": "STG1",
+   "pt": "gof",
+   "ed": "up",
+   "sp": "Sorghum bicolor",
+   "d": "10.1093/jxb/erl225"
+  },
+  {
+   "id": "T002",
+   "g": "STG2",
+   "pt": "gof",
+   "ed": "up",
+   "sp": "Sorghum bicolor",
+   "d": "10.1093/jxb/erl225"
+  },
+  {
+   "id": "T003",
+   "g": "STG3",
+   "pt": "gof",
+   "ed": "up",
+   "sp": "Sorghum bicolor",
+   "d": "10.1093/jxb/erl225"
+  },
+  {
+   "id": "T004",
+   "g": "STG4",
+   "pt": "gof",
+   "ed": "up",
+   "sp": "Sorghum bicolor",
+   "d": "10.1093/jxb/erl225"
+  },
+  {
+   "id": "T005",
+   "g": "STG1",
+   "pt": "gof",
+   "ed": "up",
+   "sp": "Sorghum bicolor",
+   "d": "10.1111/nph.12869"
+  },
+  {
+   "id": "T006",
+   "g": "STG2",
+   "pt": "gof",
+   "ed": "up",
+   "sp": "Sorghum bicolor",
+   "d": "10.1111/nph.12869"
+  },
+  {
+   "id": "T007",
+   "g": "STG3",
+   "pt": "gof",
+   "ed": "up",
+   "sp": "Sorghum bicolor",
+   "d": "10.1111/nph.12869"
+  },
+  {
+   "id": "T008",
+   "g": "STG4",
+   "pt": "gof",
+   "ed": "up",
+   "sp": "Sorghum bicolor",
+   "d": "10.1111/nph.12869"
+  },
+  {
+   "id": "T009",
+   "g": "STG2",
+   "pt": "gof",
+   "ed": "up",
+   "sp": "Sorghum bicolor",
+   "d": "10.1155/2018/7082095"
+  },
+  {
+   "id": "T010",
+   "g": "STG1",
+   "pt": "gof",
+   "ed": "up",
+   "sp": "Sorghum bicolor",
+   "d": "10.1093/jxb/eru232"
+  },
+  {
+   "id": "T011",
+   "g": "Post_Anthesis_Drought",
+   "pt": "trt",
+   "ed": "dn",
+   "sp": "Sorghum bicolor",
+   "d": "10.1371/journal.pone.0137026"
+  },
+  {
+   "id": "T012",
+   "g": "Post_Anthesis_Drought",
+   "pt": "trt",
+   "ed": "dn",
+   "sp": "Sorghum bicolor",
+   "d": "10.1093/jxb/erl225"
+  },
+  {
+   "id": "T013",
+   "g": "Nitrogen_Supply",
+   "pt": "trt",
+   "ed": "up",
+   "sp": "Sorghum bicolor",
+   "d": "10.1007/s00425-021-03712-2"
+  },
+  {
+   "id": "T014",
+   "g": "Nitrogen_Supply",
+   "pt": "trt",
+   "ed": "up",
+   "sp": "Sorghum bicolor",
+   "d": "10.2135/cropsci2000.4051295x"
+  },
+  {
+   "id": "T015",
+   "g": "SGR",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1105/tpc.16.00428"
+  },
+  {
+   "id": "T016",
+   "g": "SGR",
+   "pt": "oe",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1105/tpc.16.00428"
+  },
+  {
+   "id": "T017",
+   "g": "SGR",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Oryza sativa",
+   "d": "10.1186/s40529-020-00302-5"
+  },
+  {
+   "id": "T018",
+   "g": "SGRL",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Oryza sativa",
+   "d": "10.1186/s40529-020-00302-5"
+  },
+  {
+   "id": "T019",
+   "g": "SGR",
+   "pt": "lof",
+   "ed": "up",
+   "sp": "Brassica campestris",
+   "d": "10.1038/s41438-019-0223-6"
+  },
+  {
+   "id": "T020",
+   "g": "NYC1",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Oryza sativa",
+   "d": "10.1111/j.1365-313X.2008.03670.x"
+  },
+  {
+   "id": "T021",
+   "g": "NOL",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Oryza sativa",
+   "d": "10.1111/j.1365-313X.2008.03670.x"
+  },
+  {
+   "id": "T022",
+   "g": "NYC3",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Oryza sativa",
+   "d": "10.1111/j.1365-313X.2009.03919.x"
+  },
+  {
+   "id": "T023",
+   "g": "NYC1",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1186/s40529-020-00302-5"
+  },
+  {
+   "id": "T024",
+   "g": "PPH",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1105/tpc.108.064089"
+  },
+  {
+   "id": "T025",
+   "g": "PAO",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1105/tpc.108.064089"
+  },
+  {
+   "id": "T026",
+   "g": "RCCR",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1105/tpc.108.064089"
+  },
+  {
+   "id": "T027",
+   "g": "HCAR",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1186/s40529-020-00302-5"
+  },
+  {
+   "id": "T028",
+   "g": "CHLI1",
+   "pt": "lof",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1007/s00299-024-03350-4"
+  },
+  {
+   "id": "T029",
+   "g": "GUN4",
+   "pt": "lof",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1073/pnas.2104443118"
+  },
+  {
+   "id": "T030",
+   "g": "CAO",
+   "pt": "lof",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.3389/fpls.2016.01811"
+  },
+  {
+   "id": "T031",
+   "g": "HEMA1",
+   "pt": "lof",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.3389/fpls.2016.01811"
+  },
+  {
+   "id": "T032",
+   "g": "GLK1",
+   "pt": "oe",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1038/embor.2013.24"
+  },
+  {
+   "id": "T033",
+   "g": "GLK1_GLK2",
+   "pt": "dko",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1038/embor.2013.24"
+  },
+  {
+   "id": "T034",
+   "g": "GLK2",
+   "pt": "oe",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1002/ppp3.10412"
+  },
+  {
+   "id": "T035",
+   "g": "CGA1",
+   "pt": "oe",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.3390/genes11091026"
+  },
+  {
+   "id": "T036",
+   "g": "ORE1",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1371/journal.pgen.1005399"
+  },
+  {
+   "id": "T037",
+   "g": "ORE1",
+   "pt": "oe",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1371/journal.pgen.1005399"
+  },
+  {
+   "id": "T038",
+   "g": "miR164",
+   "pt": "oe",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1371/journal.pgen.1005399"
+  },
+  {
+   "id": "T039",
+   "g": "NAP",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1186/s43897-023-00072-1"
+  },
+  {
+   "id": "T040",
+   "g": "NAP",
+   "pt": "oe",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1186/s43897-021-00017-6"
+  },
+  {
+   "id": "T041",
+   "g": "NAP",
+   "pt": "kd",
+   "ed": "up",
+   "sp": "Oryza sativa",
+   "d": "10.1073/pnas.1321568111"
+  },
+  {
+   "id": "T042",
+   "g": "NAP",
+   "pt": "oe",
+   "ed": "dn",
+   "sp": "Oryza sativa",
+   "d": "10.1073/pnas.1321568111"
+  },
+  {
+   "id": "T043",
+   "g": "ONAC016",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Oryza sativa",
+   "d": "10.1016/j.cj.2024.02.009"
+  },
+  {
+   "id": "T044",
+   "g": "ONAC016",
+   "pt": "oe",
+   "ed": "dn",
+   "sp": "Oryza sativa",
+   "d": "10.1016/j.cj.2024.02.009"
+  },
+  {
+   "id": "T045",
+   "g": "NAMB1",
+   "pt": "kd",
+   "ed": "up",
+   "sp": "Triticum aestivum",
+   "d": "10.1126/science.1133649"
+  },
+  {
+   "id": "T046",
+   "g": "NAMB1",
+   "pt": "gof",
+   "ed": "dn",
+   "sp": "Triticum aestivum",
+   "d": "10.1126/science.1133649"
+  },
+  {
+   "id": "T047",
+   "g": "NAC075",
+   "pt": "ko",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.3389/fpls.2021.634040"
+  },
+  {
+   "id": "T048",
+   "g": "NAC075",
+   "pt": "oe",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.3389/fpls.2021.634040"
+  },
+  {
+   "id": "T049",
+   "g": "CAT2",
+   "pt": "oe",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.3389/fpls.2021.634040"
+  },
+  {
+   "id": "T050",
+   "g": "SAG113",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1186/s43897-023-00072-1"
+  },
+  {
+   "id": "T051",
+   "g": "WRKY53",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1038/s41598-025-13023-1"
+  },
+  {
+   "id": "T052",
+   "g": "WRKY53",
+   "pt": "oe",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1038/s41598-025-13023-1"
+  },
+  {
+   "id": "T053",
+   "g": "WRKY25",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1038/s41598-025-13023-1"
+  },
+  {
+   "id": "T054",
+   "g": "WRKY18",
+   "pt": "ko",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1038/s41598-025-13023-1"
+  },
+  {
+   "id": "T055",
+   "g": "WRKY71",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/tpj.15433"
+  },
+  {
+   "id": "T056",
+   "g": "WRKY71",
+   "pt": "oe",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/tpj.15433"
+  },
+  {
+   "id": "T057",
+   "g": "WRKY46",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/jipb.13044"
+  },
+  {
+   "id": "T058",
+   "g": "WRKY6",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/jipb.13044"
+  },
+  {
+   "id": "T059",
+   "g": "WRKY6",
+   "pt": "oe",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/jipb.13044"
+  },
+  {
+   "id": "T060",
+   "g": "NPR1",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/jipb.13044"
+  },
+  {
+   "id": "T061",
+   "g": "Salicylic_Acid",
+   "pt": "trt",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/jipb.13044"
+  },
+  {
+   "id": "T062",
+   "g": "ICS1",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1038/srep20309"
+  },
+  {
+   "id": "T063",
+   "g": "EIN2",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1371/journal.pgen.1005399"
+  },
+  {
+   "id": "T064",
+   "g": "EIN3",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1371/journal.pgen.1005399"
+  },
+  {
+   "id": "T065",
+   "g": "EIN3",
+   "pt": "oe",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1371/journal.pgen.1005399"
+  },
+  {
+   "id": "T066",
+   "g": "ETR1",
+   "pt": "gof",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/tpj.15433"
+  },
+  {
+   "id": "T067",
+   "g": "ACS2",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/tpj.15433"
+  },
+  {
+   "id": "T068",
+   "g": "Ethylene",
+   "pt": "trt",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/tpj.15433"
+  },
+  {
+   "id": "T069",
+   "g": "IPT",
+   "pt": "oe",
+   "ed": "up",
+   "sp": "Nicotiana tabacum",
+   "d": "10.1126/science.270.5244.1986"
+  },
+  {
+   "id": "T070",
+   "g": "IPT",
+   "pt": "oe",
+   "ed": "up",
+   "sp": "Brassica napus",
+   "d": "10.1371/journal.pone.0116349"
+  },
+  {
+   "id": "T071",
+   "g": "AHK3",
+   "pt": "lof",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1073/pnas.0505150103"
+  },
+  {
+   "id": "T072",
+   "g": "AHK3",
+   "pt": "gof",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1073/pnas.0505150103"
+  },
+  {
+   "id": "T073",
+   "g": "ARR2",
+   "pt": "oe",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1073/pnas.0505150103"
+  },
+  {
+   "id": "T074",
+   "g": "Cytokinin",
+   "pt": "trt",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1073/pnas.0505150103"
+  },
+  {
+   "id": "T075",
+   "g": "CKX3",
+   "pt": "oe",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1186/s43897-021-00017-6"
+  },
+  {
+   "id": "T076",
+   "g": "ABA",
+   "pt": "trt",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1016/j.molp.2016.06.006"
+  },
+  {
+   "id": "T077",
+   "g": "ABF3",
+   "pt": "tko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1016/j.molp.2016.06.006"
+  },
+  {
+   "id": "T078",
+   "g": "SNRK2",
+   "pt": "tko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1016/j.molp.2016.06.006"
+  },
+  {
+   "id": "T079",
+   "g": "ABI1",
+   "pt": "gof",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1016/j.molp.2016.06.006"
+  },
+  {
+   "id": "T080",
+   "g": "ABI5",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1016/j.molp.2016.06.006"
+  },
+  {
+   "id": "T081",
+   "g": "NCED3",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1073/pnas.1321568111"
+  },
+  {
+   "id": "T082",
+   "g": "AAO3",
+   "pt": "lof",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1105/tpc.114.133769"
+  },
+  {
+   "id": "T083",
+   "g": "Jasmonate",
+   "pt": "trt",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/nph.13618"
+  },
+  {
+   "id": "T084",
+   "g": "MYC2",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/nph.13618"
+  },
+  {
+   "id": "T085",
+   "g": "MYC2",
+   "pt": "oe",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/nph.13618"
+  },
+  {
+   "id": "T086",
+   "g": "COI1",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/nph.13618"
+  },
+  {
+   "id": "T087",
+   "g": "MYC2",
+   "pt": "kd",
+   "ed": "up",
+   "sp": "Solanum lycopersicum",
+   "d": "10.1111/nph.13618"
+  },
+  {
+   "id": "T088",
+   "g": "PHYB",
+   "pt": "ko",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1038/ncomms5636"
+  },
+  {
+   "id": "T089",
+   "g": "PIF4_PIF5",
+   "pt": "dko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1038/ncomms5636"
+  },
+  {
+   "id": "T090",
+   "g": "PIF4",
+   "pt": "oe",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1038/ncomms5636"
+  },
+  {
+   "id": "T091",
+   "g": "PIF4",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1093/jxb/erab158"
+  },
+  {
+   "id": "T092",
+   "g": "PHYB",
+   "pt": "ko",
+   "ed": "dn",
+   "sp": "Oryza sativa",
+   "d": "10.3390/ijms22083936"
+  },
+  {
+   "id": "T093",
+   "g": "Darkness",
+   "pt": "trt",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.3390/ijms22083936"
+  },
+  {
+   "id": "T094",
+   "g": "High_Temperature",
+   "pt": "trt",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1093/jxb/erab158"
+  },
+  {
+   "id": "T095",
+   "g": "SNRK1",
+   "pt": "oe",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1038/s41598-017-03506-1"
+  },
+  {
+   "id": "T096",
+   "g": "SNRK1",
+   "pt": "kd",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1038/s41598-017-03506-1"
+  },
+  {
+   "id": "T097",
+   "g": "HXK1",
+   "pt": "oe",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1093/hr/uhae099"
+  },
+  {
+   "id": "T098",
+   "g": "ATG5",
+   "pt": "ko",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1093/aob/mcaf050"
+  },
+  {
+   "id": "T099",
+   "g": "ATG7",
+   "pt": "ko",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1093/aob/mcaf050"
+  },
+  {
+   "id": "T100",
+   "g": "SAG12",
+   "pt": "ko",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1093/pcp/pcy125"
+  },
+  {
+   "id": "T101",
+   "g": "GS1",
+   "pt": "ko",
+   "ed": "dn",
+   "sp": "Oryza sativa",
+   "d": "10.1093/jxb/erw365"
+  }
+ ]
+}

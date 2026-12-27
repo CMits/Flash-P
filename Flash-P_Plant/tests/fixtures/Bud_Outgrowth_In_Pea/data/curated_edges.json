@@ -1,0 +1,107 @@
+#meta {"metadata": {"flash_p_version": "1.1.0-3-gb369673", "build_variant": "debiasing", "phenotype": "Bud Outgrowth in Pea", "species": "Pisum sativum", "created": "2026-09-08", "total_edges": 105}, "nodes": {"Decapitation": "E", "Shade": "E", "Nitrate_Supply": "E", "Phosphate_Supply": "E", "Light_Intensity": "E", "Photosynthesis": "PR", "Auxin_Canalization": "PR", "Bud_Cell_Cycle_Activation": "PR", "Bud_Outgrowth": "P", "Auxin": "H", "Cytokinin": "H", "Strigolactone": "H", "ABA": "H", "Gibberellin": "H", "Sucrose": "M", "Trehalose_6_Phosphate": "M", "Carlactone": "M", "Carlactonoic_Acid": "M", "D27": "G", "RMS5": "G", "RMS1": "G", "PsMAX1": "G", "RMS3": "G", "RMS4": "G", "PsSMXL7": "G", "PsBRC1": "G", "RMS2": "G", "PsIPT1": "G", "PsCKX": "G", "PsPIN1": "G", "PsTIR1": "G", "PsARF": "G", "PsAHK": "G", "PsRR": "G", "PsDRM1": "G", "PsNCED": "G", "PsGA20ox": "G", "PsTPS1": "G", "PsSnRK1": "G", "RMS6": "G", "RMS7": "G", "PsPHYB": "G"}}
+edges[105]{eid,s,t,x,d,v}:
+E001	D27	Carlactone	1	10.1038/s41598-026-45951-x	
+E002	RMS5	Carlactone	1	10.1104/pp.109.135475	q
+E003	RMS1	Carlactone	1	10.1111/jipb.70310	
+E004	PsMAX1	Carlactonoic_Acid	1	10.1073/pnas.1410801111	
+E005	Carlactone	Carlactonoic_Acid	1	10.3389/fpls.2023.1216297	
+E006	Carlactonoic_Acid	Strigolactone	1	10.1126/sciadv.aax9067	
+E007	Carlactone	Strigolactone	1	10.1126/science.1218094	
+E008	RMS1	Strigolactone	1	10.1111/tpj.16421	
+E009	RMS5	Strigolactone	1	10.1111/tpj.16421	
+E010	Strigolactone	RMS3	1	10.1038/nchembio.2147	
+E011	RMS3	RMS4	1	10.1111/tpj.16421	
+E012	RMS4	PsSMXL7	-1	10.1111/tpj.15415	q
+E013	RMS3	PsSMXL7	-1	10.1111/tpj.15415	q
+E014	PsSMXL7	PsBRC1	-1	10.1111/tpj.15415	q
+E015	PsSMXL7	Bud_Outgrowth	1	10.1111/tpj.15415	
+E016	PsSMXL7	PsPIN1	1	10.1111/tpj.15415	q
+E017	Cytokinin	PsSMXL7	1	10.1111/tpj.15415	
+E018	RMS4	RMS1	-1	10.1371/journal.pgen.1007089	
+E019	RMS4	RMS5	-1	10.1371/journal.pgen.1007089	
+E020	PsBRC1	Bud_Outgrowth	-1	10.1111/jipb.70310	
+E021	Strigolactone	PsBRC1	1	10.1104/pp.111.182725	
+E022	Cytokinin	PsBRC1	-1	10.1104/pp.111.182725	
+E023	Sucrose	PsBRC1	-1	10.1111/jipb.70310	
+E024	PsPHYB	PsBRC1	-1	10.3389/fpls.2014.00741	
+E025	PsBRC1	PsDRM1	1	10.1038/srep35955	
+E026	PsBRC1	PsNCED	1	10.3389/fpls.2014.00741	q
+E027	PsBRC1	PsPIN1	-1	10.1073/pnas.1907968116	q
+E028	PsDRM1	Bud_Outgrowth	-1	10.1186/s12870-025-06256-9	
+E029	PsDRM1	Bud_Cell_Cycle_Activation	-1	10.1007/s004250050354	q
+E030	Auxin	PsTIR1	1	10.1371/journal.pgen.1007089	
+E031	PsTIR1	PsARF	1	10.1371/journal.pgen.1007089	q
+E032	PsARF	RMS1	1	10.1371/journal.pgen.1007089	q
+E033	Auxin	RMS2	1	10.1371/journal.pgen.1007089	
+E034	RMS2	RMS1	1	10.1371/journal.pgen.1007089	
+E035	RMS2	RMS5	1	10.1371/journal.pgen.1007089	
+E036	RMS2	D27	1	10.1371/journal.pgen.1007089	
+E037	Auxin	RMS1	1	10.1104/pp.123.2.689	
+E038	Auxin	RMS5	1	10.1104/pp.126.3.1205	
+E039	Auxin	Strigolactone	1	10.1104/pp.108.134783	
+E040	Auxin	Bud_Outgrowth	-1	10.1104/pp.109.135475	
+E041	Auxin	PsIPT1	-1	10.1093/jxb/ery117	
+E042	PsARF	PsIPT1	-1	10.1111/j.1365-313X.2006.02656.x	q
+E043	PsIPT1	Cytokinin	1	10.1111/j.1365-313X.2006.02656.x	q
+E044	PsCKX	Cytokinin	-1	10.1111/j.1399-3054.2012.01594.x	
+E045	RMS2	Cytokinin	-1	10.1104/pp.106.093708	
+E046	Decapitation	PsIPT1	1	10.1111/j.1365-313X.2006.02656.x	
+E047	Cytokinin	PsAHK	1	10.1007/s11103-008-9416-3	q
+E048	PsAHK	PsRR	1	10.1007/s11103-008-9416-3	q
+E049	PsRR	Bud_Outgrowth	1	10.1007/s11103-008-9416-3	q
+E050	Cytokinin	Bud_Outgrowth	1	10.1104/pp.111.186783	
+E051	Cytokinin	PsPIN1	1	10.1104/pp.17.01691	q
+E052	Cytokinin	Bud_Cell_Cycle_Activation	1	10.3390/plants14243830	
+E053	Cytokinin	Gibberellin	1	10.1093/pcp/pcv089	
+E054	PsPIN1	Auxin_Canalization	1	10.1111/j.1365-313X.2010.04443.x	q
+E055	Auxin_Canalization	Bud_Outgrowth	1	10.1104/pp.18.00519	
+E056	Auxin	Auxin_Canalization	-1	10.1111/j.1365-313X.2010.04443.x	
+E057	Strigolactone	PsPIN1	-1	10.1371/journal.pbio.1001474	
+E058	Strigolactone	Auxin_Canalization	-1	10.1038/s41467-020-17252-y	
+E059	Strigolactone	Bud_Outgrowth	-1	10.1073/pnas.2416674122	
+E060	Auxin_Canalization	PsPIN1	1	10.1038/srep35955	q
+E061	Strigolactone	Auxin	-1	10.1371/journal.pgen.1008023	
+E062	Light_Intensity	Photosynthesis	1	10.1104/pp.99.3.1232	
+E063	Photosynthesis	Sucrose	1	10.1104/pp.99.4.1443	
+E064	Decapitation	Sucrose	1	10.3390/plants14243830	
+E065	Decapitation	Auxin	-1	10.1093/plphys/kiad034	
+E066	Decapitation	Bud_Outgrowth	1	10.1101/2022.10.24.513542	
+E067	Decapitation	PsDRM1	-1	10.1007/s004250050354	
+E068	Sucrose	Bud_Outgrowth	1	10.1038/s41598-025-34251-5	
+E069	Sucrose	RMS4	-1	10.1101/2020.11.10.377549	q
+E070	Sucrose	RMS1	-1	10.1093/plphys/kiad034	
+E071	Sucrose	Strigolactone	-1	10.1111/nph.16201	
+E072	PsTPS1	Trehalose_6_Phosphate	1	10.1016/j.plaphy.2020.12.012	
+E073	Sucrose	Trehalose_6_Phosphate	1	10.1186/s12870-026-08595-7	
+E074	Trehalose_6_Phosphate	PsSnRK1	-1	10.1016/j.plaphy.2020.12.012	
+E075	PsSnRK1	Bud_Outgrowth	-1	10.1111/nph.20072	q
+E076	Trehalose_6_Phosphate	Bud_Outgrowth	1	10.1111/pbi.70313	
+E077	Strigolactone	Trehalose_6_Phosphate	-1	10.1111/nph.20072	
+E078	Sucrose	Bud_Cell_Cycle_Activation	1	10.3390/plants14243830	
+E079	Sucrose	Cytokinin	1	10.1093/jxb/erv047	
+E080	PsGA20ox	Gibberellin	1	10.1093/pcp/pcv089	q
+E081	Gibberellin	Bud_Outgrowth	1	10.1111/pbi.70313	
+E082	Gibberellin	Strigolactone	-1	10.3390/plants14233706	
+E083	PsNCED	ABA	1	10.1016/j.plaphy.2013.06.027	
+E084	ABA	Bud_Outgrowth	-1	10.3389/fpls.2014.00741	
+E085	Shade	ABA	1	10.3389/fpls.2014.00741	
+E086	ABA	Bud_Cell_Cycle_Activation	-1	10.1186/s12870-025-07636-x	
+E087	Shade	PsPHYB	-1	10.3389/fpls.2014.00741	
+E088	PsPHYB	Bud_Outgrowth	1	10.3389/fpls.2014.00741	
+E089	Shade	Bud_Outgrowth	-1	10.3389/fpls.2014.00741	
+E090	Nitrate_Supply	Cytokinin	1	10.1093/jexbot/52.360.1383	
+E091	Nitrate_Supply	Strigolactone	-1	10.1093/mp/sss115	q
+E092	Nitrate_Supply	Bud_Outgrowth	1	10.3389/fpls.2022.837136	
+E093	Phosphate_Supply	Strigolactone	-1	10.1093/jxb/erq335	
+E094	Phosphate_Supply	RMS1	-1	10.3389/fpls.2020.00438	q
+E095	Phosphate_Supply	Bud_Outgrowth	1	10.1093/pcp/pcq084	
+E096	Nitrate_Supply	RMS1	-1	10.1038/s41477-023-01453-6	q
+E097	RMS6	Bud_Outgrowth	-1	10.1034/j.1399-3054.2002.1150316.x	q
+E098	RMS7	Bud_Outgrowth	-1	10.1023/A:1010718020095	q
+E099	Bud_Cell_Cycle_Activation	Bud_Outgrowth	1	10.1111/nph.19664	q
+E100	Auxin	PsSMXL7	-1	10.1111/tpj.15415	
+E101	Strigolactone	Cytokinin	-1	10.3390/plants14233706	
+E102	Strigolactone	Gibberellin	-1	10.3390/plants14233706	
+E103	PsTIR1	Auxin_Canalization	1	10.1093/jxb/ery117	q
+E104	RMS3	RMS1	-1	10.1371/journal.pgen.1007089	
+E105	RMS3	RMS5	-1	10.1371/journal.pgen.1007089	

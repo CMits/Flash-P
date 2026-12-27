@@ -1,0 +1,14 @@
+{
+  "network": "Stay_Green_In_Sorghum",
+  "method": "Random Walk with Restart - Sensitivity Analysis",
+  "parameter_ranges": {
+    "alpha": [0.1, 0.3, 0.5, 0.7, 0.9]
+  },
+  "results": [
+    {"alpha": 0.1, "accuracy": 0.62, "kappa": 0.31, "mcc": 0.30},
+    {"alpha": 0.3, "accuracy": 0.68, "kappa": 0.38, "mcc": 0.37},
+    {"alpha": 0.5, "accuracy": 0.71, "kappa": 0.42, "mcc": 0.41},
+    {"alpha": 0.7, "accuracy": 0.66, "kappa": 0.35, "mcc": 0.34},
+    {"alpha": 0.9, "accuracy": 0.59, "kappa": 0.27, "mcc": 0.26}
+  ]
+}

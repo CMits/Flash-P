@@ -1,0 +1,103 @@
+{
+ "file": ".claude/commands/run-flashp.md",
+ "rules": {
+  ".claude/commands/run-flashp.md#001": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "never hang waiting for input"
+  },
+  ".claude/commands/run-flashp.md#002": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "The pipeline is file-driven: each step reads the previous step's"
+  },
+  ".claude/commands/run-flashp.md#003": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "EVIDENCE CHECK, in this thread. MANDATORY, never skipped."
+  },
+  ".claude/commands/run-flashp.md#004": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "the cited DOI is never replaced"
+  },
+  ".claude/commands/run-flashp.md#005": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "Run it after 1.5 (so edges the judge added are checked too) and before the BUILDER"
+  },
+  ".claude/commands/run-flashp.md#006": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "Exit 1 is information, not a failure — carry the counts to the final report"
+  },
+  ".claude/commands/run-flashp.md#007": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Each subagent pins its model in its"
+  },
+  ".claude/commands/run-flashp.md#008": {
+   "fate": "removed",
+   "reason": "contradiction resolved in favour of passing <NET> (spec §3; contract §5.12)"
+  },
+  ".claude/commands/run-flashp.md#009": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "Always with --no-open"
+  },
+  ".claude/commands/run-flashp.md#010": {
+   "fate": "removed",
+   "reason": "contradiction resolved: the run asks no questions and has no SendUserFile; it reports the Studio path (contract §5.12)"
+  },
+  ".claude/commands/run-flashp.md#011": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "always the Step 1.6 evidence counts for edges and for tests, by judgement"
+  },
+  ".claude/commands/run-flashp.md#012": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "Do NOT edit CLAUDE.md, .claude/settings.json, any Agent/*.md"
+  },
+  ".claude/commands/run-flashp.md#013": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "do NOT add or remove MCP servers or switch the main model mid-run"
+  },
+  ".claude/commands/run-flashp.md#014": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "do not request manual compaction unless a step is about to overflow"
+  },
+  ".claude/commands/run-flashp.md#015": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "prefer grep (Bash) over Read, use Read offset/limit on big files"
+  },
+  ".claude/commands/run-flashp.md#016": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "never re-read a file already in context"
+  },
+  ".claude/commands/run-flashp.md#017": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "never dump full validator output into the thread"
+  },
+  ".claude/commands/run-flashp.md#018": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "Held-out rule: CLAUDE.md → Held-out rule — do not break it"
+  },
+  ".claude/commands/run-flashp.md#019": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Steps 1.5, 2 and 2.5 never read `validation/` or `refinement/`"
+  },
+  ".claude/commands/run-flashp.md#020": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "REFINEMENT (5) is the first step that sees validation results"
+  }
+ }
+}

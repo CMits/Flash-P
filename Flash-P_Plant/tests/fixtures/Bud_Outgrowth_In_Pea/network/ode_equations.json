@@ -1,0 +1,350 @@
+{
+  "metadata": {
+    "method": "ODE_Hill",
+    "K": 0.5,
+    "n": 2,
+    "accuracy": 98.5,
+    "hill_activation_formula": "f(x) = x^2 * (0.5^2 + 1) / (0.5^2 + x^2)",
+    "hill_inhibition_formula": "g(x) = (0.5^2 + 1) / (0.5^2 + x^2)",
+    "ode_dynamics": "dx/dt = production - x; at steady state x = production",
+    "dt": 0.1,
+    "max_time": 50.0,
+    "convergence_tolerance": 0.0001,
+    "direction_threshold": 0.05
+  },
+  "equations": [
+    {
+      "node": "Decapitation",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "Decapitation = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Shade",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "Shade = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Nitrate_Supply",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "Nitrate_Supply = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Phosphate_Supply",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "Phosphate_Supply = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Light_Intensity",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "Light_Intensity = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Photosynthesis",
+      "activators": [
+        "Light_Intensity"
+      ],
+      "inhibitors": [],
+      "formula": "Photosynthesis = prod(f(Light_Intensity)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Auxin_Canalization",
+      "activators": [
+        "PSPIN1"
+      ],
+      "inhibitors": [
+        "Auxin"
+      ],
+      "formula": "Auxin_Canalization = prod(f(PSPIN1)) * prod(g(Auxin)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "Bud_Cell_Cycle_Activation",
+      "activators": [
+        "Cytokinin",
+        "Sucrose"
+      ],
+      "inhibitors": [
+        "ABA"
+      ],
+      "formula": "Bud_Cell_Cycle_Activation = prod(f(Cytokinin, Sucrose)) * prod(g(ABA)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "Bud_Outgrowth",
+      "activators": [
+        "PSSMXL7",
+        "Auxin_Canalization",
+        "Gibberellin",
+        "Bud_Cell_Cycle_Activation"
+      ],
+      "inhibitors": [
+        "PSSNRK1",
+        "PSBRC1",
+        "PSDRM1",
+        "RMS6",
+        "RMS7"
+      ],
+      "formula": "Bud_Outgrowth = prod(f(PSSMXL7, Auxin_Canalization, Gibberellin, Bud_Cell_Cycle_Activation)) * prod(g(PSSNRK1, PSBRC1, PSDRM1, RMS6, RMS7)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "Auxin",
+      "activators": [],
+      "inhibitors": [
+        "Decapitation"
+      ],
+      "formula": "Auxin = 1.0 * prod(g(Decapitation)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "Cytokinin",
+      "activators": [
+        "PSIPT1",
+        "Sucrose",
+        "Nitrate_Supply"
+      ],
+      "inhibitors": [
+        "RMS2",
+        "PSCKX"
+      ],
+      "formula": "Cytokinin = prod(f(PSIPT1, Sucrose, Nitrate_Supply)) * prod(g(RMS2, PSCKX)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "Strigolactone",
+      "activators": [
+        "Carlactonoic_Acid"
+      ],
+      "inhibitors": [
+        "Gibberellin",
+        "Sucrose",
+        "Phosphate_Supply"
+      ],
+      "formula": "Strigolactone = prod(f(Carlactonoic_Acid)) * prod(g(Gibberellin, Sucrose, Phosphate_Supply)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "ABA",
+      "activators": [
+        "PSNCED",
+        "Shade"
+      ],
+      "inhibitors": [],
+      "formula": "ABA = prod(f(PSNCED, Shade)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Gibberellin",
+      "activators": [
+        "Cytokinin",
+        "PSGA20OX"
+      ],
+      "inhibitors": [],
+      "formula": "Gibberellin = prod(f(Cytokinin, PSGA20OX)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Sucrose",
+      "activators": [
+        "Photosynthesis",
+        "Decapitation"
+      ],
+      "inhibitors": [],
+      "formula": "Sucrose = prod(f(Photosynthesis, Decapitation)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Trehalose_6_Phosphate",
+      "activators": [
+        "Sucrose",
+        "PSTPS1"
+      ],
+      "inhibitors": [],
+      "formula": "Trehalose_6_Phosphate = prod(f(Sucrose, PSTPS1)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Carlactone",
+      "activators": [
+        "D27",
+        "RMS5",
+        "RMS1"
+      ],
+      "inhibitors": [],
+      "formula": "Carlactone = prod(f(D27, RMS5, RMS1)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Carlactonoic_Acid",
+      "activators": [
+        "Carlactone",
+        "PSMAX1"
+      ],
+      "inhibitors": [],
+      "formula": "Carlactonoic_Acid = prod(f(Carlactone, PSMAX1)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "D27",
+      "activators": [
+        "RMS2"
+      ],
+      "inhibitors": [],
+      "formula": "D27 = prod(f(RMS2)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "RMS5",
+      "activators": [
+        "RMS2",
+        "Auxin"
+      ],
+      "inhibitors": [
+        "RMS3",
+        "RMS4"
+      ],
+      "formula": "RMS5 = prod(f(RMS2, Auxin)) * prod(g(RMS3, RMS4)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "RMS1",
+      "activators": [
+        "RMS2",
+        "Auxin"
+      ],
+      "inhibitors": [
+        "RMS3",
+        "RMS4",
+        "Sucrose"
+      ],
+      "formula": "RMS1 = prod(f(RMS2, Auxin)) * prod(g(RMS3, RMS4, Sucrose)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "PSMAX1",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "PSMAX1 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "RMS3",
+      "activators": [
+        "Strigolactone"
+      ],
+      "inhibitors": [],
+      "formula": "RMS3 = prod(f(Strigolactone)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "RMS4",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "RMS4 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "PSSMXL7",
+      "activators": [
+        "Cytokinin"
+      ],
+      "inhibitors": [
+        "RMS3",
+        "RMS4",
+        "Auxin"
+      ],
+      "formula": "PSSMXL7 = prod(f(Cytokinin)) * prod(g(RMS3, RMS4, Auxin)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "PSBRC1",
+      "activators": [],
+      "inhibitors": [
+        "PSSMXL7",
+        "Cytokinin",
+        "Sucrose",
+        "PSPHYB"
+      ],
+      "formula": "PSBRC1 = 1.0 * prod(g(PSSMXL7, Cytokinin, Sucrose, PSPHYB)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "RMS2",
+      "activators": [
+        "Auxin"
+      ],
+      "inhibitors": [],
+      "formula": "RMS2 = prod(f(Auxin)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "PSIPT1",
+      "activators": [
+        "Decapitation"
+      ],
+      "inhibitors": [
+        "Auxin"
+      ],
+      "formula": "PSIPT1 = prod(f(Decapitation)) * prod(g(Auxin)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "PSCKX",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "PSCKX = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "PSPIN1",
+      "activators": [
+        "PSSMXL7",
+        "Cytokinin"
+      ],
+      "inhibitors": [
+        "PSBRC1"
+      ],
+      "formula": "PSPIN1 = prod(f(PSSMXL7, Cytokinin)) * prod(g(PSBRC1)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "PSDRM1",
+      "activators": [
+        "PSBRC1"
+      ],
+      "inhibitors": [
+        "Decapitation"
+      ],
+      "formula": "PSDRM1 = prod(f(PSBRC1)) * prod(g(Decapitation)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "PSNCED",
+      "activators": [
+        "PSBRC1"
+      ],
+      "inhibitors": [],
+      "formula": "PSNCED = prod(f(PSBRC1)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "PSGA20OX",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "PSGA20OX = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "PSTPS1",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "PSTPS1 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "PSSNRK1",
+      "activators": [],
+      "inhibitors": [
+        "Trehalose_6_Phosphate"
+      ],
+      "formula": "PSSNRK1 = 1.0 * prod(g(Trehalose_6_Phosphate)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "RMS6",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "RMS6 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "RMS7",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "RMS7 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "PSPHYB",
+      "activators": [],
+      "inhibitors": [
+        "Shade"
+      ],
+      "formula": "PSPHYB = 1.0 * prod(g(Shade)) * gene_modifier + exogenous"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "file": ".claude/agents/flashp-literature-judge.md",
+ "rules": {
+  ".claude/agents/flashp-literature-judge.md#001": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "make one targeted evidence pass."
+  },
+  ".claude/agents/flashp-literature-judge.md#002": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "No new full-paper downloads in this pass."
+  },
+  ".claude/agents/flashp-literature-judge.md#003": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Never invent a DOI or quote."
+  },
+  ".claude/agents/flashp-literature-judge.md#004": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "appends sequential IDs to the snapshot, preserves existing"
+  },
+  ".claude/agents/flashp-literature-judge.md#005": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Preserve the whole Step 1 draft, including uncertain and contradictory records."
+  },
+  ".claude/agents/flashp-literature-judge.md#006": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Never read validation, held-out or refinement results."
+  },
+  ".claude/agents/flashp-literature-judge.md#007": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "It validates the ledger and schema,"
+  },
+  ".claude/agents/flashp-literature-judge.md#008": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Return brief counts"
+  }
+ }
+}

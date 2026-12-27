@@ -1,0 +1,89 @@
+{
+ "file": "Agent/VALIDATOR_AGENT.md",
+ "rules": {
+  "Agent/VALIDATOR_AGENT.md#001": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "the next stage decides whether to act."
+  },
+  "Agent/VALIDATOR_AGENT.md#002": {
+   "fate": "removed",
+   "reason": "not a rule (table header row)"
+  },
+  "Agent/VALIDATOR_AGENT.md#003": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "If preflight reveals a missing file or inconsistent equation target, stop and report the issue."
+  },
+  "Agent/VALIDATOR_AGENT.md#004": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "n in {1, 2, 3, 4}"
+  },
+  "Agent/VALIDATOR_AGENT.md#005": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "{0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 0.99}"
+  },
+  "Agent/VALIDATOR_AGENT.md#006": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "`composite_collapse` (member resolution)"
+  },
+  "Agent/VALIDATOR_AGENT.md#007": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "document the evidence to investigate or the bounded model question"
+  },
+  "Agent/VALIDATOR_AGENT.md#008": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "native metric provenance and all eight output schemas"
+  },
+  "Agent/VALIDATOR_AGENT.md#009": {
+   "fate": "kept",
+   "where": "Agent/shared/light_io.py",
+   "snippet": "assert r0[\"expected_direction\"] in (\"increased\", \"decreased\", \"unchanged\")"
+  },
+  "Agent/VALIDATOR_AGENT.md#010": {
+   "fate": "removed",
+   "reason": "Fixed quality bands have been replaced by the native per-method fit, kappa/MCC, denominators, evidence strata and convergence report; agreement alone does not establish biological validity."
+  },
+  "Agent/VALIDATOR_AGENT.md#011": {
+   "fate": "removed",
+   "reason": "Fixed quality bands have been replaced by the native per-method fit, kappa/MCC, denominators, evidence strata and convergence report; agreement alone does not establish biological validity."
+  },
+  "Agent/VALIDATOR_AGENT.md#012": {
+   "fate": "removed",
+   "reason": "Fixed quality bands have been replaced by the native per-method fit, kappa/MCC, denominators, evidence strata and convergence report; agreement alone does not establish biological validity."
+  },
+  "Agent/VALIDATOR_AGENT.md#013": {
+   "fate": "removed",
+   "reason": "The refinement decision is made from the fixed scientific failure queue and available evidence; no arbitrary headline fit cutoff can force or suppress a trial."
+  },
+  "Agent/VALIDATOR_AGENT.md#014": {
+   "fate": "removed",
+   "reason": "The refinement decision is made from the fixed scientific failure queue and available evidence; no arbitrary headline fit cutoff can force or suppress a trial."
+  },
+  "Agent/VALIDATOR_AGENT.md#015": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "If preflight reveals a missing file or inconsistent equation target, stop and report the issue."
+  },
+  "Agent/VALIDATOR_AGENT.md#016": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "If preflight reveals a missing file or inconsistent equation target, stop and report the issue."
+  },
+  "Agent/VALIDATOR_AGENT.md#017": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "\"phenotype\": \"...\", \"species\": \"...\", \"created\": \"YYYY-MM-DD\""
+  },
+  "Agent/VALIDATOR_AGENT.md#018": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "no automatic refinement."
+  }
+ }
+}

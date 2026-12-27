@@ -1,0 +1,268 @@
+{
+ "file": "Agent/REFINEMENT_AGENT.md",
+ "rules": {
+  "Agent/REFINEMENT_AGENT.md#001": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Use the fixed Validator review to investigate disagreements and test evidence-supported model repairs"
+  },
+  "Agent/REFINEMENT_AGENT.md#002": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Do not adjust the equations or constants manually."
+  },
+  "Agent/REFINEMENT_AGENT.md#003": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "fixed visible ODE changed fit improves by ≥0.5 percentage points"
+  },
+  "Agent/REFINEMENT_AGENT.md#004": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Do not make representation changes, arbitrary parameter changes, speculative sign reversals, or remove difficult tests to improve fit."
+  },
+  "Agent/REFINEMENT_AGENT.md#005": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "unchanged/all-observation correctness do not deteriorate"
+  },
+  "Agent/REFINEMENT_AGENT.md#006": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "the best-model pointer"
+  },
+  "Agent/REFINEMENT_AGENT.md#007": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Do not adjust the equations or constants manually."
+  },
+  "Agent/REFINEMENT_AGENT.md#008": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Choose a coherent package of up to five evidence-backed repairs"
+  },
+  "Agent/REFINEMENT_AGENT.md#009": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Review source-supported encoding corrections before structural repairs."
+  },
+  "Agent/REFINEMENT_AGENT.md#010": {
+   "fate": "removed",
+   "reason": "not a rule (heading of the do/don't table; the table duplicated §2 and was deleted)"
+  },
+  "Agent/REFINEMENT_AGENT.md#011": {
+   "fate": "removed",
+   "reason": "not a rule (table header row)"
+  },
+  "Agent/REFINEMENT_AGENT.md#012": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "It evaluates all three native methods"
+  },
+  "Agent/REFINEMENT_AGENT.md#013": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Stop after at most two trials or when no additional defensible repair remains."
+  },
+  "Agent/REFINEMENT_AGENT.md#014": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Do not make representation changes, arbitrary parameter changes, speculative sign reversals, or remove difficult tests to improve fit."
+  },
+  "Agent/REFINEMENT_AGENT.md#015": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Review source-supported encoding corrections before structural repairs."
+  },
+  "Agent/REFINEMENT_AGENT.md#016": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "checks native structure and compares the exact fixed visible scored cohort against the retained model"
+  },
+  "Agent/REFINEMENT_AGENT.md#017": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Stop after at most two trials or when no additional defensible repair remains."
+  },
+  "Agent/REFINEMENT_AGENT.md#018": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "distinguish a demonstrable repair from a representation limitation."
+  },
+  "Agent/REFINEMENT_AGENT.md#019": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "It evaluates all three native methods"
+  },
+  "Agent/REFINEMENT_AGENT.md#020": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Choose a coherent package of up to five evidence-backed repairs"
+  },
+  "Agent/REFINEMENT_AGENT.md#021": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "if a new trial is warranted, first re-diagnose the retained model."
+  },
+  "Agent/REFINEMENT_AGENT.md#022": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "This creates iteration zero and the fixed visible failure queue"
+  },
+  "Agent/REFINEMENT_AGENT.md#023": {
+   "fate": "removed",
+   "reason": "branch trim3-loops-quality-criteria (2026-11-10 instruction audit): geometric-mean dilution is algebraic only; the ODE passes every input's full share (Step A rewritten)"
+  },
+  "Agent/REFINEMENT_AGENT.md#024": {
+   "fate": "removed",
+   "reason": "branch trim3-loops-quality-criteria (2026-11-10 instruction audit): activator-floor collapse is algebraic only; in the ODE only a knocked-out node is clamped (Step A rewritten)"
+  },
+  "Agent/REFINEMENT_AGENT.md#025": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Check whether a bypass, alternative regulator, composite identity or documented comparator explains the error."
+  },
+  "Agent/REFINEMENT_AGENT.md#026": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "above 1.01 is increased, below 0.99 decreased"
+  },
+  "Agent/REFINEMENT_AGENT.md#027": {
+   "fate": "removed",
+   "reason": "branch trim3-loops-quality-criteria (2026-11-10 instruction audit): algebraic worked cluster replaced by ODE cluster types (Step B)"
+  },
+  "Agent/REFINEMENT_AGENT.md#028": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Predict affected outcomes at the retained parameters before applying an edit."
+  },
+  "Agent/REFINEMENT_AGENT.md#029": {
+   "fate": "removed",
+   "reason": "branch trim3-loops-quality-criteria (2026-11-10 instruction audit): algebraic worked equation replaced by an ODE route-sum example (Step C)"
+  },
+  "Agent/REFINEMENT_AGENT.md#030": {
+   "fate": "removed",
+   "reason": "branch trim3-loops-quality-criteria (2026-11-10 instruction audit): algebraic worked equation replaced by an ODE route-sum example (Step C)"
+  },
+  "Agent/REFINEMENT_AGENT.md#031": {
+   "fate": "removed",
+   "reason": "branch trim3-loops-quality-criteria (2026-11-10 instruction audit): algebraic worked numbers replaced by an ODE route-sum example (Step C)"
+  },
+  "Agent/REFINEMENT_AGENT.md#032": {
+   "fate": "removed",
+   "reason": "The fixed-cohort native evaluation measures actual gain; an unsupported predicted percentage is no longer used to reject an otherwise evidence-grounded candidate."
+  },
+  "Agent/REFINEMENT_AGENT.md#033": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "uses gene modifier **0.997** (not 0.0 and not 0.667)"
+  },
+  "Agent/REFINEMENT_AGENT.md#034": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Only relabel a test with its own DOI and verbatim sentence establishing the correct comparator and result"
+  },
+  "Agent/REFINEMENT_AGENT.md#035": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "if a new trial is warranted, first re-diagnose the retained model."
+  },
+  "Agent/REFINEMENT_AGENT.md#036": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Stop after at most two trials or when no additional defensible repair remains."
+  },
+  "Agent/REFINEMENT_AGENT.md#037": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "The native sensitivity sweep selects K, n and alpha for the candidate."
+  },
+  "Agent/REFINEMENT_AGENT.md#038": {
+   "fate": "removed",
+   "reason": "branch trim3-loops-quality-criteria (2026-11-10 instruction audit): algebraic ratio band has no meaning in the ODE (a knockout passes ln 0.01)"
+  },
+  "Agent/REFINEMENT_AGENT.md#039": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Predict affected outcomes at the retained parameters before applying an edit."
+  },
+  "Agent/REFINEMENT_AGENT.md#040": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "co-receptor knockout"
+  },
+  "Agent/REFINEMENT_AGENT.md#041": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "fixed visible ODE changed fit improves by ≥0.5 percentage points"
+  },
+  "Agent/REFINEMENT_AGENT.md#042": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "an unsupported or ambiguous new edge must remain outside the candidate graph."
+  },
+  "Agent/REFINEMENT_AGENT.md#043": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "if a new trial is warranted, first re-diagnose the retained model."
+  },
+  "Agent/REFINEMENT_AGENT.md#044": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Never overwrite a previous iteration"
+  },
+  "Agent/REFINEMENT_AGENT.md#045": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "fixed visible ODE changed fit improves by ≥0.5 percentage points"
+  },
+  "Agent/REFINEMENT_AGENT.md#046": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "checks native structure and compares the exact fixed visible scored cohort against the retained model"
+  },
+  "Agent/REFINEMENT_AGENT.md#047": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "the best-model pointer"
+  },
+  "Agent/REFINEMENT_AGENT.md#048": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "fixed visible ODE changed fit improves by ≥0.5 percentage points"
+  },
+  "Agent/REFINEMENT_AGENT.md#049": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "the best-model pointer"
+  },
+  "Agent/REFINEMENT_AGENT.md#050": {
+   "fate": "removed",
+   "reason": "branch trim3-loops-quality-criteria (2026-11-10 instruction audit): target-fit thresholds drove no decision (keep/revert is the 0.5-point rule)"
+  },
+  "Agent/REFINEMENT_AGENT.md#051": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "an unsupported or ambiguous new edge must remain outside the candidate graph."
+  },
+  "Agent/REFINEMENT_AGENT.md#052": {
+   "fate": "removed",
+   "reason": "Plan 3 spec §4.7: the NPA rule is now a pointer to PIPELINE_REFERENCE.md → Inhibitors and agonists (its NPA row encodes the knockdown of PIN1)"
+  },
+  "Agent/REFINEMENT_AGENT.md#053": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "uses gene modifier **0.997** (not 0.0 and not 0.667)"
+  },
+  "Agent/REFINEMENT_AGENT.md#054": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Add connecting edges (with evidence), or exclude the test (`test_exclusion`, rule 11)"
+  },
+  "Agent/REFINEMENT_AGENT.md#055": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Never overwrite a previous iteration"
+  }
+ }
+}

@@ -1,0 +1,4 @@
+ath:AT1G01010	CDS	1:3631..5899	NAC001; NAC domain containing protein 1
+ath:AT3G51240	CDS	3:19025192..19026872	F3H; flavanone 3-hydroxylase
+ath:AT5G13930	CDS	5:4488476..4490264	TT4; Chalcone and stilbene synthase family protein
+ath:AT5G42800	CDS	5:complement(17164093..17166032)	DFR; dihydroflavonol 4-reductase

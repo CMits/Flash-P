@@ -1,0 +1,21 @@
+{
+ "file": "Agent/MERGE_AGENT.md",
+ "rules": {
+  "Agent/MERGE_AGENT.md#001": {
+   "fate": "removed",
+   "reason": "Agent/MERGE_AGENT.md rewritten: the original spec was never run in trim3; the merge is now scripts plus the name-sync agent (Agent/NAME_SYNC_AGENT.md)"
+  },
+  "Agent/MERGE_AGENT.md#002": {
+   "fate": "removed",
+   "reason": "Agent/MERGE_AGENT.md rewritten: the original spec was never run in trim3; the merge is now scripts plus the name-sync agent (Agent/NAME_SYNC_AGENT.md)"
+  },
+  "Agent/MERGE_AGENT.md#003": {
+   "fate": "removed",
+   "reason": "Agent/MERGE_AGENT.md rewritten: the original spec was never run in trim3; the merge is now scripts plus the name-sync agent (Agent/NAME_SYNC_AGENT.md)"
+  },
+  "Agent/MERGE_AGENT.md#004": {
+   "fate": "removed",
+   "reason": "Agent/MERGE_AGENT.md rewritten: the original spec was never run in trim3; the merge is now scripts plus the name-sync agent (Agent/NAME_SYNC_AGENT.md)"
+  }
+ }
+}

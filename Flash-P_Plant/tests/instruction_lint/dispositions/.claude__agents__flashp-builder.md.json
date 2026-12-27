@@ -1,0 +1,40 @@
+{
+ "file": ".claude/agents/flashp-builder.md",
+ "rules": {
+  ".claude/agents/flashp-builder.md#001": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "BUILD WITH THE TESTS IN VIEW"
+  },
+  ".claude/agents/flashp-builder.md#002": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "If a node cannot reach the phenotype through at least one directed edge path"
+  },
+  ".claude/agents/flashp-builder.md#003": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "## 16. Final Checklist"
+  },
+  ".claude/agents/flashp-builder.md#004": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "check_network_structure.py <NET> --dry-run` must exit 0 (9 checks"
+  },
+  ".claude/agents/flashp-builder.md#005": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "All four files must pass schema validation"
+  },
+  ".claude/agents/flashp-builder.md#006": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Report back: node and edge counts"
+  },
+  ".claude/agents/flashp-builder.md#007": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "return the summary below in under 25 lines; do not paste file contents"
+  }
+ }
+}

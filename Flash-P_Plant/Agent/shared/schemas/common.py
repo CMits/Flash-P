@@ -1,0 +1,169 @@
+"""
+Common types for FLASH-P **Light** schemas.
+
+Light differs from the full pipeline (see ``../LEXICON.md`` for the full legend):
+
+  * **Short field keys** via Pydantic aliases. Every slim model sets
+    ``populate_by_name=True``, so BOTH the short alias (``m``) and the readable
+    Python name (``gene_modifiers``) are accepted on input. Dump with
+    ``model_dump(by_alias=True)`` to emit the short form.
+  * **Short enum VALUES** (``NodeType.GENE == "G"``, ``Direction.INCREASED == "up"``),
+    but ``LexEnum._missing_`` also accepts the long/readable form ("GENE",
+    "increased") so an agent that emits the readable value still validates.
+  * **Provenance is a single ``doi`` string** (alias ``d``); the fat
+    ``EvidenceEntry`` object is gone from the Light data files.
+
+``DOI_RE`` is the package's one DOI-shape regex; import it from here.
+"""
+
+from __future__ import annotations
+
+import re
+from enum import Enum
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, BeforeValidator, ConfigDict
+
+
+# ============================================================================
+# Provenance field types
+# ============================================================================
+
+# The single DOI-shape regex (bare 10.xxxx/suffix). Import it; never copy it.
+DOI_RE = re.compile(r"^10\.\d{4,9}/\S+$")
+
+
+def _check_doi(v):
+    """Accept a real DOI or the empty string; reject anything else.
+
+    Empty is legitimate — during Step 1 an edge may not have found its paper yet, and
+    ``verify_evidence.py`` treats a blank DOI as "go and find one". What is never
+    legitimate is a *malformed* DOI: it cannot resolve, so it can only ever be a typo
+    or an invention, and catching it at write time is far cheaper than at review time.
+
+    Note this checks shape only. A well-formed DOI can still point at the wrong paper —
+    that is what ``Agent/shared/provenance/`` exists to catch, and no regex can.
+    """
+    if v is None:
+        return ""
+    if not isinstance(v, str):
+        raise ValueError(f"doi must be a string, got {type(v).__name__}")
+    s = v.strip()
+    if s and not DOI_RE.match(s):
+        raise ValueError(
+            f"malformed DOI {s!r} — expected the bare form '10.xxxx/suffix' "
+            f"(no 'doi:' prefix, no https://doi.org/ URL)"
+        )
+    return s
+
+
+DoiStr = Annotated[str, BeforeValidator(_check_doi)]
+
+
+def _coerce_sign(v):
+    """Edge sign is exactly 1 (activation) or -1 (inhibition).
+
+    ``"1"``/``"-1"``/``"+1"`` strings and ``1.0``/``-1.0`` floats are coerced (hand edits,
+    CSV round trips). A boolean is rejected outright: ``True == 1`` in Python, so without
+    this check ``Literal[1, -1]`` would quietly accept ``True`` as an activation.
+    """
+    if isinstance(v, bool):
+        raise ValueError("sign must be 1 or -1, not a boolean")
+    if isinstance(v, str):
+        s = v.strip()
+        if s in ("1", "+1", "-1"):
+            return int(s)
+        raise ValueError(f"sign must be 1 or -1, got {v!r}")
+    if isinstance(v, float) and v in (1.0, -1.0):
+        return int(v)
+    return v
+
+
+Sign = Annotated[Literal[1, -1], BeforeValidator(_coerce_sign)]
+
+
+# ============================================================================
+# Base classes
+# ============================================================================
+
+class SlimModel(BaseModel):
+    """Base for Light record models.
+
+    - ``populate_by_name=True`` -> accept short alias OR readable name on input.
+    - ``use_enum_values=True``  -> store/serialize the (short) enum value.
+    - ``extra="ignore"``        -> tolerate stray fields rather than reject.
+    Serialize the short form with ``model.model_dump(by_alias=True)``.
+    """
+    model_config = ConfigDict(
+        populate_by_name=True, use_enum_values=True, extra="ignore"
+    )
+
+
+class LexEnum(str, Enum):
+    """str-enum whose values are short codes but that also accepts the long form.
+
+    Resolution order in ``_missing_``: exact short value (handled by Enum), then
+    case-insensitive match against the member name OR the long value. So both
+    ``"ko"`` and ``"knockout"``/``"KNOCKOUT"`` resolve to the same member.
+    """
+
+    @classmethod
+    def _missing_(cls, value):
+        v = str(value).strip().lower()
+        for member in cls:
+            if member.name.lower() == v or str(member.value).lower() == v:
+                return member
+        return None
+
+
+# ============================================================================
+# Enums — SHORT values (long form accepted on input via LexEnum._missing_)
+# ============================================================================
+
+class NodeType(LexEnum):
+    GENE = "G"
+    HORMONE = "H"
+    METABOLITE = "M"
+    ENVIRONMENT = "E"
+    PROTEIN_COMPLEX = "PC"
+    REGULATORY_RNA = "R"
+    PHENOTYPE = "P"
+    PROCESS = "PR"
+
+
+class Direction(LexEnum):
+    INCREASED = "up"
+    DECREASED = "dn"
+    UNCHANGED = "nc"
+
+
+class ReconciliationType(LexEnum):
+    EXACT_MATCH = "em"
+    CASE_INSENSITIVE = "ci"
+    FAMILY_MEMBER = "fm"
+    COMPOSITE_COLLAPSE = "cc"
+    COMPOSITE_MEMBER = "cm"
+    ORTHOLOG_ALIAS = "oa"
+    TREATMENT_ANALOG = "ta"
+    MECHANISM_MAPPING = "mm"
+    NOT_IN_NETWORK = "nin"
+    CONTROL = "ctl"
+
+
+# ============================================================================
+# Shared metadata (one block per file -> kept READABLE, not abbreviated)
+# ============================================================================
+
+class FlashPMetadata(BaseModel):
+    """Metadata block present in every pipeline output file (readable keys).
+
+    ``extra="allow"`` (metadata only): a step that records extra provenance here (e.g.
+    ``perturbation_dataset_sha256``) must not lose it when ``dump_slim`` re-normalises the
+    file through this model. Record models keep ``extra="ignore"``.
+    """
+    model_config = ConfigDict(extra="allow")
+    flash_p_version: str = ""        # git-tag-derived — see Agent/shared/flashp_version.get_version()
+    build_variant: str = ""          # e.g. "debiasing" — which spec variant produced this file
+    phenotype: str = ""
+    species: str = ""
+    created: str = ""

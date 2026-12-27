@@ -1,0 +1,1072 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-gb369673",
+    "build_variant": "debiasing",
+    "phenotype": "Bud Outgrowth in Pea",
+    "species": "Pisum sativum",
+    "created": "2026-09-08",
+    "phenotype_node": "Bud_Outgrowth",
+    "total_tested": 70,
+    "total_found": 66
+  },
+  "direction_threshold": 0.05,
+  "perturbations": [
+    {
+      "id": "T001",
+      "g": "RMS1",
+      "pt": "ko",
+      "ed": "up",
+      "ng": [
+        "RMS1"
+      ],
+      "m": {
+        "RMS1": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.109.135475"
+    },
+    {
+      "id": "T002",
+      "g": "RMS1",
+      "pt": "lof",
+      "ed": "up",
+      "ng": [
+        "RMS1"
+      ],
+      "m": {
+        "RMS1": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.123.2.689"
+    },
+    {
+      "id": "T003",
+      "g": "RMS5",
+      "pt": "ko",
+      "ed": "up",
+      "ng": [
+        "RMS5"
+      ],
+      "m": {
+        "RMS5": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.109.135475"
+    },
+    {
+      "id": "T004",
+      "g": "RMS5",
+      "pt": "lof",
+      "ed": "up",
+      "ng": [
+        "RMS5"
+      ],
+      "m": {
+        "RMS5": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.109.135475"
+    },
+    {
+      "id": "T005",
+      "g": "RMS3",
+      "pt": "ko",
+      "ed": "up",
+      "ng": [
+        "RMS3"
+      ],
+      "m": {
+        "RMS3": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/nchembio.2147"
+    },
+    {
+      "id": "T006",
+      "g": "RMS3",
+      "pt": "lof",
+      "ed": "up",
+      "ng": [
+        "RMS3"
+      ],
+      "m": {
+        "RMS3": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1101/752147"
+    },
+    {
+      "id": "T007",
+      "g": "RMS4",
+      "pt": "ko",
+      "ed": "up",
+      "ng": [
+        "RMS4"
+      ],
+      "m": {
+        "RMS4": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.114.239996"
+    },
+    {
+      "id": "T008",
+      "g": "RMS4",
+      "pt": "lof",
+      "ed": "up",
+      "ng": [
+        "RMS4"
+      ],
+      "m": {
+        "RMS4": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.106.093708"
+    },
+    {
+      "id": "T009",
+      "g": "RMS2",
+      "pt": "ko",
+      "ed": "up",
+      "ng": [
+        "RMS2"
+      ],
+      "m": {
+        "RMS2": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.123.2.689"
+    },
+    {
+      "id": "T010",
+      "g": "RMS2",
+      "pt": "lof",
+      "ed": "up",
+      "ng": [
+        "RMS2"
+      ],
+      "m": {
+        "RMS2": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.123.2.689"
+    },
+    {
+      "id": "T011",
+      "g": "RMS6",
+      "pt": "ko",
+      "ed": "up",
+      "ng": [
+        "RMS6"
+      ],
+      "m": {
+        "RMS6": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1034/j.1399-3054.2002.1150316.x"
+    },
+    {
+      "id": "T012",
+      "g": "RMS7",
+      "pt": "ko",
+      "ed": "up",
+      "ng": [
+        "RMS7"
+      ],
+      "m": {
+        "RMS7": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1023/A:1010718020095"
+    },
+    {
+      "id": "T013",
+      "g": "PsBRC1",
+      "pt": "ko",
+      "ed": "up",
+      "ng": [
+        "PSBRC1"
+      ],
+      "m": {
+        "PSBRC1": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.1111/jipb.70310"
+    },
+    {
+      "id": "T014",
+      "g": "PsBRC1",
+      "pt": "oe",
+      "ed": "dn",
+      "ng": [
+        "PSBRC1"
+      ],
+      "m": {
+        "PSBRC1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.3389/fpls.2014.00741"
+    },
+    {
+      "id": "T015",
+      "g": "PsSMXL7",
+      "pt": "ko",
+      "ed": "dn",
+      "ng": [
+        "PSSMXL7"
+      ],
+      "m": {
+        "PSSMXL7": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.1111/tpj.15415"
+    },
+    {
+      "id": "T016",
+      "g": "PsSMXL7",
+      "pt": "gof",
+      "ed": "up",
+      "ng": [
+        "PSSMXL7"
+      ],
+      "m": {
+        "PSSMXL7": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.1111/tpj.15415"
+    },
+    {
+      "id": "T017",
+      "g": "D27",
+      "pt": "kd",
+      "ed": "up",
+      "ng": [
+        "D27"
+      ],
+      "m": {
+        "D27": 0.5
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3389/fpls.2016.01260"
+    },
+    {
+      "id": "T018",
+      "g": "PsMAX1",
+      "pt": "ko",
+      "ed": "up",
+      "ng": [
+        "PSMAX1"
+      ],
+      "m": {
+        "PSMAX1": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.1104/pp.109.137646"
+    },
+    {
+      "id": "T019",
+      "g": "Strigolactone",
+      "pt": "trt",
+      "ed": "dn",
+      "ng": [
+        "Strigolactone"
+      ],
+      "m": {},
+      "exo": {
+        "Strigolactone": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.108.134783"
+    },
+    {
+      "id": "T020",
+      "g": "Strigolactone",
+      "pt": "rsc",
+      "ed": "dn",
+      "ng": [
+        "Strigolactone"
+      ],
+      "m": {},
+      "exo": {
+        "Strigolactone": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.108.134783"
+    },
+    {
+      "id": "T021",
+      "g": "Strigolactone",
+      "pt": "trt",
+      "ed": "nc",
+      "ng": [
+        "Strigolactone"
+      ],
+      "m": {},
+      "exo": {
+        "Strigolactone": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1073/pnas.2416674122"
+    },
+    {
+      "id": "T022",
+      "g": "Strigolactone",
+      "pt": "trt",
+      "ed": "nc",
+      "ng": [
+        "Strigolactone"
+      ],
+      "m": {},
+      "exo": {
+        "Strigolactone": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1073/pnas.2416674122"
+    },
+    {
+      "id": "T023",
+      "g": "Strigolactone",
+      "pt": "trt",
+      "ed": "nc",
+      "ng": [
+        "Strigolactone"
+      ],
+      "m": {},
+      "exo": {
+        "Strigolactone": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.111.186783"
+    },
+    {
+      "id": "T024",
+      "g": "Cytokinin",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Cytokinin"
+      ],
+      "m": {},
+      "exo": {
+        "Cytokinin": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.111.186783"
+    },
+    {
+      "id": "T025",
+      "g": "Cytokinin",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Cytokinin"
+      ],
+      "m": {},
+      "exo": {
+        "Cytokinin": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.109.135475"
+    },
+    {
+      "id": "T026",
+      "g": "Cytokinin",
+      "pt": "rsc",
+      "ed": "up",
+      "ng": [
+        "Cytokinin"
+      ],
+      "m": {},
+      "exo": {
+        "Cytokinin": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.111.186783"
+    },
+    {
+      "id": "T027",
+      "g": "Auxin",
+      "pt": "trt",
+      "ed": "dn",
+      "ng": [
+        "Auxin"
+      ],
+      "m": {},
+      "exo": {
+        "Auxin": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.108.134783"
+    },
+    {
+      "id": "T028",
+      "g": "Auxin",
+      "pt": "trt",
+      "ed": "dn",
+      "ng": [
+        "Auxin"
+      ],
+      "m": {},
+      "exo": {
+        "Auxin": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/j.1365-313X.2010.04443.x"
+    },
+    {
+      "id": "T029",
+      "g": "Decapitation",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Decapitation"
+      ],
+      "m": {},
+      "exo": {
+        "Decapitation": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1101/2022.10.24.513542"
+    },
+    {
+      "id": "T030",
+      "g": "Decapitation",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Decapitation"
+      ],
+      "m": {},
+      "exo": {
+        "Decapitation": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/j.1365-313X.2006.02656.x"
+    },
+    {
+      "id": "T031",
+      "g": "Sucrose",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Sucrose"
+      ],
+      "m": {},
+      "exo": {
+        "Sucrose": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/s41598-025-34251-5"
+    },
+    {
+      "id": "T032",
+      "g": "Sucrose",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Sucrose"
+      ],
+      "m": {},
+      "exo": {
+        "Sucrose": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/nph.16201"
+    },
+    {
+      "id": "T033",
+      "g": "Sucrose",
+      "pt": "cmb",
+      "ed": "up",
+      "ng": [
+        "Sucrose"
+      ],
+      "m": {},
+      "exo": {
+        "Sucrose": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/s41598-025-34251-5"
+    },
+    {
+      "id": "T034",
+      "g": "PsIPT1",
+      "pt": "oe",
+      "ed": "up",
+      "ng": [
+        "PSIPT1"
+      ],
+      "m": {
+        "PSIPT1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.1111/j.1365-313X.2006.02656.x"
+    },
+    {
+      "id": "T035",
+      "g": "PsIPT1",
+      "pt": "kd",
+      "ed": "dn",
+      "ng": [
+        "PSIPT1"
+      ],
+      "m": {
+        "PSIPT1": 0.5
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.1007/s11103-008-9416-3"
+    },
+    {
+      "id": "T036",
+      "g": "PsCKX",
+      "pt": "oe",
+      "ed": "dn",
+      "ng": [
+        "PSCKX"
+      ],
+      "m": {
+        "PSCKX": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.1007/s11103-008-9416-3"
+    },
+    {
+      "id": "T037",
+      "g": "PsCKX",
+      "pt": "ko",
+      "ed": "up",
+      "ng": [
+        "PSCKX"
+      ],
+      "m": {
+        "PSCKX": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.1007/s11103-008-9416-3"
+    },
+    {
+      "id": "T038",
+      "g": "PsPIN1",
+      "pt": "kd",
+      "ed": "dn",
+      "ng": [
+        "PSPIN1"
+      ],
+      "m": {
+        "PSPIN1": 0.5
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.1186/s12870-025-06256-9"
+    },
+    {
+      "id": "T039",
+      "g": "PsPIN1",
+      "pt": "trt",
+      "ed": "dn",
+      "ng": [
+        "PSPIN1"
+      ],
+      "m": {
+        "PSPIN1": 0.1
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "mm",
+      "d": "10.1186/s12870-025-06256-9"
+    },
+    {
+      "id": "T044",
+      "g": "PsDRM1",
+      "pt": "oe",
+      "ed": "dn",
+      "ng": [
+        "PSDRM1"
+      ],
+      "m": {
+        "PSDRM1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.1007/s004250050354"
+    },
+    {
+      "id": "T045",
+      "g": "PsNCED",
+      "pt": "oe",
+      "ed": "dn",
+      "ng": [
+        "PSNCED"
+      ],
+      "m": {
+        "PSNCED": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.3389/fpls.2014.00741"
+    },
+    {
+      "id": "T046",
+      "g": "ABA",
+      "pt": "trt",
+      "ed": "dn",
+      "ng": [
+        "ABA"
+      ],
+      "m": {},
+      "exo": {
+        "ABA": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3389/fpls.2014.00741"
+    },
+    {
+      "id": "T047",
+      "g": "Gibberellin",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Gibberellin"
+      ],
+      "m": {},
+      "exo": {
+        "Gibberellin": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/pbi.70313"
+    },
+    {
+      "id": "T048",
+      "g": "PsGA20ox",
+      "pt": "oe",
+      "ed": "up",
+      "ng": [
+        "PSGA20OX"
+      ],
+      "m": {
+        "PSGA20OX": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.1093/pcp/pcv089"
+    },
+    {
+      "id": "T049",
+      "g": "PsTPS1",
+      "pt": "kd",
+      "ed": "dn",
+      "ng": [
+        "PSTPS1"
+      ],
+      "m": {
+        "PSTPS1": 0.5
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.1111/nph.20072"
+    },
+    {
+      "id": "T050",
+      "g": "PsSnRK1",
+      "pt": "oe",
+      "ed": "dn",
+      "ng": [
+        "PSSNRK1"
+      ],
+      "m": {
+        "PSSNRK1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.1111/nph.20072"
+    },
+    {
+      "id": "T051",
+      "g": "Trehalose_6_Phosphate",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Trehalose_6_Phosphate"
+      ],
+      "m": {},
+      "exo": {
+        "Trehalose_6_Phosphate": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/pbi.70313"
+    },
+    {
+      "id": "T052",
+      "g": "Shade",
+      "pt": "trt",
+      "ed": "dn",
+      "ng": [
+        "Shade"
+      ],
+      "m": {},
+      "exo": {
+        "Shade": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3389/fpls.2014.00741"
+    },
+    {
+      "id": "T053",
+      "g": "PsPHYB",
+      "pt": "ko",
+      "ed": "dn",
+      "ng": [
+        "PSPHYB"
+      ],
+      "m": {
+        "PSPHYB": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "ci",
+      "d": "10.3389/fpls.2014.00741"
+    },
+    {
+      "id": "T054",
+      "g": "Light_Intensity",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Light_Intensity"
+      ],
+      "m": {},
+      "exo": {
+        "Light_Intensity": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.64898/2026.01.27.702021"
+    },
+    {
+      "id": "T055",
+      "g": "Nitrate_Supply",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Nitrate_Supply"
+      ],
+      "m": {},
+      "exo": {
+        "Nitrate_Supply": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/tpj.12862"
+    },
+    {
+      "id": "T056",
+      "g": "Nitrate_Supply",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Nitrate_Supply"
+      ],
+      "m": {},
+      "exo": {
+        "Nitrate_Supply": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3389/fpls.2022.837136"
+    },
+    {
+      "id": "T057",
+      "g": "Phosphate_Supply",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Phosphate_Supply"
+      ],
+      "m": {},
+      "exo": {
+        "Phosphate_Supply": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1093/pcp/pcq084"
+    },
+    {
+      "id": "T058",
+      "g": "Phosphate_Supply",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Phosphate_Supply"
+      ],
+      "m": {},
+      "exo": {
+        "Phosphate_Supply": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/s41598-025-34251-5"
+    },
+    {
+      "id": "T059",
+      "g": "RMS1",
+      "pt": "dko",
+      "ed": "up",
+      "ng": [
+        "RMS1"
+      ],
+      "m": {
+        "RMS1": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.123.2.689"
+    },
+    {
+      "id": "T060",
+      "g": "RMS3",
+      "pt": "dko",
+      "ed": "up",
+      "ng": [
+        "RMS3"
+      ],
+      "m": {
+        "RMS3": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1101/752147"
+    },
+    {
+      "id": "T061",
+      "g": "RMS2",
+      "pt": "dko",
+      "ed": "up",
+      "ng": [
+        "RMS2"
+      ],
+      "m": {
+        "RMS2": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.123.2.689"
+    },
+    {
+      "id": "T062",
+      "g": "RMS6",
+      "pt": "dko",
+      "ed": "up",
+      "ng": [
+        "RMS6"
+      ],
+      "m": {
+        "RMS6": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1034/j.1399-3054.2002.1150316.x"
+    },
+    {
+      "id": "T063",
+      "g": "RMS1",
+      "pt": "oe",
+      "ed": "dn",
+      "ng": [
+        "RMS1"
+      ],
+      "m": {
+        "RMS1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1242/dev.051987"
+    },
+    {
+      "id": "T064",
+      "g": "RMS4",
+      "pt": "oe",
+      "ed": "dn",
+      "ng": [
+        "RMS4"
+      ],
+      "m": {
+        "RMS4": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1101/2020.11.10.377549"
+    },
+    {
+      "id": "T065",
+      "g": "RMS2",
+      "pt": "oe",
+      "ed": "dn",
+      "ng": [
+        "RMS2"
+      ],
+      "m": {
+        "RMS2": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.123.2.689"
+    },
+    {
+      "id": "T066",
+      "g": "Strigolactone",
+      "pt": "cmb",
+      "ed": "dn",
+      "ng": [
+        "Strigolactone"
+      ],
+      "m": {},
+      "exo": {
+        "Strigolactone": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1073/pnas.2416674122"
+    },
+    {
+      "id": "T067",
+      "g": "Auxin",
+      "pt": "rsc",
+      "ed": "dn",
+      "ng": [
+        "Auxin"
+      ],
+      "m": {},
+      "exo": {
+        "Auxin": 1.0,
+        "Decapitation": 1.0
+      },
+      "cb": "WT",
+      "rt": "mm",
+      "d": "10.1111/ppl.70056"
+    },
+    {
+      "id": "T068",
+      "g": "Cytokinin",
+      "pt": "cmb",
+      "ed": "up",
+      "ng": [
+        "Cytokinin"
+      ],
+      "m": {},
+      "exo": {
+        "Cytokinin": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1104/pp.109.135475"
+    },
+    {
+      "id": "T069",
+      "g": "Photosynthesis",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Photosynthesis"
+      ],
+      "m": {},
+      "exo": {
+        "Photosynthesis": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1093/jxb/erag445"
+    },
+    {
+      "id": "T070",
+      "g": "Sucrose",
+      "pt": "trt",
+      "ed": "up",
+      "ng": [
+        "Sucrose"
+      ],
+      "m": {},
+      "exo": {
+        "Sucrose": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/s41598-025-34251-5"
+    }
+  ]
+}

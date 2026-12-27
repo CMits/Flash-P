@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!DOCTYPE pathway SYSTEM "https://www.kegg.jp/kegg/xml/KGML_v0.7.2_.dtd">
+<!-- Creation date: Jun 21, 2019 17:15:03 +0900 (GMT+9) -->
+<pathway name="path:ath00941" org="ath" number="00941"
+         title="Flavonoid biosynthesis"
+         image="https://www.kegg.jp/kegg/pathway/ath/ath00941.png"
+         link="https://www.kegg.jp/kegg-bin/show_pathway?ath00941">
+    <entry id="73" name="ath:AT1G24735 ath:AT1G67980 ath:AT4G26220 ath:AT4G34050" type="gene" reaction="rn:R01942"
+        link="https://www.kegg.jp/dbget-bin/www_bget?ath:AT1G24735+ath:AT1G67980+ath:AT4G26220+ath:AT4G34050">
+        <graphics name="AT1G24735..." fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="188" y="777" width="46" height="17"/>
+    </entry>
+    <entry id="185" name="ath:AT5G42800" type="gene" reaction="rn:R03123"
+        link="https://www.kegg.jp/dbget-bin/www_bget?ath:AT5G42800">
+        <graphics name="DFR" fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="1014" y="441" width="46" height="17"/>
+    </entry>
+    <entry id="186" name="ath:AT5G08640 ath:AT5G43935 ath:AT5G63580 ath:AT5G63590 ath:AT5G63595 ath:AT5G63600" type="gene" reaction="rn:R03126"
+        link="https://www.kegg.jp/dbget-bin/www_bget?ath:AT5G08640+ath:AT5G43935+ath:AT5G63580+ath:AT5G63590+ath:AT5G63595+ath:AT5G63600">
+        <graphics name="FLS1..." fgcolor="#000000" bgcolor="#BFFFBF"
+             type="rectangle" x="993" y="528" width="46" height="17"/>
+    </entry>
+    <entry id="188" name="ko:K13081" type="ortholog" reaction="rn:R06615"
+        link="https://www.kegg.jp/dbget-bin/www_bget?K13081">
+        <graphics name="K13081" fgcolor="#000000" bgcolor="#FFFFFF"
+             type="rectangle" x="1083" y="475" width="46" height="17"/>
+    </entry>
+    <entry id="222" name="ko:K13081" type="ortholog" reaction="rn:R06533"
+        link="https://www.kegg.jp/dbget-bin/www_bget?K13081">
+        <graphics name="K13081" fgcolor="#000000" bgcolor="#FFFFFF"
+             type="rectangle" x="1083" y="917" width="46" height="17"/>
+    </entry>
+    <reaction id="185" name="rn:R03123" type="irreversible">
+        <substrate id="40" name="cpd:C00974"/>
+        <product id="39" name="cpd:C03648"/>
+    </reaction>
+    <reaction id="73" name="rn:R01942" type="irreversible">
+        <substrate id="51" name="cpd:C00323"/>
+        <product id="49" name="cpd:C00406"/>
+    </reaction>
+    <reaction id="186" name="rn:R03126" type="irreversible">
+        <substrate id="40" name="cpd:C00974"/>
+        <product id="35" name="cpd:C05903"/>
+    </reaction>
+</pathway>

@@ -1,0 +1,212 @@
+{
+ "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+ "rules": {
+  "Agent/LITERATURE_REVIEW_AGENT.md#001": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "is the ONLY paper field — no title, authors, year, journal"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#002": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "Subagents cannot launch subagents: the orchestrator dispatches every one."
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#003": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "Only the\n`flashp-literature` dispatches and the merge script write the two Step 1 files"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#004": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "Never invent a DOI from memory — it must come from a search result"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#005": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "`qt` is **copied, never retyped or paraphrased**"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#006": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "Never join sentences from different snippets or different papers into one `qt`"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#007": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "The `qt` must come from the same search hit as the `d`"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#008": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "An edge kept only to close a gap (`gap: true`) may have no `qt`"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#009": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "Do not open or download full papers yourself"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#010": {
+   "fate": "removed",
+   "reason": "WebFetch escape hatch deleted; replaced by the snippet-only rule (contract §5.11; spec §3 dead content)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#011": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "decide which edges the network uses or build it (BUILDER)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#012": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "A hook runs automatically after every write"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#013": {
+   "fate": "removed",
+   "reason": "dead content: full evidence objects (spec §3); d is the only paper field"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#014": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "`x` is the integer `1` or `-1`"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#015": {
+   "fate": "removed",
+   "reason": "dead content: paper-era Phases A–C (spec §3)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#016": {
+   "fate": "removed",
+   "reason": "dead content: paper-era Phase A discovery across sources (spec §3)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#017": {
+   "fate": "removed",
+   "reason": "dead content: Phase A query quota; search counts now only in the Scale guidance table (spec §3)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#018": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "do NOT assume every trait is hormone-driven"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#019": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "only if the trait is hormonal"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#020": {
+   "fate": "removed",
+   "reason": "dead content: paper-era year-range coverage of read papers (Phase A)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#021": {
+   "fate": "removed",
+   "reason": "dead content: full-text URL table (spec §3; contract §5.11)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#022": {
+   "fate": "removed",
+   "reason": "dead content: full-text URL table (spec §3; contract §5.11)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#023": {
+   "fate": "removed",
+   "reason": "dead content: full-text URL table (spec §3; contract §5.11)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#024": {
+   "fate": "removed",
+   "reason": "dead content: full-text URL table (spec §3; contract §5.11)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#025": {
+   "fate": "removed",
+   "reason": "dead content: full-text URL table (spec §3; contract §5.11)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#026": {
+   "fate": "removed",
+   "reason": "dead content: paywalled-abstract URL table (spec §3; contract §5.11)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#027": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "Do not open or download full papers yourself"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#028": {
+   "fate": "removed",
+   "reason": "WebFetch escape hatch deleted; replaced by the snippet-only rule (contract §5.11)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#029": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "never pad a compact pathway with marginal edges just to hit a count"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#030": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "reconstruct the FULL molecular cascade behind it"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#031": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "BUILDER's network is constrained to use only curated edges"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#032": {
+   "fate": "removed",
+   "reason": "dead content: single-paper full-text reading example (paper era; contradicts §5.11)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#033": {
+   "fate": "removed",
+   "reason": "dead content: full-text extraction-density guidance (paper era)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#034": {
+   "fate": "removed",
+   "reason": "dead content: verification/abstract_read evidence field no longer exists"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#035": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "The ONLY edges to remove: clear shortcuts"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#036": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "the direct edge `A → C` has no independent evidence"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#037": {
+   "fate": "removed",
+   "reason": "Plan 3 spec §4.2: cross-species evidence is kept; Test sourcing (sp = the organism of the experiment, prefer the target species or a close relative) replaces the Arabidopsis-data removal criterion"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#038": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "Remove `A → C` ONLY when a full cascade"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#039": {
+   "fate": "removed",
+   "reason": "dead content: candidate paper list removed in the Light cut (spec §3)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#040": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "Don't filter or reduce — that's the BUILDER's job"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#041": {
+   "fate": "removed",
+   "reason": "dead content: full evidence objects (spec §3)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#042": {
+   "fate": "removed",
+   "reason": "dead content: full evidence objects (spec §3)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#043": {
+   "fate": "removed",
+   "reason": "dead content: candidate paper list removed in the Light cut (spec §3)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#044": {
+   "fate": "removed",
+   "reason": "dead content: full-text extraction-density check (paper era)"
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#045": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_AGENT.md",
+   "snippet": "or `outcome: \"unresolved\"` / `\"intrinsic_source\"` with empty refs and the reason."
+  },
+  "Agent/LITERATURE_REVIEW_AGENT.md#046": {
+   "fate": "removed",
+   "reason": "dead content: Step 1 runs no subagents and has no WebFetch"
+  }
+ }
+}

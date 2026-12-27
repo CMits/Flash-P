@@ -1,0 +1,1570 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-g13347c5e-dirty",
+    "build_variant": "debiasing",
+    "phenotype": "Stay Green",
+    "species": "Sorghum bicolor",
+    "created": "2026-08-12",
+    "phenotype_node": "Stay_Green",
+    "total_tested": 105,
+    "total_found": 97
+  },
+  "perturbations": [
+    {
+      "id": "T001",
+      "g": "STG1",
+      "pt": "gain_of_function",
+      "ed": "up",
+      "ng": [
+        "STG1"
+      ],
+      "m": {
+        "STG1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3390/genes14020293"
+    },
+    {
+      "id": "T002",
+      "g": "STG2",
+      "pt": "gain_of_function",
+      "ed": "up",
+      "ng": [
+        "STG2"
+      ],
+      "m": {
+        "STG2": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3390/genes14020293"
+    },
+    {
+      "id": "T003",
+      "g": "STG3",
+      "pt": "gain_of_function",
+      "ed": "up",
+      "ng": [
+        "STG3"
+      ],
+      "m": {
+        "STG3": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3389/fpls.2026.1757792"
+    },
+    {
+      "id": "T004",
+      "g": "STG4",
+      "pt": "gain_of_function",
+      "ed": "up",
+      "ng": [
+        "STG4"
+      ],
+      "m": {
+        "STG4": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3389/fpls.2026.1757792"
+    },
+    {
+      "id": "T005",
+      "g": "STG1",
+      "pt": "gain_of_function",
+      "ed": "up",
+      "ng": [
+        "STG1"
+      ],
+      "m": {
+        "STG1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3390/genes14020293"
+    },
+    {
+      "id": "T006",
+      "g": "STG2",
+      "pt": "gain_of_function",
+      "ed": "up",
+      "ng": [
+        "STG2"
+      ],
+      "m": {
+        "STG2": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3390/genes14020293"
+    },
+    {
+      "id": "T007",
+      "g": "STG3",
+      "pt": "gain_of_function",
+      "ed": "up",
+      "ng": [
+        "STG3"
+      ],
+      "m": {
+        "STG3": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3389/fpls.2026.1757792"
+    },
+    {
+      "id": "T008",
+      "g": "STG4",
+      "pt": "gain_of_function",
+      "ed": "up",
+      "ng": [
+        "STG4"
+      ],
+      "m": {
+        "STG4": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3389/fpls.2026.1757792"
+    },
+    {
+      "id": "T009",
+      "g": "STG2",
+      "pt": "gain_of_function",
+      "ed": "up",
+      "ng": [
+        "STG2"
+      ],
+      "m": {
+        "STG2": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3390/genes14020293"
+    },
+    {
+      "id": "T010",
+      "g": "STG1",
+      "pt": "gain_of_function",
+      "ed": "up",
+      "ng": [
+        "STG1"
+      ],
+      "m": {
+        "STG1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3390/genes14020293"
+    },
+    {
+      "id": "T011",
+      "g": "Post_Anthesis_Drought",
+      "pt": "treatment",
+      "ed": "dn",
+      "ng": [
+        "Post_Anthesis_Drought"
+      ],
+      "m": {},
+      "exo": {
+        "Post_Anthesis_Drought": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1186/s12870-025-08034-z"
+    },
+    {
+      "id": "T012",
+      "g": "Post_Anthesis_Drought",
+      "pt": "treatment",
+      "ed": "dn",
+      "ng": [
+        "Post_Anthesis_Drought"
+      ],
+      "m": {},
+      "exo": {
+        "Post_Anthesis_Drought": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1186/s12870-025-08034-z"
+    },
+    {
+      "id": "T013",
+      "g": "Nitrogen_Supply",
+      "pt": "treatment",
+      "ed": "up",
+      "ng": [
+        "Nitrogen_Supply"
+      ],
+      "m": {},
+      "exo": {
+        "Nitrogen_Supply": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1007/s00425-021-03712-2"
+    },
+    {
+      "id": "T014",
+      "g": "Nitrogen_Supply",
+      "pt": "treatment",
+      "ed": "up",
+      "ng": [
+        "Nitrogen_Supply"
+      ],
+      "m": {},
+      "exo": {
+        "Nitrogen_Supply": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.2135/cropsci2000.4051295x"
+    },
+    {
+      "id": "T015",
+      "g": "SGR",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "SGR"
+      ],
+      "m": {
+        "SGR": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1016/j.plaphy.2016.10.020"
+    },
+    {
+      "id": "T016",
+      "g": "SGR",
+      "pt": "overexpression",
+      "ed": "dn",
+      "ng": [
+        "SGR"
+      ],
+      "m": {
+        "SGR": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1016/j.plaphy.2016.10.020"
+    },
+    {
+      "id": "T017",
+      "g": "SGR",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "SGR"
+      ],
+      "m": {
+        "SGR": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/j.1365-313x.2007.03221.x"
+    },
+    {
+      "id": "T019",
+      "g": "SGR",
+      "pt": "loss_of_function",
+      "ed": "up",
+      "ng": [
+        "SGR"
+      ],
+      "m": {
+        "SGR": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/s41438-019-0223-6"
+    },
+    {
+      "id": "T020",
+      "g": "NYC1",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "NYC1"
+      ],
+      "m": {
+        "NYC1": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/j.1365-313X.2008.03670.x"
+    },
+    {
+      "id": "T023",
+      "g": "NYC1",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "NYC1"
+      ],
+      "m": {
+        "NYC1": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1186/s40529-020-00302-5"
+    },
+    {
+      "id": "T024",
+      "g": "PPH",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "PPH"
+      ],
+      "m": {
+        "PPH": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1105/tpc.108.064089"
+    },
+    {
+      "id": "T025",
+      "g": "PAO",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "PAO"
+      ],
+      "m": {
+        "PAO": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1105/tpc.108.064089"
+    },
+    {
+      "id": "T026",
+      "g": "RCCR",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "RCCR"
+      ],
+      "m": {
+        "RCCR": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1105/tpc.108.064089"
+    },
+    {
+      "id": "T027",
+      "g": "HCAR",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "HCAR"
+      ],
+      "m": {
+        "HCAR": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1186/s40529-020-00302-5"
+    },
+    {
+      "id": "T029",
+      "g": "GUN4",
+      "pt": "loss_of_function",
+      "ed": "dn",
+      "ng": [
+        "GUN4"
+      ],
+      "m": {
+        "GUN4": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1073/pnas.2104443118"
+    },
+    {
+      "id": "T030",
+      "g": "CAO",
+      "pt": "loss_of_function",
+      "ed": "dn",
+      "ng": [
+        "CAO"
+      ],
+      "m": {
+        "CAO": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3389/fpls.2016.01811"
+    },
+    {
+      "id": "T031",
+      "g": "HEMA1",
+      "pt": "loss_of_function",
+      "ed": "dn",
+      "ng": [
+        "HEMA1"
+      ],
+      "m": {
+        "HEMA1": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3389/fpls.2016.01811"
+    },
+    {
+      "id": "T032",
+      "g": "GLK1",
+      "pt": "overexpression",
+      "ed": "up",
+      "ng": [
+        "GLK1"
+      ],
+      "m": {
+        "GLK1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/embor.2013.24"
+    },
+    {
+      "id": "T033",
+      "g": "GLK1_GLK2",
+      "pt": "double_knockout",
+      "ed": "dn",
+      "ng": [
+        "GLK1",
+        "GLK2"
+      ],
+      "m": {
+        "GLK1": 0.0,
+        "GLK2": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "cc",
+      "d": "10.1038/embor.2013.24"
+    },
+    {
+      "id": "T034",
+      "g": "GLK2",
+      "pt": "overexpression",
+      "ed": "up",
+      "ng": [
+        "GLK2"
+      ],
+      "m": {
+        "GLK2": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1002/ppp3.10412"
+    },
+    {
+      "id": "T035",
+      "g": "CGA1",
+      "pt": "overexpression",
+      "ed": "up",
+      "ng": [
+        "CGA1"
+      ],
+      "m": {
+        "CGA1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3390/genes11091026"
+    },
+    {
+      "id": "T036",
+      "g": "ORE1",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "ORE1"
+      ],
+      "m": {
+        "ORE1": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/s41477-018-0269-8"
+    },
+    {
+      "id": "T037",
+      "g": "ORE1",
+      "pt": "overexpression",
+      "ed": "dn",
+      "ng": [
+        "ORE1"
+      ],
+      "m": {
+        "ORE1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/s41477-018-0269-8"
+    },
+    {
+      "id": "T038",
+      "g": "miR164",
+      "pt": "overexpression",
+      "ed": "up",
+      "ng": [
+        "miR164"
+      ],
+      "m": {
+        "miR164": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "id": "T039",
+      "g": "NAP",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "NAP"
+      ],
+      "m": {
+        "NAP": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1186/s43897-023-00072-1"
+    },
+    {
+      "id": "T040",
+      "g": "NAP",
+      "pt": "overexpression",
+      "ed": "dn",
+      "ng": [
+        "NAP"
+      ],
+      "m": {
+        "NAP": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1186/s43897-021-00017-6"
+    },
+    {
+      "id": "T041",
+      "g": "NAP",
+      "pt": "knockdown",
+      "ed": "up",
+      "ng": [
+        "NAP"
+      ],
+      "m": {
+        "NAP": 0.5
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1073/pnas.1321568111"
+    },
+    {
+      "id": "T042",
+      "g": "NAP",
+      "pt": "overexpression",
+      "ed": "dn",
+      "ng": [
+        "NAP"
+      ],
+      "m": {
+        "NAP": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1073/pnas.1321568111"
+    },
+    {
+      "id": "T045",
+      "g": "NAMB1",
+      "pt": "knockdown",
+      "ed": "up",
+      "ng": [
+        "NAMB1"
+      ],
+      "m": {
+        "NAMB1": 0.5
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1126/science.1133649"
+    },
+    {
+      "id": "T046",
+      "g": "NAMB1",
+      "pt": "gain_of_function",
+      "ed": "dn",
+      "ng": [
+        "NAMB1"
+      ],
+      "m": {
+        "NAMB1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1126/science.1133649"
+    },
+    {
+      "id": "T047",
+      "g": "NAC075",
+      "pt": "knockout",
+      "ed": "dn",
+      "ng": [
+        "NAC075"
+      ],
+      "m": {
+        "NAC075": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3389/fpls.2021.634040"
+    },
+    {
+      "id": "T048",
+      "g": "NAC075",
+      "pt": "overexpression",
+      "ed": "up",
+      "ng": [
+        "NAC075"
+      ],
+      "m": {
+        "NAC075": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3389/fpls.2021.634040"
+    },
+    {
+      "id": "T049",
+      "g": "CAT2",
+      "pt": "overexpression",
+      "ed": "up",
+      "ng": [
+        "CAT2"
+      ],
+      "m": {
+        "CAT2": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3389/fpls.2021.634040"
+    },
+    {
+      "id": "T050",
+      "g": "SAG113",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "SAG113"
+      ],
+      "m": {
+        "SAG113": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1186/s43897-023-00072-1"
+    },
+    {
+      "id": "T051",
+      "g": "WRKY53",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "WRKY53"
+      ],
+      "m": {
+        "WRKY53": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/s41598-025-13023-1"
+    },
+    {
+      "id": "T052",
+      "g": "WRKY53",
+      "pt": "overexpression",
+      "ed": "dn",
+      "ng": [
+        "WRKY53"
+      ],
+      "m": {
+        "WRKY53": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/s41598-025-13023-1"
+    },
+    {
+      "id": "T053",
+      "g": "WRKY25",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "WRKY25"
+      ],
+      "m": {
+        "WRKY25": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/s41598-025-13023-1"
+    },
+    {
+      "id": "T054",
+      "g": "WRKY18",
+      "pt": "knockout",
+      "ed": "dn",
+      "ng": [
+        "WRKY18"
+      ],
+      "m": {
+        "WRKY18": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/s41598-025-13023-1"
+    },
+    {
+      "id": "T055",
+      "g": "WRKY71",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "WRKY71"
+      ],
+      "m": {
+        "WRKY71": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/tpj.15433"
+    },
+    {
+      "id": "T056",
+      "g": "WRKY71",
+      "pt": "overexpression",
+      "ed": "dn",
+      "ng": [
+        "WRKY71"
+      ],
+      "m": {
+        "WRKY71": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/tpj.15433"
+    },
+    {
+      "id": "T057",
+      "g": "WRKY46",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "WRKY46"
+      ],
+      "m": {
+        "WRKY46": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/jipb.13044"
+    },
+    {
+      "id": "T058",
+      "g": "WRKY6",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "WRKY6"
+      ],
+      "m": {
+        "WRKY6": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/jipb.13044"
+    },
+    {
+      "id": "T059",
+      "g": "WRKY6",
+      "pt": "overexpression",
+      "ed": "dn",
+      "ng": [
+        "WRKY6"
+      ],
+      "m": {
+        "WRKY6": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/jipb.13044"
+    },
+    {
+      "id": "T060",
+      "g": "NPR1",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "NPR1"
+      ],
+      "m": {
+        "NPR1": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/jipb.13044"
+    },
+    {
+      "id": "T061",
+      "g": "Salicylic_Acid",
+      "pt": "treatment",
+      "ed": "dn",
+      "ng": [
+        "Salicylic_Acid"
+      ],
+      "m": {},
+      "exo": {
+        "Salicylic_Acid": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/jipb.13044"
+    },
+    {
+      "id": "T062",
+      "g": "ICS1",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "ICS1"
+      ],
+      "m": {
+        "ICS1": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/srep20309"
+    },
+    {
+      "id": "T063",
+      "g": "EIN2",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "EIN2"
+      ],
+      "m": {
+        "EIN2": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "id": "T064",
+      "g": "EIN3",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "EIN3"
+      ],
+      "m": {
+        "EIN3": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "id": "T065",
+      "g": "EIN3",
+      "pt": "overexpression",
+      "ed": "dn",
+      "ng": [
+        "EIN3"
+      ],
+      "m": {
+        "EIN3": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1371/journal.pgen.1005399"
+    },
+    {
+      "id": "T066",
+      "g": "ETR1",
+      "pt": "gain_of_function",
+      "ed": "up",
+      "ng": [
+        "ETR1"
+      ],
+      "m": {
+        "ETR1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/tpj.15433"
+    },
+    {
+      "id": "T067",
+      "g": "ACS2",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "ACS2"
+      ],
+      "m": {
+        "ACS2": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/tpj.15433"
+    },
+    {
+      "id": "T068",
+      "g": "Ethylene",
+      "pt": "treatment",
+      "ed": "dn",
+      "ng": [
+        "Ethylene"
+      ],
+      "m": {},
+      "exo": {
+        "Ethylene": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/tpj.15433"
+    },
+    {
+      "id": "T069",
+      "g": "IPT",
+      "pt": "overexpression",
+      "ed": "up",
+      "ng": [
+        "IPT"
+      ],
+      "m": {
+        "IPT": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1126/science.270.5244.1986"
+    },
+    {
+      "id": "T070",
+      "g": "IPT",
+      "pt": "overexpression",
+      "ed": "up",
+      "ng": [
+        "IPT"
+      ],
+      "m": {
+        "IPT": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1371/journal.pone.0116349"
+    },
+    {
+      "id": "T071",
+      "g": "AHK3",
+      "pt": "loss_of_function",
+      "ed": "dn",
+      "ng": [
+        "AHK3"
+      ],
+      "m": {
+        "AHK3": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1073/pnas.0505150103"
+    },
+    {
+      "id": "T072",
+      "g": "AHK3",
+      "pt": "gain_of_function",
+      "ed": "up",
+      "ng": [
+        "AHK3"
+      ],
+      "m": {
+        "AHK3": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1073/pnas.0505150103"
+    },
+    {
+      "id": "T073",
+      "g": "ARR2",
+      "pt": "overexpression",
+      "ed": "up",
+      "ng": [
+        "ARR2"
+      ],
+      "m": {
+        "ARR2": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1073/pnas.0505150103"
+    },
+    {
+      "id": "T074",
+      "g": "Cytokinin",
+      "pt": "treatment",
+      "ed": "up",
+      "ng": [
+        "Cytokinin"
+      ],
+      "m": {},
+      "exo": {
+        "Cytokinin": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.5511/plantbiotechnology.25.1209b"
+    },
+    {
+      "id": "T075",
+      "g": "CKX3",
+      "pt": "overexpression",
+      "ed": "dn",
+      "ng": [
+        "CKX3"
+      ],
+      "m": {
+        "CKX3": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1186/s43897-021-00017-6"
+    },
+    {
+      "id": "T076",
+      "g": "ABA",
+      "pt": "treatment",
+      "ed": "dn",
+      "ng": [
+        "ABA"
+      ],
+      "m": {},
+      "exo": {
+        "ABA": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1016/j.molp.2016.06.006"
+    },
+    {
+      "id": "T077",
+      "g": "ABF3",
+      "pt": "triple_knockout",
+      "ed": "up",
+      "ng": [
+        "ABF3"
+      ],
+      "m": {
+        "ABF3": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "cm",
+      "d": "10.1016/j.molp.2016.06.006"
+    },
+    {
+      "id": "T078",
+      "g": "SNRK2",
+      "pt": "triple_knockout",
+      "ed": "up",
+      "ng": [
+        "SNRK2"
+      ],
+      "m": {
+        "SNRK2": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "cm",
+      "d": "10.1016/j.molp.2016.06.006"
+    },
+    {
+      "id": "T079",
+      "g": "ABI1",
+      "pt": "gain_of_function",
+      "ed": "up",
+      "ng": [
+        "ABI1"
+      ],
+      "m": {
+        "ABI1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1016/j.molp.2016.06.006"
+    },
+    {
+      "id": "T080",
+      "g": "ABI5",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "ABI5"
+      ],
+      "m": {
+        "ABI5": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1016/j.molp.2016.06.006"
+    },
+    {
+      "id": "T081",
+      "g": "NCED3",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "NCED3"
+      ],
+      "m": {
+        "NCED3": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1073/pnas.1321568111"
+    },
+    {
+      "id": "T082",
+      "g": "AAO3",
+      "pt": "loss_of_function",
+      "ed": "up",
+      "ng": [
+        "AAO3"
+      ],
+      "m": {
+        "AAO3": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1105/tpc.114.133769"
+    },
+    {
+      "id": "T083",
+      "g": "Jasmonate",
+      "pt": "treatment",
+      "ed": "dn",
+      "ng": [
+        "Jasmonate"
+      ],
+      "m": {},
+      "exo": {
+        "Jasmonate": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/nph.13618"
+    },
+    {
+      "id": "T084",
+      "g": "MYC2",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "MYC2"
+      ],
+      "m": {
+        "MYC2": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/nph.13618"
+    },
+    {
+      "id": "T085",
+      "g": "MYC2",
+      "pt": "overexpression",
+      "ed": "dn",
+      "ng": [
+        "MYC2"
+      ],
+      "m": {
+        "MYC2": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/nph.13618"
+    },
+    {
+      "id": "T086",
+      "g": "COI1",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "COI1"
+      ],
+      "m": {
+        "COI1": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/nph.13618"
+    },
+    {
+      "id": "T087",
+      "g": "MYC2",
+      "pt": "knockdown",
+      "ed": "up",
+      "ng": [
+        "MYC2"
+      ],
+      "m": {
+        "MYC2": 0.5
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1111/nph.13618"
+    },
+    {
+      "id": "T088",
+      "g": "PHYB",
+      "pt": "knockout",
+      "ed": "dn",
+      "ng": [
+        "PHYB"
+      ],
+      "m": {
+        "PHYB": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/ncomms5636"
+    },
+    {
+      "id": "T089",
+      "g": "PIF4_PIF5",
+      "pt": "double_knockout",
+      "ed": "up",
+      "ng": [
+        "PIF4",
+        "PIF5"
+      ],
+      "m": {
+        "PIF4": 0.0,
+        "PIF5": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "cc",
+      "d": "10.1038/ncomms5636"
+    },
+    {
+      "id": "T090",
+      "g": "PIF4",
+      "pt": "overexpression",
+      "ed": "dn",
+      "ng": [
+        "PIF4"
+      ],
+      "m": {
+        "PIF4": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/ncomms5636"
+    },
+    {
+      "id": "T091",
+      "g": "PIF4",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "PIF4"
+      ],
+      "m": {
+        "PIF4": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1093/jxb/erab158"
+    },
+    {
+      "id": "T092",
+      "g": "PHYB",
+      "pt": "knockout",
+      "ed": "dn",
+      "ng": [
+        "PHYB"
+      ],
+      "m": {
+        "PHYB": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3390/ijms22083936"
+    },
+    {
+      "id": "T093",
+      "g": "Darkness",
+      "pt": "treatment",
+      "ed": "dn",
+      "ng": [
+        "Darkness"
+      ],
+      "m": {},
+      "exo": {
+        "Darkness": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.3390/ijms22083936"
+    },
+    {
+      "id": "T094",
+      "g": "High_Temperature",
+      "pt": "treatment",
+      "ed": "dn",
+      "ng": [
+        "High_Temperature"
+      ],
+      "m": {},
+      "exo": {
+        "High_Temperature": 1.0
+      },
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1093/jxb/erab158"
+    },
+    {
+      "id": "T095",
+      "g": "SNRK1",
+      "pt": "overexpression",
+      "ed": "up",
+      "ng": [
+        "SNRK1"
+      ],
+      "m": {
+        "SNRK1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/s41598-017-03506-1"
+    },
+    {
+      "id": "T096",
+      "g": "SNRK1",
+      "pt": "knockdown",
+      "ed": "dn",
+      "ng": [
+        "SNRK1"
+      ],
+      "m": {
+        "SNRK1": 0.5
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1038/s41598-017-03506-1"
+    },
+    {
+      "id": "T097",
+      "g": "HXK1",
+      "pt": "overexpression",
+      "ed": "dn",
+      "ng": [
+        "HXK1"
+      ],
+      "m": {
+        "HXK1": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1093/hr/uhae099"
+    },
+    {
+      "id": "T098",
+      "g": "ATG5",
+      "pt": "knockout",
+      "ed": "dn",
+      "ng": [
+        "ATG5"
+      ],
+      "m": {
+        "ATG5": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1093/aob/mcaf050"
+    },
+    {
+      "id": "T099",
+      "g": "ATG7",
+      "pt": "knockout",
+      "ed": "dn",
+      "ng": [
+        "ATG7"
+      ],
+      "m": {
+        "ATG7": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1093/aob/mcaf050"
+    },
+    {
+      "id": "T100",
+      "g": "SAG12",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "SAG12"
+      ],
+      "m": {
+        "SAG12": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1093/pcp/pcy125"
+    },
+    {
+      "id": "T101",
+      "g": "GS1",
+      "pt": "knockout",
+      "ed": "up",
+      "ng": [
+        "GS1"
+      ],
+      "m": {
+        "GS1": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1101/2020.09.03.281014"
+    },
+    {
+      "id": "T102",
+      "g": "DELLA",
+      "pt": "gain_of_function",
+      "ed": "up",
+      "ng": [
+        "DELLA"
+      ],
+      "m": {
+        "DELLA": 2.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1016/j.plantsci.2013.11.016"
+    },
+    {
+      "id": "T103",
+      "g": "ARF2",
+      "pt": "loss_of_function",
+      "ed": "up",
+      "ng": [
+        "ARF2"
+      ],
+      "m": {
+        "ARF2": 0.0
+      },
+      "exo": {},
+      "cb": "WT",
+      "rt": "em",
+      "d": "10.1093/jxb/erq010"
+    }
+  ]
+}

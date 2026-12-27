@@ -1,0 +1,108 @@
+{
+ "file": "Agent/shared/PIPELINE_REFERENCE.md",
+ "rules": {
+  "Agent/shared/PIPELINE_REFERENCE.md#001": {
+   "fate": "removed",
+   "reason": "history and token-cost narration ('why this file exists') deleted"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#002": {
+   "fate": "removed",
+   "reason": "not a rule: QA-split roadmap description deleted as dead content; the split is CLAUDE.md rule 2"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#003": {
+   "fate": "removed",
+   "reason": "dead content: unenforced QA-split roadmap requirement for agent files; step files follow the Plan 2 contract"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#004": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "and must exit 0: (1) every node reaches the phenotype"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#005": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "The check is not a `settings.json` hook"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#006": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "Every output file must conform to the Pydantic schemas in `Agent/shared/schemas/`"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#007": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "`[\"PHYB\"]` — always a list"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#008": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "`{\"PHYB\": 0.0}` — always a dict"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#009": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "A node with 5 activators is harder to move than one with 1 activator"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#010": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "can oscillate (damping = 0.7 stabilises them)"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#011": {
+   "fate": "removed",
+   "reason": "Plan 3 spec §4.6 (D5): Trap 1 reworded without the hormone↔transporter framing — break a positive mutual-activation loop by making one node a near-source node, regulated but not fed back"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#012": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "only positive loops run away"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#013": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "uses gene modifier 0.997 (not 0.0 and not 0.667)"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#014": {
+   "fate": "removed",
+   "reason": "Plan 3 spec §4.6 (D5): Trap 3 rewritten as 'Rescue of a perception mutant' (predicted as rescued unless every downstream effect flows through the receptor); remaining misfits are framework limitations; mitigation in PIPELINE_REFERENCE → Ligand gating"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#015": {
+   "fate": "removed",
+   "reason": "Plan 3 spec §4.6 (D5): replaced by PIPELINE_REFERENCE → Ligand gating — by default the ligand's only outgoing edge goes to its receptor, sensor or transporter, and a curated direct ligand → target edge is allowed next to the gate (rule 3)"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#016": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "Every node must reach the phenotype (structure check 1)."
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#017": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "Nodes with no activators and no inhibitors must have `is_source: true`"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#018": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "Write GENE names in ALL_CAPS: `PHYB`, not `phyB`."
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#019": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "above 50%, BUILDER pulls in curated upstream regulators or records the missing ones as residual gaps; above 60% is rejected"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#020": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "below 0 below-chance, < 0.20 slight, < 0.40 fair, < 0.60 moderate, < 0.80 substantial, otherwise almost perfect"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#021": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "when the stratum has fewer than 5 tests"
+  },
+  "Agent/shared/PIPELINE_REFERENCE.md#022": {
+   "fate": "removed",
+   "reason": "Plan 3 spec §5.5: the held-out justification replaced by a plain statement that the scores are fit to the curated tests (PIPELINE_REFERENCE → Fit metrics)"
+  }
+ }
+}

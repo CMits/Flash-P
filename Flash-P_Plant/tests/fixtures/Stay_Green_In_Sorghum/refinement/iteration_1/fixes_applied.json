@@ -1,0 +1,61 @@
+{
+  "iteration": 1,
+  "date": "2026-08-12",
+  "fixes": [
+    {
+      "iteration": 1,
+      "action": "perturbation_encoding",
+      "description": "Corrected expected_direction (T101.ed) from 'decreased' (dn) to 'increased' (up) Stay_Green for GS1 knockout; also replaced the DOI with a primary-data source that directly supports GS1-knockout senescence phenotype and corrected species from Oryza sativa to Triticum aestivum (the DOI's actual organism)",
+      "reason": "T101 failed across all 3 methods with ratio=1.13 (model predicted 'increased', dataset expected 'decreased'). Diagnostic Step D (encoding check) found the original DOI (10.1093/jxb/erw365, a general review) does not state a directional senescence phenotype for GS1 knockout, and the encoded 'decreased' direction contradicts the primary literature on cytosolic GS1 loss-of-function.",
+      "biological_justification": "Cytosolic glutamine synthetase (GS1) is required to re-assimilate ammonium released during nitrogen remobilization/protein turnover in senescing leaves. CRISPR knockout of wheat TaGS1.1 'delayed N loss and senescence of flag leaves' (bioRxiv 10.1101/2020.09.03.281014), i.e. GS1 loss-of-function DELAYS senescence -> increased Stay_Green, matching the network's own prediction via the GS1->Nitrogen_Remobilization->Leaf_Senescence(+) path.",
+      "source": "",
+      "target": "",
+      "sign": null,
+      "modifier_type": "expected_direction",
+      "value": null,
+      "doi_new": "10.1101/2020.09.03.281014",
+      "doi_old": "10.1093/jxb/erw365"
+    },
+    {
+      "iteration": 1,
+      "action": "perturbation_encoding",
+      "description": "Corrected expected_direction for T102 (DELLA gain_of_function) from 'decreased' to 'increased' Stay_Green",
+      "reason": "T102 failed across all 3 methods with ratio=1.07 (model predicted 'increased', dataset expected 'decreased'). The test's own cited DOI states the opposite of the encoded direction (Diagnostic Step D).",
+      "biological_justification": "Chen et al. 2014 (Plant Science) report that leaf senescence occurred EARLIER when DELLA repression was removed (Q-DELLA/ga1-3), and was RETARDED when DELLA proteins over-accumulated (ga1-3 alone); SAG12/SAG29 were correspondingly down-regulated when DELLA accumulated. DELLA gain-of-function therefore suppresses senescence -> increased Stay_Green, matching the network's DELLA -| WRKY6 -> Leaf_Senescence(+) -| Stay_Green path.",
+      "source": "",
+      "target": "",
+      "sign": null,
+      "modifier_type": "expected_direction",
+      "value": null,
+      "doi_new": "10.1016/j.plantsci.2013.11.016",
+      "doi_old": "10.1016/j.plantsci.2013.11.016"
+    },
+    {
+      "iteration": 1,
+      "action": "perturbation_encoding",
+      "description": "Corrected expected_direction for T103 (ARF2 loss_of_function) from 'decreased' to 'increased' Stay_Green",
+      "reason": "T103 failed across all 3 methods with the largest ratio in the failure set (1.57; model predicted 'increased', dataset expected 'decreased'). The test's own cited DOI states the opposite of the encoded direction (Diagnostic Step D).",
+      "biological_justification": "Lim et al. 2010 (J Exp Bot, DOI 10.1093/jxb/erq010) identify ARF2 as the gene underlying the ore14 'oresara' (long-lived) mutant: the ore14/arf2 loss-of-function alleles caused 'a highly significant delay in all senescence parameters examined'. ARF2 loss-of-function therefore delays senescence -> increased Stay_Green, matching the network's Auxin -| ARF2 -> Leaf_Senescence(+) path (already correctly signed and already used by the model, which predicted 'increased').",
+      "source": "",
+      "target": "",
+      "sign": null,
+      "modifier_type": "expected_direction",
+      "value": null,
+      "doi_new": "10.1093/jxb/erq010",
+      "doi_old": "10.1093/jxb/erq010"
+    }
+  ],
+  "considered_not_applied": [
+    {
+      "candidate": "Add DELLA->Leaf_Senescence(-1) direct edge (curated_edges.json E175, DOI 10.1016/j.plantsci.2013.11.016) to network.json/algebraic_equations.json",
+      "reason_not_applied": "Edge is documented and DOI-verified in curated_edges.json/evidence.json but was never wired into the built network (BUILDER-stage omission). Once T102's expected_direction was corrected, the existing indirect path (DELLA -| WRKY6 -> Leaf_Senescence(+)) already produces the correct direction for all 3 validators. Adding a second, currently-unused, redundant edge would not change any test outcome and risks perturbing the geometric-mean weighting of Leaf_Senescence for other passing tests, so it was left out per the conservative mandate (Section 1.3)."
+    }
+  ],
+  "results": {
+    "algebraic_accuracy": 81.4,
+    "ode_accuracy": 95.9,
+    "rwr_accuracy": 100.0,
+    "kept": true,
+    "reason": "Best-method (RWR) improved from 96.9% (94/97, kappa=0.933) to 100.0% (97/97, kappa=1.0), +3.1pp. Algebraic improved 78.4%->81.4% (+3.0pp) and ODE improved 92.8%->95.9% (+3.1pp). All three methods improved simultaneously with zero new failures introduced (failure-set diff: T101,T102,T103 removed, nothing added). Well above the +0.5% keep threshold."
+  }
+}

@@ -1,0 +1,75 @@
+{
+ "file": "Agent/EXPORT_AGENT.md",
+ "rules": {
+  "Agent/EXPORT_AGENT.md#001": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "Modify the network, equations, or perturbation encoding"
+  },
+  "Agent/EXPORT_AGENT.md#002": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "(read-only for those directories; the only files there that change are the export products"
+  },
+  "Agent/EXPORT_AGENT.md#003": {
+   "fate": "removed",
+   "reason": "dead content: cross-network merge step and its exporters were removed (spec §3)"
+  },
+  "Agent/EXPORT_AGENT.md#004": {
+   "fate": "removed",
+   "reason": "not a rule (table header row)"
+  },
+  "Agent/EXPORT_AGENT.md#005": {
+   "fate": "removed",
+   "reason": "Plan 3 final review: validation/ is read-only after Step 4; export reads every method_comparison shape"
+  },
+  "Agent/EXPORT_AGENT.md#006": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "simpler test-level CSV, directions only"
+  },
+  "Agent/EXPORT_AGENT.md#007": {
+   "fate": "removed",
+   "reason": "Plan 3 addendum P2: the export scripts build from the best model through best_model.py, so nothing is copied into network/ (the network/ read-only rule stays, #002)"
+  },
+  "Agent/EXPORT_AGENT.md#008": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "it never fails the export"
+  },
+  "Agent/EXPORT_AGENT.md#009": {
+   "fate": "removed",
+   "reason": "Studio build removed from EXPORT: /run-flashp builds it once in Step 7 (spec §3, contract §5.12)"
+  },
+  "Agent/EXPORT_AGENT.md#010": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "they must agree"
+  },
+  "Agent/EXPORT_AGENT.md#011": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "never the pre-refinement network"
+  },
+  "Agent/EXPORT_AGENT.md#012": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "literature-built Arabidopsis thaliana shoot-branching network"
+  },
+  "Agent/EXPORT_AGENT.md#013": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "Never** edit the output CSVs by hand"
+  },
+  "Agent/EXPORT_AGENT.md#014": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "fix shape upstream, re-run — do not edit CSVs by hand"
+  },
+  "Agent/EXPORT_AGENT.md#015": {
+   "fate": "kept",
+   "where": "Agent/EXPORT_AGENT.md",
+   "snippet": "re-invoke BUILDER + JUDGE rather than re-run EXPORT"
+  }
+ }
+}

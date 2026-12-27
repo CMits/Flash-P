@@ -1,0 +1,11 @@
+#tax_id	GeneID	Symbol	LocusTag	Synonyms	dbXrefs	chromosome	map_location	description	type_of_gene	Symbol_from_nomenclature_authority	Full_name_from_nomenclature_authority	Nomenclature_status	Other_designations	Modification_date	Feature_type
+3694	7465014	LOC7465014	POPTR_001G307200v4	-	-	1	-	probable cinnamyl alcohol dehydrogenase 9	protein-coding	-	-	-	probable cinnamyl alcohol dehydrogenase 9	20231123	-
+3694	7490064	LOC7490064	POPTR_009G095800v4	CAD|CAD2-1	-	9	-	probable cinnamyl alcohol dehydrogenase	protein-coding	-	-	-	probable cinnamyl alcohol dehydrogenase|cinnamyl alcohol dehydrogenase	20260616	-
+3694	7493223	LOC7493223	POPTR_003G181400v4	CCR	-	3	-	cinnamoyl-CoA reductase 1	protein-coding	-	-	-	cinnamoyl-CoA reductase 1|cinnamoyl CoA reductase	20260616	-
+3694	18100511	LOC18100511	POPTR_006G169700v4	4CL1	-	6	-	4-coumarate--CoA ligase CCL1	protein-coding	-	-	-	4-coumarate--CoA ligase CCL1|4-coumarate CoA ligase	20260210	-
+3702	824678	TT5	AT3G55120	A11|AtCHI|CFI|CHALCONE FLAVANONE ISOMERASE|CHI|TRANSPARENT TESTA 5|chalcone isomerase	Araport:AT3G55120|TAIR:AT3G55120	3	-	Chalcone-flavanone isomerase family protein	protein-coding	TT5	Chalcone-flavanone isomerase family protein	O	Chalcone-flavanone isomerase family protein	20260706	-
+3694	99000001	LOC99000001	SYNTHETIC_1	CAD	-	1	-	mannitol dehydrogenase	protein-coding	-	-	-	-	20261118	-
+3711	99000002	XYZ9	SYNTHETIC_2	-	-	1	-	synthetic Brassica rapa gene	protein-coding	-	-	-	-	20261118	-
+3694	99000003	LOC99000003	SYNTHETIC_3	4CL1	-	1	-	synthetic gene without a KEGG entry	protein-coding	-	-	-	-	20261118	-
+3694	7464737	LOC7464737	POPTR_013G157900v4	C4H2	-	13	-	trans-cinnamate 4-monooxygenase	protein-coding	-	-	-	trans-cinnamate 4-monooxygenase|cinnamate 4-hydroxylase|trans-cinnamate 4-hydroxylase	20260616	-
+3694	7498118	LOC7498118	POPTR_019G130700v4	C4H1	-	19	-	trans-cinnamate 4-monooxygenase	protein-coding	-	-	-	trans-cinnamate 4-monooxygenase|cinnamate 4-hydroxylase|trans-cinnamate 4-hydroxylase	20260616	-

@@ -1,0 +1,67 @@
+{
+ "Bud_Outgrowth_In_Pea": {
+  "check_9": {
+   "blocking": true,
+   "opposite_sign": [],
+   "passed": false,
+   "redundant": [
+    {
+     "edge_id": "N016",
+     "route": [
+      "PSSMXL7",
+      "PSPIN1",
+      "Auxin_Canalization",
+      "Bud_Outgrowth"
+     ],
+     "sign": 1,
+     "source": "PSSMXL7"
+    },
+    {
+     "edge_id": "N054",
+     "route": [
+      "PSBRC1",
+      "PSNCED",
+      "ABA",
+      "Bud_Cell_Cycle_Activation",
+      "Bud_Outgrowth"
+     ],
+     "sign": -1,
+     "source": "PSBRC1"
+    },
+    {
+     "edge_id": "N065",
+     "route": [
+      "Gibberellin",
+      "Strigolactone",
+      "RMS3",
+      "PSSMXL7",
+      "Bud_Outgrowth"
+     ],
+     "sign": 1,
+     "source": "Gibberellin"
+    }
+   ]
+  },
+  "render": "[9/9] Direct phenotype edges (a molecular node that also reaches the phenotype through other nodes with the same sign)\n  FAIL - 3 direct edge(s) to remove (the node keeps its route)\n    - PSSMXL7 -> phenotype (+), also via PSSMXL7 -> PSPIN1 -> Auxin_Canalization -> Bud_Outgrowth\n    - PSBRC1 -> phenotype (-), also via PSBRC1 -> PSNCED -> ABA -> Bud_Cell_Cycle_Activation -> Bud_Outgrowth\n    - Gibberellin -> phenotype (+), also via Gibberellin -> Strigolactone -> RMS3 -> PSSMXL7 -> Bud_Outgrowth\n  -> remove each listed direct edge from network.json and regenerate the equations (BUILDER_AGENT.md, check 9)"
+ },
+ "Stay_Green_In_Sorghum": {
+  "check_9": {
+   "blocking": true,
+   "opposite_sign": [],
+   "passed": false,
+   "redundant": [
+    {
+     "edge_id": "E165",
+     "route": [
+      "Chlorophyll",
+      "Photosynthesis",
+      "Stay_Green"
+     ],
+     "sign": 1,
+     "source": "Chlorophyll"
+    }
+   ]
+  },
+  "render": "[9/9] Direct phenotype edges (a molecular node that also reaches the phenotype through other nodes with the same sign)\n  FAIL - 1 direct edge(s) to remove (the node keeps its route)\n    - Chlorophyll -> phenotype (+), also via Chlorophyll -> Photosynthesis -> Stay_Green\n  -> remove each listed direct edge from network.json and regenerate the equations (BUILDER_AGENT.md, check 9)"
+ }
+}

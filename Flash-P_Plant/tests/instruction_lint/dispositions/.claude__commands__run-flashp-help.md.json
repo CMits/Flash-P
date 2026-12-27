@@ -1,0 +1,25 @@
+{
+ "file": ".claude/commands/run-flashp-help.md",
+ "rules": {
+  ".claude/commands/run-flashp-help.md#001": {
+   "fate": "kept",
+   "where": ".claude/commands/run-flashp-help.md",
+   "snippet": "Do NOT run any pipeline \u2014 this command only prints help"
+  },
+  ".claude/commands/run-flashp-help.md#002": {
+   "fate": "kept",
+   "where": ".claude/commands/run-flashp-help.md",
+   "snippet": "read only the YAML frontmatter"
+  },
+  ".claude/commands/run-flashp-help.md#003": {
+   "fate": "kept",
+   "where": ".claude/commands/run-flashp-help.md",
+   "snippet": "Do not read the rest of the file"
+  },
+  ".claude/commands/run-flashp-help.md#004": {
+   "fate": "kept",
+   "where": ".claude/commands/run-flashp-help.md",
+   "snippet": "Only include commands that actually exist here"
+  }
+ }
+}

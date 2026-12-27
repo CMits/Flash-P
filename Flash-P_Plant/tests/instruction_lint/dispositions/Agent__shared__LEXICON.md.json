@@ -1,0 +1,15 @@
+{
+ "file": "Agent/shared/LEXICON.md",
+ "rules": {
+  "Agent/shared/LEXICON.md#001": {
+   "fate": "kept",
+   "where": "Agent/shared/LEXICON.md",
+   "snippet": "written by Step 1.6 **only** when the claim is ungrounded (`\"q\"`)"
+  },
+  "Agent/shared/LEXICON.md#002": {
+   "fate": "kept",
+   "where": "Agent/shared/LEXICON.md",
+   "snippet": "not in the data files, which keep the `doi` only"
+  }
+ }
+}

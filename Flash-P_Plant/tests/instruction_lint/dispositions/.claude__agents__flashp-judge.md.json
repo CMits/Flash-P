@@ -1,0 +1,30 @@
+{
+ "file": ".claude/agents/flashp-judge.md",
+ "rules": {
+  ".claude/agents/flashp-judge.md#001": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "Write only the job's assigned ledger(s)"
+  },
+  ".claude/agents/flashp-judge.md#002": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "You never see the tests: do not run `builder_tests.py`"
+  },
+  ".claude/agents/flashp-judge.md#003": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "Write only the job's assigned ledger(s)"
+  },
+  ".claude/agents/flashp-judge.md#004": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "Every `add_edge` / `add_node` suggestion names one or more `eid`s from `curated_edges.json` in `edge_ids`."
+  },
+  ".claude/agents/flashp-judge.md#005": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "return the verdict and one-line gist of each suggestion"
+  }
+ }
+}

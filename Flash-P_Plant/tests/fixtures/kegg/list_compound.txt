@@ -1,0 +1,6 @@
+C00001	H2O; Water
+C00002	ATP; Adenosine 5'-triphosphate
+C00003	NAD+; NAD; Nicotinamide adenine dinucleotide; DPN; Diphosphopyridine nucleotide; Nadide; beta-NAD+
+C00509	Naringenin; 4',5,7-Trihydroxyflavanone; (2S)-Naringenin; (-)-(2S)-Naringenin
+C00974	Dihydrokaempferol; Aromadendrin; (+)-Dihydrokaempferol; (+)-Aromadendrin
+C03648	cis-3,4-Leucopelargonidin

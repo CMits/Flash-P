@@ -1,0 +1,123 @@
+{
+ "file": "Agent/PERTURBATION_AGENT.md",
+ "rules": {
+  "Agent/PERTURBATION_AGENT.md#001": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "The native helper reconstructs immutable source fields and checks the full ledger."
+  },
+  "Agent/PERTURBATION_AGENT.md#002": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "`m` and `exo` are flat dictionaries"
+  },
+  "Agent/PERTURBATION_AGENT.md#003": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "Never invent, re-find or improve a DOI"
+  },
+  "Agent/PERTURBATION_AGENT.md#004": {
+   "fate": "removed",
+   "reason": "contradiction resolved: test counts come only from Step 1's modality-scaled table; PERTURBATION adds no tests"
+  },
+  "Agent/PERTURBATION_AGENT.md#005": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "Step 3 never searches for evidence, modifies the network, adds a test or runs a validator."
+  },
+  "Agent/PERTURBATION_AGENT.md#006": {
+   "fate": "removed",
+   "reason": "not a rule (table header)"
+  },
+  "Agent/PERTURBATION_AGENT.md#007": {
+   "fate": "removed",
+   "reason": "not a rule (table cell); extraction phases deleted"
+  },
+  "Agent/PERTURBATION_AGENT.md#008": {
+   "fate": "removed",
+   "reason": "not a rule (table cell); extraction phases deleted"
+  },
+  "Agent/PERTURBATION_AGENT.md#009": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "Step 3 never searches for evidence, modifies the network, adds a test or runs a validator."
+  },
+  "Agent/PERTURBATION_AGENT.md#010": {
+   "fate": "removed",
+   "reason": "dead content: extraction escape hatch deleted; tests come only from Steps 1 and 1.5 (survey Table 1.1)"
+  },
+  "Agent/PERTURBATION_AGENT.md#011": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "KO = 0.0, KD = 0.5, WT = 1.0, OE = 2.0"
+  },
+  "Agent/PERTURBATION_AGENT.md#012": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "KO = 0.0, KD = 0.5, WT = 1.0, OE = 2.0"
+  },
+  "Agent/PERTURBATION_AGENT.md#013": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "gene modifier 0.1 on the target node in `m`, never an `exo` of 0 on a process node"
+  },
+  "Agent/PERTURBATION_AGENT.md#014": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "uses gene modifier **0.997** (not 0.0 and not 0.667)"
+  },
+  "Agent/PERTURBATION_AGENT.md#015": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "NPA (auxin efflux) | inhibitor | `m: {\"PIN1\": 0.1}`"
+  },
+  "Agent/PERTURBATION_AGENT.md#016": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "validate_schema.py <NET>/data/reconciled_perturbation_dataset.json"
+  },
+  "Agent/PERTURBATION_AGENT.md#017": {
+   "fate": "removed",
+   "reason": "not a rule (legacy strict-rules heading); surviving rules are under Record rules"
+  },
+  "Agent/PERTURBATION_AGENT.md#018": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "preserve each original test identifier and source."
+  },
+  "Agent/PERTURBATION_AGENT.md#019": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "lists the actual model nodes perturbed in the experimental arm as a list of strings."
+  },
+  "Agent/PERTURBATION_AGENT.md#020": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "never a scalar or null; use `{}` for an empty mapping."
+  },
+  "Agent/PERTURBATION_AGENT.md#021": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "`m` and `exo` are flat dictionaries"
+  },
+  "Agent/PERTURBATION_AGENT.md#022": {
+   "fate": "removed",
+   "reason": "dead content: perturbations[] array dropped from the slim shape (duplicate of m/exo)"
+  },
+  "Agent/PERTURBATION_AGENT.md#023": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "Keep the phenotype identifier identical to the PHENOTYPE node in `network.json`."
+  },
+  "Agent/PERTURBATION_AGENT.md#024": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "The native merge writes the required schema fields and preserves each original ID and DOI."
+  },
+  "Agent/PERTURBATION_AGENT.md#025": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "all members KO 0.0 with one model entry."
+  }
+ }
+}

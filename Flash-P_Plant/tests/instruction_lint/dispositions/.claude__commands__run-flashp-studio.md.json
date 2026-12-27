@@ -1,0 +1,46 @@
+{
+ "file": ".claude/commands/run-flashp-studio.md",
+ "rules": {
+  ".claude/commands/run-flashp-studio.md#001": {
+   "fate": "kept",
+   "where": ".claude/commands/run-flashp-studio.md",
+   "snippet": "Pipe script output through tail, read only what you need to report"
+  },
+  ".claude/commands/run-flashp-studio.md#002": {
+   "fate": "removed",
+   "reason": "not a rule: describes the Studio's propagation view (the script owns it)"
+  },
+  ".claude/commands/run-flashp-studio.md#003": {
+   "fate": "removed",
+   "reason": "not a rule: describes the Studio's propagation view (the script owns it)"
+  },
+  ".claude/commands/run-flashp-studio.md#004": {
+   "fate": "removed",
+   "reason": "not a rule: describes the Studio's propagation view (the script owns it)"
+  },
+  ".claude/commands/run-flashp-studio.md#005": {
+   "fate": "removed",
+   "reason": "not a rule: describes the Studio's colour scale (the script owns it)"
+  },
+  ".claude/commands/run-flashp-studio.md#006": {
+   "fate": "kept",
+   "where": ".claude/commands/run-flashp-studio.md",
+   "snippet": "Add --no-open if the user only"
+  },
+  ".claude/commands/run-flashp-studio.md#007": {
+   "fate": "kept",
+   "where": ".claude/commands/run-flashp-studio.md",
+   "snippet": "the script only writes Flash-P_Studio.html at the"
+  },
+  ".claude/commands/run-flashp-studio.md#008": {
+   "fate": "kept",
+   "where": ".claude/commands/run-flashp-studio.md",
+   "snippet": "it never modifies network/, data/, equations, or any pipeline files"
+  },
+  ".claude/commands/run-flashp-studio.md#009": {
+   "fate": "kept",
+   "where": ".claude/commands/run-flashp-studio.md",
+   "snippet": "Do not invent or modify node styles or solver parameters"
+  }
+ }
+}

@@ -1,0 +1,2858 @@
+[
+ {
+  "id": "CLAUDE.md#001",
+  "file": "CLAUDE.md",
+  "line": 8,
+  "text": "> read it only when a step needs it. Per-step detail lives in each `Agent/*_AGENT.md`. The full"
+ },
+ {
+  "id": "CLAUDE.md#002",
+  "file": "CLAUDE.md",
+  "line": 22,
+  "text": "Token-lean build: all data files use **short keys + short enum values** and keep **`doi` as the only"
+ },
+ {
+  "id": "CLAUDE.md#003",
+  "file": "CLAUDE.md",
+  "line": 35,
+  "text": "- `reconciled` holds ONLY in-network (testable) tests; the full set stays in `perturbation_dataset.json`."
+ },
+ {
+  "id": "CLAUDE.md#004",
+  "file": "CLAUDE.md",
+  "line": 51,
+  "text": "never hand-edited): per claim the verbatim supporting sentence, where it sits (`abstract` or"
+ },
+ {
+  "id": "CLAUDE.md#005",
+  "file": "CLAUDE.md",
+  "line": 53,
+  "text": "the cited paper (`quote_check`: `found` / `absent` / `unverifiable` — information only) and the"
+ },
+ {
+  "id": "CLAUDE.md#006",
+  "file": "CLAUDE.md",
+  "line": 61,
+  "text": "Each step MUST complete and produce its output files BEFORE the next step starts. Do NOT combine steps."
+ },
+ {
+  "id": "CLAUDE.md#007",
+  "file": "CLAUDE.md",
+  "line": 79,
+  "text": "| 1.5 | LITERATURE REVIEW JUDGE | `Agent/LITERATURE_REVIEW_JUDGE_AGENT.md` | `data/curated_edges.json`, `data/perturbation_dataset.json` | updated in-place (append-only) + `data/literature_judge_report.json` |"
+ },
+ {
+  "id": "CLAUDE.md#008",
+  "file": "CLAUDE.md",
+  "line": 80,
+  "text": "| 1.6 | EVIDENCE VERIFICATION (**script, no agent**) | — run `python Agent/shared/verify_evidence.py <NET> --apply` | `data/curated_edges.json`, `data/perturbation_dataset.json` | `data/evidence.json`, `data/fulltext/*.txt`; `v: q` flags written back in place (cited DOIs never replaced) |"
+ },
+ {
+  "id": "CLAUDE.md#009",
+  "file": "CLAUDE.md",
+  "line": 82,
+  "text": "| 2.5 | JUDGE | `Agent/JUDGE_AGENT.md` | `network/*.json`, `data/curated_edges.json` (NEVER perturbations/validation) | `network/judge_review_iteration_1.json` (slim). **ONE pass — BUILDER applies once, no loop.** |"
+ },
+ {
+  "id": "CLAUDE.md#010",
+  "file": "CLAUDE.md",
+  "line": 90,
+  "text": "1.5. LITERATURE REVIEW JUDGE: Audit Step 1 against a canonical biology checklist. Close gaps with **WebSearch only, single pass**; append in place (append-only). Do NOT read perturbation outcomes or `validation/`/`refinement/`. Runs ONCE."
+ },
+ {
+  "id": "CLAUDE.md#011",
+  "file": "CLAUDE.md",
+  "line": 91,
+  "text": "1.6. EVIDENCE VERIFICATION: **Mandatory. Run the script, never skip it.** Free (HTTP only, zero tokens). Resolves each DOI against Europe PMC, PubMed and OpenAlex and requires a sentence naming both of the claim's entities; where the cited paper has none it records a substitute paper in `evidence.json` (the cited DOI stays on the edge/test), and flags what it can't ground. A DOI copied from a search snippet is a guess until this runs. Runs ~130 claims in about 90 s (8 concurrent workers by default; `--workers 1` for the old serial behaviour). Exit code 1 = some claims quarantined — report the counts, don't treat it as a crash."
+ },
+ {
+  "id": "CLAUDE.md#012",
+  "file": "CLAUDE.md",
+  "line": 92,
+  "text": "2. BUILDER: Use ONLY edges from `curated_edges.json` (merged Step 1 + 1.5). Do NOT read perturbation results. Generate BOTH algebraic AND ODE equations. Apply the JUDGE's `suggestions[]` once (no loop)."
+ },
+ {
+  "id": "CLAUDE.md#013",
+  "file": "CLAUDE.md",
+  "line": 93,
+  "text": "2.5. JUDGE: Biological quality review. Do NOT read perturbations/validation. Suggests only; BUILDER applies. ONE pass. WRITE only slim `{verdict, suggestions[]}`."
+ },
+ {
+  "id": "CLAUDE.md#014",
+  "file": "CLAUDE.md",
+  "line": 94,
+  "text": "3. PERTURBATION: Map tests to network nodes. Do NOT change the network."
+ },
+ {
+  "id": "CLAUDE.md#015",
+  "file": "CLAUDE.md",
+  "line": 95,
+  "text": "4. VALIDATOR: Read-only. Run Python scripts only. No changes to network or perturbations."
+ },
+ {
+  "id": "CLAUDE.md#016",
+  "file": "CLAUDE.md",
+  "line": 99,
+  "text": "**CRITICAL: LITERATURE REVIEW JUDGE, BUILDER, and JUDGE must NOT see perturbation test results.** The"
+ },
+ {
+  "id": "CLAUDE.md#017",
+  "file": "CLAUDE.md",
+  "line": 101,
+  "text": "literature only. Perturbation-driven changes belong in REFINEMENT (Step 5)."
+ },
+ {
+  "id": "CLAUDE.md#018",
+  "file": "CLAUDE.md",
+  "line": 111,
+  "text": "1. **Evidence standard**: every edge and test needs a DOI (`d`) that **Step 1.6 has verified against the paper itself** — the DOI resolves, and a sentence in that paper names both of the claim's entities. A DOI that merely resolves is not evidence: a wrong one usually resolves too. Anything that can't be grounded is marked `quarantine` in `data/evidence.json` **and flagged `\"v\": \"q\"` on the edge/test itself**, so the BUILDER sees it — never silently kept, never silently dropped. Ungroundable claims stay in `curated_edges.json` (most are process links the cascade needs); the BUILDER decides per edge whether the model uses them (`BUILDER_AGENT.md` §Pre-Edge-Addition Checklist). No fabricated references. The data files keep the DOI and that flag only; the quote, abstract and full text live in `data/evidence.json`."
+ },
+ {
+  "id": "CLAUDE.md#019",
+  "file": "CLAUDE.md",
+  "line": 113,
+  "text": "3. **Validation scripts only**: use the Python validators. Never compute results yourself."
+ },
+ {
+  "id": "CLAUDE.md#020",
+  "file": "CLAUDE.md",
+  "line": 115,
+  "text": "5. **Provenance carry-through**: the `doi` (`d`) only, in all output files."
+ },
+ {
+  "id": "CLAUDE.md#021",
+  "file": "CLAUDE.md",
+  "line": 116,
+  "text": "6. **No overwrite**: each refinement iteration saved to `iteration_N/`. Never overwritten."
+ },
+ {
+  "id": "CLAUDE.md#022",
+  "file": "CLAUDE.md",
+  "line": 117,
+  "text": "7. **Python only for validation**: only the 3 validators + export scripts use Python. Everything else is reasoning."
+ },
+ {
+  "id": "CLAUDE.md#023",
+  "file": "CLAUDE.md",
+  "line": 118,
+  "text": "8. **No disconnected nodes**: every node MUST have ≥1 edge."
+ },
+ {
+  "id": "CLAUDE.md#024",
+  "file": "CLAUDE.md",
+  "line": 119,
+  "text": "9. **Comprehensive testing**: include ALL known consensus perturbations (100+ for well-studied phenotypes). Never cherry-pick."
+ },
+ {
+  "id": "CLAUDE.md#025",
+  "file": "CLAUDE.md",
+  "line": 122,
+  "text": "12. **No floating / knowledge-graph nodes**: every node in `network.json` must reach the PHENOTYPE via a directed edge path. Verified by `check_network_structure.py` (check 1). If biology exists but isn't on the cascade, document it in `curated_edges.json` only."
+ },
+ {
+  "id": "CLAUDE.md#026",
+  "file": "CLAUDE.md",
+  "line": 133,
+  "text": "ALL output files MUST conform to Pydantic schemas in `Agent/shared/schemas/`. A **non-blocking** schema"
+ },
+ {
+  "id": "CLAUDE.md#027",
+  "file": "CLAUDE.md",
+  "line": 135,
+  "text": "fixed immediately but never silently corrupts a file. Validate manually:"
+ },
+ {
+  "id": "CLAUDE.md#028",
+  "file": "CLAUDE.md",
+  "line": 145,
+  "text": "**Never hand-type `flash_p_version`.** It is git-tag-derived, not a fixed literal — before writing"
+ },
+ {
+  "id": "CLAUDE.md#029",
+  "file": "CLAUDE.md",
+  "line": 157,
+  "text": "| WebSearch can't confirm an edge/test or find a DOI | Flag as `literature_gap`; do not WebFetch |"
+ },
+ {
+  "id": "CLAUDE.md#030",
+  "file": "CLAUDE.md",
+  "line": 158,
+  "text": "| Validator accuracy < 50% | Likely a network structure issue. Review cascade paths. |"
+ },
+ {
+  "id": "CLAUDE.md#031",
+  "file": "CLAUDE.md",
+  "line": 171,
+  "text": "`Agent/*_AGENT.md`, scripts, web-search results) stay in *its* context and only a slim summary returns"
+ },
+ {
+  "id": "CLAUDE.md#032",
+  "file": "CLAUDE.md",
+  "line": 172,
+  "text": "to the main thread, so the main conversation never balloons. Invoke them in order:"
+ },
+ {
+  "id": "CLAUDE.md#033",
+  "file": "CLAUDE.md",
+  "line": 190,
+  "text": "so the main-thread Step 1 (literature review) and all orchestration run on Sonnet. Only **BUILDER escalates"
+ },
+ {
+  "id": "CLAUDE.md#034",
+  "file": "CLAUDE.md",
+  "line": 200,
+  "text": "locate a symbol over reading a whole file; use Read `offset`/`limit` for large files; don't re-read a"
+ },
+ {
+  "id": "CLAUDE.md#035",
+  "file": "CLAUDE.md",
+  "line": 202,
+  "text": "only the summary JSON fields, never the full dumps."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#001",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 3,
+  "text": "> **LIGHT OUTPUT (read first).** Emit slim short-key shapes; `doi` (`d`) is the only paper field."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#002",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 19,
+  "text": "2. **EVERY EDGE MUST HAVE A DOI.** Evidence is not optional. No fabricated citations, no \"common knowledge\" edges without a paper."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#003",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 20,
+  "text": "3. **EQUATIONS ARE FIXED FORMULAS.** Geometric-mean activation, bounded-inverse inhibition. Same structure for every node type. Do not invent new formula shapes."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#004",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 21,
+  "text": "4. **DO NOT READ PERTURBATION RESULTS.** The network is built from biology; validation is a separate step. Reading test outcomes biases the build."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#005",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 23,
+  "text": "## 1.2 QA Split — What Scripts Check, What Only You Can Do"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#006",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 25,
+  "text": "Two layers of quality assurance operate on your output. You must understand the split."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#007",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 32,
+  "text": "2. **DOI on every edge.** (Report only; you must re-curate.)"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#008",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 33,
+  "text": "3. **Node naming matches type** — see §\"Node Naming Conventions\". (Report only; renaming needs re-evaluation.)"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#009",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 35,
+  "text": "5. **Exactly one PHENOTYPE-typed node** matching `metadata.phenotype_node`. (Report only.)"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#010",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 72,
+  "text": "One sharp bad example, because positive motifs teach what to do but don't catch the failure modes."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#011",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 91,
+  "text": "2. If DELLA's effect on branching is actually not supported in your system, **remove both GA and DELLA** from the network. Keep the `GA → DELLA` edge only in `curated_edges.json` as documented biology."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#012",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 109,
+  "text": "**HARD RULE: Do NOT read `perturbation_dataset.json` or any validation results during network building. Build from biology first. Validation comes later.**"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#013",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 137,
+  "text": "All output files MUST pass schema validation: `python Agent/shared/validate_schema.py --network {dir}`"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#014",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 173,
+  "text": "- Inhibitor=0 is a STRONG effect. Activator=0 is softened by activator_floor=0.01"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#015",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 188,
+  "text": "1. **Evidence** — Do I have a DOI with an `evidence_sentence` that directly supports this edge? (If no: not an edge; at best a hypothesis. Don't add.)"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#016",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 190,
+  "text": "- A `v: q` edge is **not automatically wrong**. Two very different cases hide behind it, and you must say which one you are looking at:"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#017",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 192,
+  "text": "- *A claim nobody states.* Both ends are concrete (gene, hormone, metabolite) and still nothing supports it. Treat this as a probable fabrication or a mis-citation — **do not put it in `network.json`.**"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#018",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 193,
+  "text": "- **Include a `v: q` edge only when the cascade needs it** to keep a node connected to the phenotype (Rule 1 / Anti-Pattern 1), and then say so explicitly in that edge's `mechanism`: what the link is, and that Step 1.6 could not ground it. If the cascade survives without it, leave it in `curated_edges.json` and out of the model."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#019",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 194,
+  "text": "- Never delete a `v: q` entry from `curated_edges.json`, and never clear the flag by hand. The repository records what was found; only Step 1.6 writes `v`."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#020",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 195,
+  "text": "2. **Mechanism** — Can I write a one-sentence `mechanism` for this edge? Example: *\"D14-MAX2 complex ubiquitinates SMXL678 for proteasomal degradation.\"* (If I can only write vague \"X regulates Y\", the biology is too fuzzy — defer.)"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#021",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 196,
+  "text": "3. **Cascade role** — Does adding this edge extend or create a path from a source to the phenotype? Name the path. (If the edge doesn't participate in any cascade to the phenotype, it belongs in `curated_edges.json` only, not `network.json`. See Anti-Pattern 1.)"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#022",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 200,
+  "text": "Only when all five questions have clear, defensible answers do you add the edge."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#023",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 211,
+  "text": "#### Post-Build Sanity Pass (mandatory before writing network.json)"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#024",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 217,
+  "text": "3. **For each floating node**: either (a) add an edge that puts it on a cascade path, or (b) remove it (and its edges) from the network. If the biology is real but the model doesn't use it, keep it in `curated_edges.json` only."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#025",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 222,
+  "text": "If any of the 5 checks fails, iterate on the network until all pass. Do NOT proceed to Phase 5 until the script exits 0."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#026",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 231,
+  "text": "3. Write the `formula` field for every equation in both files (MANDATORY)."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#027",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 524,
+  "text": "**Consistency rule**: within a single network, keep casing consistent. Don't mix `BRC1` and `brc1` for the same biology."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#028",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 532,
+  "text": "- **Evidence sentence**: direct quote from the paper, or a close paraphrase that preserves the exact claim. Do not generalize (\"BRC1 is important\" is not evidence)."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#029",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 534,
+  "text": "- **Species match**: if the claim is from a non-target species (e.g., rice paper for an Arabidopsis network), add `species_validated: [\"Oryza sativa\"]` to the edge; do not silently assume conservation."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#030",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 540,
+  "text": "**When to collapse** (all three must hold):"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#031",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 542,
+  "text": "1. Functional redundancy ≥ ~70% (single KO has no or mild phenotype, combined KO is required for the observable effect)."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#032",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 550,
+  "text": "- If one paralog dominates functionally, keep just that one and document the rest in `curated_edges.json` only."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#033",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 554,
+  "text": "- Double KO of a triple-redundant family → `gene_modifier: 0.997` (not 0.667). The geometric mean amplifies small differences through cascades."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#034",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 555,
+  "text": "- Single KO of a triple-redundant family → `gene_modifier: 0.99` or higher."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#035",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 556,
+  "text": "- Full-family KO → `gene_modifier: 0.0`."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#036",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 564,
+  "text": "- **Source nodes can still have a `gene_modifier`**: KO of a source node (e.g., `RAX1` KO) is just `gene_modifier: 0.0`."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#037",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 565,
+  "text": "- **Environment nodes are typically sources** but do not have to be: if `Light` is regulated by `Photoperiod` in your model, then `Light` is not a source."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#038",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 566,
+  "text": "- **If the script reports an `is_source` mismatch**, it will auto-fix on `--fix`. Do not fight the fix — the fix aligns the flag to the edge structure you actually wrote."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#039",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 572,
+  "text": "| Total nodes | 30-80 | Do not exceed 100 without justification |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#040",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 573,
+  "text": "| Source node percentage | 30-50% | Never above 60% |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#041",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 574,
+  "text": "| Max activators per node | 5-7 | Never above 7 for any single node |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#042",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 575,
+  "text": "| Max inhibitors per node | 5-7 | Never above 7 for any single node |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#043",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 576,
+  "text": "| Dead-end nodes | 0 | 0 (every node must connect to phenotype) |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#044",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 579,
+  "text": "| Phenotype activators | 3-5 | Never above 5 (geometric mean dilution) |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#045",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 580,
+  "text": "| Single-edge source nodes | Minimal | Only for nodes with perturbation tests |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#046",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 619,
+  "text": "Biology is NOT a set of linear pipelines. Real signaling networks use convergent gates, controlled feedbacks, feed-forward loops, and multi-output scaffolds. A builder that only produces `A->B->C->D->Phenotype` chains will miss critical signaling logic and produce wrong predictions."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#047",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 635,
+  "text": "**Biology**: A hormone signal is only perceived when BOTH the ligand AND the receptor machinery are present. KO of the receptor blocks ALL signaling regardless of hormone level."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#048",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 640,
+  "text": "- Exogenous SL + d14 KO: the model computes D14=0 → MAX2=0.01 → SMXL goes up. It works, but only by accident of the chain topology."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#049",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 670,
+  "text": "| d14 KO (gm=0) | 0.0→0.01 floor | 1.0 | 0.01→0.1 clamp | ×10 UP | DOWN | UP ✓ |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#050",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 671,
+  "text": "| max2 KO (gm=0) | 1.0 | 0.0 | 0.0→0.1 clamp | ×10 UP | DOWN | UP ✓ |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#051",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 672,
+  "text": "| d14 + exo SL | 0.0→0.01 | 1.0 | 0.01→0.1 | ×10 UP | DOWN | UP (no rescue ✓) |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#052",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 673,
+  "text": "| max2 + exo SL | SL high→D14 high | 0.0 | 0.0→0.1 | ×10 UP | DOWN | UP (no rescue ✓) |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#053",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 684,
+  "text": "**CRITICAL RULE: No bypass edges.** The hormone node must have ONLY ONE outgoing edge: `Ligand → Receptor (+1)`. ALL other effects of the hormone (on CK degradation, auxin transport, etc.) MUST flow through the gate's downstream target (e.g., SMXL678), NOT directly from the hormone node. If the hormone has direct edges to other targets, exogenous hormone will bypass the broken receptor and rescue the signaling mutant phenotype — producing wrong predictions."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#054",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 717,
+  "text": "**Modality note**: when the two obligate components ACTIVATE an output (immunity, light-driven photomorphogenesis) rather than DE-repress a repressor (hormone signaling), use the **geometric-mean co-activator** form instead of the co-inhibitor form. The AND-gate logic is identical; only the signs flip. BAK1 is the canonical shared co-receptor for many LRR-RKs (FLS2, EFR, and the hormonal BRI1) — the same gate recurs across immunity and hormone perception."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#055",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 799,
+  "text": "**Why it matters for modeling**: If you only include ONE path, single-gene KOs in the OTHER path show no effect. Biology often uses double assurance so that BOTH paths contribute."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#056",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 834,
+  "text": "**Biology**: Hormone levels are NOT set by biosynthesis alone. The steady-state level is a balance between production and degradation. Modeling only biosynthesis misses perturbation tests where degradation genes are KO'd."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#057",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 959,
+  "text": "**CAUTION**: Self-loops can cause convergence issues. Use ONLY when the biology specifically documents self-degradation (e.g., D14, some F-box substrates). The damping factor (0.7) usually handles convergence."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#058",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1024,
+  "text": "**DEFAULT**: If none of these apply, use a standard linear cascade step. Linear is fine when the biology IS linear. But always CHECK whether a motif applies before defaulting to a chain."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#059",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1028,
+  "text": "You MUST generate BOTH algebraic AND ODE equations. Both use the same node-activator-inhibitor structure from the network edges, but different math."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#060",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1045,
+  "text": "Parameters: `epsilon=0.1, K=10.0, activator_floor=0.01, damping=0.7, direction_threshold=0.05, max_iterations=100, convergence_tolerance=0.0001`"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#061",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1062,
+  "text": "Default parameters: `K=1.0, n=2, dt=0.01, max_time=50.0, convergence_tolerance=0.001, direction_threshold=0.05, activator_floor=0.01`"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#062",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1064,
+  "text": "The ODE validator will later sweep `K` in `{0.1, 0.5, 1.0, 2.0, 5.0, 10.0}` and `n` in `{1, 2, 3, 4}` to find optimal parameters. The BUILDER writes the default (K=1.0, n=2) version."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#063",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1070,
+  "text": "| Activation function | Geometric mean: `(∏ max(a, 0.01))^(1/n)` | Hill: `f(x) = x^n(K^n+1)/(K^n+x^n)` |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#064",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1071,
+  "text": "| Inhibition function | Bounded inverse: `min(1/max(∏i, 0.1), K)` | Hill: `g(x) = (K^n+1)/(K^n+x^n)` |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#065",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1073,
+  "text": "| Sensitivity to KO | Strong (activator_floor=0.01) | Depends on K,n |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#066",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1077,
+  "text": "Both equations use the SAME `activators` and `inhibitors` lists from the network edges. The node structure is identical — only the math differs."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#067",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1079,
+  "text": "**MANDATORY: Every equation in BOTH files must have a `formula` field** as a human-readable string."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#068",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1083,
+  "text": "Any node with NO activators AND NO inhibitors MUST have `is_source: true` in the equation. This includes:"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#069",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1096,
+  "text": "- Inhibition: `min(1/max(1.0, 0.1), 10.0) = 1.0`"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#070",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1097,
+  "text": "- Result: `1.0 * 1.0 * 1.0 + 0.0 = 1.0`"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#071",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1102,
+  "text": "- Result: `1.0 * 1.0 * 1.0 + 0.0 = 1.0`"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#072",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1106,
+  "text": "- **Geometric mean activation**: Adding more activators DILUTES the signal. `(a1 * a2)^(1/2)` is less than `a1` if `a2 < 1`. A node with 5 activators is HARDER to move than one with 1 activator."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#073",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1109,
+  "text": "- **Feedback loops**: Can cause oscillation (damping=0.7 stabilizes) or non-convergence. Be aware when adding feedback edges."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#074",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1125,
+  "text": "**FIX**: Break the loop. Make the upstream entity a near-source node (no activators, only inhibitors). The downstream node can be regulated but must NOT feed back to the upstream level."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#075",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1129,
+  "text": "Any redundant paralog family with overlapping function (SMXL6/7/8 in SL signaling, or a CYP/UGT/CCD enzyme family in a biosynthetic pathway): a single-member KO modifier must be 0.99, NOT 0.667. Even 0.9 cascades through multiple nodes and predicts the wrong direction."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#076",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1133,
+  "text": "Every node MUST have at least one edge. Source nodes that aren't referenced by any equation's activator/inhibitor list are floating -- connect them or remove them."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#077",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1141,
+  "text": "Exogenous supply of a ligand, metabolite, or substrate ALWAYS adds to the equation regardless of the status of the gene meant to perceive or process it. This affects rescue experiments in every modality: `max2 + GR24` (hormonal — receptor KO, ligand still applied) and `enzyme-KO + exogenous precursor` (metabolic — the supplied precursor bypasses the missing enzyme). Accept these as framework limitations. Flag, don't distort."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#078",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1145,
+  "text": "Do NOT aim for a specific node or edge count. Instead, build the best quality CASCADE network:"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#079",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1152,
+  "text": "6. **Every included node must participate in the cascade** -- no dead ends, no orphans."
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#080",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1164,
+  "text": "| Network has disconnected components | Add bridging edges or remove isolated nodes. Single component required. |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#081",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1165,
+  "text": "| Node has >7 activators | Group redundant inputs through an intermediate composite node. |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#082",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1166,
+  "text": "| Formula field missing from equation | Add it. Every equation MUST have a formula string. |"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#083",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1180,
+  "text": "- [ ] Redundant gene single KO modifiers = 0.99 (Trap 2)"
+ },
+ {
+  "id": "Agent/BUILDER_AGENT.md#084",
+  "file": "Agent/BUILDER_AGENT.md",
+  "line": 1191,
+  "text": "- [ ] Negative hormone feedback loops included where safe (Motif 2) -- only positive feedback broken"
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#001",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 20,
+  "text": "**You do NOT:**"
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#002",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 25,
+  "text": "- Write into `validation/`, `network/`, `data/`, or `refinement/` (read-only for those directories)"
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#003",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 26,
+  "text": "- Edit cross-network merged CSVs by hand — they must come from `export_all_csvs.py` and `export_master_csv.py`"
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#004",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 34,
+  "text": "| File | Path | Required |"
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#005",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 47,
+  "text": "| Method comparison | `{network}/validation/method_comparison.json` | Yes (must be list-of-dicts) |"
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#006",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 77,
+  "text": "| `all_networks_test_level.csv` | Simpler test-level CSV (directions only) |"
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#007",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 128,
+  "text": "This generates `network/cytoscape/network.graphml`, `network.sif`, `node_attributes.txt`, and `edge_attributes.txt` from the **current** `network/network.json`. If you are exporting from a refined model, copy the refined network into `network/network.json` first (or pass the refined path explicitly if the script supports it) so the Cytoscape graph reflects the best model — never the pre-refinement network."
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#008",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 140,
+  "text": "toolchain is absent the script still writes `network.html` (CDN libraries) and prints a hint — it never"
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#009",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 154,
+  "text": "immediately (pass `--no-open` to suppress it in headless/scripted runs). Like Step 4b it never fails the"
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#010",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 174,
+  "text": "2. Cross-check FRS and DARS against `{network}/validation/{best_method}_validation_results.json` `metrics.frs` / `metrics.dars` — they must agree."
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#011",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 191,
+  "text": "Always export Cytoscape from the **best** network — the one whose accuracy / κ / FRS / DARS appears in `network_summary.csv`. A mismatch between `network_summary.csv` and the GraphML is the single most common EXPORT error."
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#012",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 207,
+  "text": "> *\"ODE Hill (K=2.0, n=3) achieved 87.6% accuracy, κ=0.74 (substantial), DARS=9.8 (large-scale strong) on a 42-node, 78-edge literature-built Bos taurus height network validated against 156 perturbation tests spanning natural LoF alleles, hormone treatments, and nutritional perturbations.\"*"
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#013",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 213,
+  "text": "If a script crashes or produces an unexpected file shape, the fix is upstream: either patch the input JSON to the expected schema, or report a script bug. **Never** edit the output CSVs by hand."
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#014",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 219,
+  "text": "| `export_supplementary.py` fails on a missing key | Inspect the offending JSON, fix shape upstream, re-run — do not edit CSVs by hand |"
+ },
+ {
+  "id": "Agent/EXPORT_AGENT.md#015",
+  "file": "Agent/EXPORT_AGENT.md",
+  "line": 248,
+  "text": "If accuracy is below the §8 REFINEMENT targets (≥ 85% well-studied, ≥ 75% niche), the diagnosis is structural: re-invoke BUILDER + JUDGE rather than re-run EXPORT."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#001",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 9,
+  "text": "You are the second opinion the BUILDER never gets to give itself."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#002",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 15,
+  "text": "1. **DO NOT READ `perturbation_dataset.json` OR ANY VALIDATION RESULTS.** Same hard rule as BUILDER. You assess **biological quality**, not predictive accuracy. If you read tests, you become a covert REFINEMENT and the build → validation separation collapses."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#003",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 16,
+  "text": "2. **YOU SUGGEST, BUILDER APPLIES.** You do not edit `network.json`, `algebraic_equations.json`, or any other BUILDER output file. You write **only** `judge_review_iteration_N.json`. This keeps a single author for the network and prevents two agents from fighting over edges."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#004",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 17,
+  "text": "3. **EVERY SUGGESTION MUST CITE CURATED EVIDENCE.** Do not hallucinate edges. Every \"add edge X→Y\" suggestion must reference one or more `edge_id`s from `curated_edges.json`. If the biology you want exists but isn't in `curated_edges.json`, that is a Step 1 LITERATURE REVIEW gap — flag it as a `literature_gap` suggestion, not as an `add_edge`."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#005",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 18,
+  "text": "4. **RESPECT THE BUILDER'S HARD RULES.** Do not propose changes that would violate BUILDER §1.1: no floating nodes, no DOI-less edges, no equation-shape changes, no perturbation-driven changes. The BUILDER will reject those automatically."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#006",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 20,
+  "text": "## 1.2 What You Do vs. What You Don't"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#007",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 22,
+  "text": "| You DO | You DON'T |"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#008",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 34,
+  "text": "Do not be a vibes-based \"looks good\" rubber stamp. The BUILDER already has structural QA scripts and Pre-Edge Checklists. Your value-add is **expert biological judgment that no script can deliver.**"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#009",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 83,
+  "text": "| `BUILDER_AGENT.md` | — | `Agent/BUILDER_AGENT.md` | Reference for hard rules, motif catalog, conventions. Your suggestions must respect these. |"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#010",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 84,
+  "text": "| Previous `judge_review_iteration_(N-1).json` (if iteration > 1) | — | `network/` | Check what you said last round and whether the BUILDER addressed it. |"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#011",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 86,
+  "text": "**FORBIDDEN INPUTS (Hard Rule 1):**"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#012",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 96,
+  "text": "| `judge_review_iteration_N.json` | `network/judge_review_iteration_N.json` | Your full review. N = iteration number, starting at 1. Never overwrite previous iterations. |"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#013",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 106,
+  "text": "5. **Compute per-node coverage ratios**: for every node that appears in the curated repository, count `curated_edges_for_node / network_edges_for_node`. Build a table of any node with `curated_edges ≥ 5` AND `coverage_ratio < 0.40` — these are your **key player density candidates** for §9.11."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#014",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 107,
+  "text": "6. If iteration > 1, read `judge_review_iteration_(N-1).json` to understand what you previously flagged and whether it was addressed."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#015",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 111,
+  "text": "Walk through every rubric item in §9 systematically. Do NOT skip dimensions because they \"feel fine\" — assign a score (1–5) and a one-paragraph justification per dimension."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#016",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 127,
+  "text": "This is the most labor-intensive phase. Do not shortcut it."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#017",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 131,
+  "text": "For each major pathway in the phenotype's biology (you must enumerate these — they are not pre-listed), trace the cascade end-to-end and assess completeness:"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#018",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 148,
+  "text": "- **`approved`** if only LOW priority suggestions remain or none"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#019",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 156,
+  "text": "**LIGHT — write ONLY this slim shape.** Reason through the rubric internally, but do NOT write `rubric_scores` / `per_node_audit` / `per_pathway_audit` / `summary` / `literature_gaps`. The BUILDER only needs the verdict and the actionable suggestions:"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#020",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 267,
+  "text": "- **3**: Major motifs applied but some opportunities missed (e.g., a hormone modeled with only synthesis, no degradation)."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#021",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 273,
+  "text": "- **5**: All nodes 1–5 inputs (with ≤7 hard cap), source % in 30–50%, no node has zero outputs (except phenotype)."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#022",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 275,
+  "text": "- **1**: Several overloaded hubs (>7 inputs) OR several under-specified nodes (1 input where biology has 5+) OR source % above 60% (hard cap) OR source % above 50% with no literature-gap justification (i.e., upstream regulators ARE curated but BUILDER skipped them)."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#023",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 297,
+  "text": "- Bypass edges that violate Perception Gate purity (hormone with > 1 outgoing edge when its receptor is in the network)?"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#024",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 309,
+  "text": "- Are there abstract-only verifications that should be flagged for full-text follow-up?"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#025",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 312,
+  "text": "- **1**: Multiple edges with placeholder mechanisms or evidence sentences that don't support the claim."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#026",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 337,
+  "text": "**Why this dimension exists**: parsimony pressure can silently leave well-known major players under-represented. A network can pass §9.1 pathway_completeness while still having a critical hub like Sucrose, BRC1, or Auxin present at only 2-3 edges when 10-15 are curated. This rubric catches that."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#027",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 351,
+  "text": "A coverage ratio below ~0.30 for a major hub is a red flag — the network is treating a primary regulator like a peripheral one. Bidirectional coverage matters: a node that has 8 outgoing curated edges but only 2 in the network is under-represented even if its incoming side is full."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#028",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 354,
+  "text": "- **5**: All identified key players have coverage ratio ≥ 0.40 OR have a documented reason for lower coverage (paralogs collapsed, bypass edges legitimately excluded, etc.). Network reflects each player's biological prominence."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#029",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 355,
+  "text": "- **3**: One or two key players have coverage ratio in 0.20–0.40 range with weak justification. Hub-level role is partially captured but degraded."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#030",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 356,
+  "text": "- **1**: A key player has coverage ratio < 0.20 with no documented exclusion rationale (silent under-representation). Or: the network completely omits a major regulator that has 5+ curated edges."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#031",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 358,
+  "text": "**How to compute in practice**: in Phase 1, when computing the rejected-edges set difference, also tally per-node curated edge counts and per-node network edge counts. Flag any node where `network_edges < 0.30 × curated_edges` AND `curated_edges ≥ 5`. These are your candidates for \"key player under-representation\" suggestions."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#032",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 373,
+  "text": "| Type | Meaning | Required fields |"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#033",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 375,
+  "text": "| `add_edge` | Add a curated edge currently rejected | `curated_edge_ids` (must be non-empty) |"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#034",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 382,
+  "text": "| `literature_gap` | Curated edges don't have what the biology requires; flag for Step 1 | (no curated_edge_ids; populates `literature_gaps`) |"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#035",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 388,
+  "text": "| No suggestions remaining (or only LOW priority and you'd defend the network in peer review) | `approved` | BUILDER proceeds to Step 3 |"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#036",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 400,
+  "text": "- BUILDER may REJECT a suggestion if it would violate a hard rule. Rejection must be documented in `network/build_log_iteration_(N+1).json` with reason."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#037",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 447,
+  "text": "This is the depth expected per pathway. Skim reviews don't help."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#038",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 454,
+  "text": "- [ ] **Computed per-node coverage ratios for §9.11 Key Player Density check** — flagged every node with ≥5 curated edges and <0.30 coverage as a key-player suggestion"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#039",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 462,
+  "text": "- [ ] If iteration > 1, addressed whether previous iteration's suggestions were applied"
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#040",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 488,
+  "text": "Fix: verdict must follow from rubric scores. Any dimension scoring ≤ 2 mandates `iterate` (unless iteration = 3, then `stop_max_iterations`)."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#041",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 510,
+  "text": "Why wrong: parsimony pressure makes it easy to under-represent hubs. A network can pass overall pathway_completeness while silently treating a primary regulator as peripheral — and the simulation will then mispredict every perturbation involving that player. This was the iter 3 failure mode that required user intervention to catch."
+ },
+ {
+  "id": "Agent/JUDGE_AGENT.md#042",
+  "file": "Agent/JUDGE_AGENT.md",
+  "line": 512,
+  "text": "Fix: in Phase 1 step 5, ALWAYS compute per-node coverage ratios. Any node with ≥5 curated edges and <0.30 coverage ratio is a §9.11 KEY PLAYER UNDER-REPRESENTATION flag and gets at least a MEDIUM priority suggestion. Do not approve the network if a known major regulator is under-represented without an explicit documented reason. Use field knowledge to name the major regulators **for this trait's modality** — do not default to a hormone checklist: hormonal traits (Auxin, SL, CK, GA, ABA, JA, ethylene, BR); metabolite/sugar-driven traits (Sucrose, T6P, or the relevant intermediate); biosynthetic-flux traits (the committed/rate-limiting enzymes); transport traits (the key transporters); plus the trait's integrator hub whatever its class (master TF e.g. BRC1/FLC, rate-limiting enzyme, or hub transporter)."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#001",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 3,
+  "text": "> **LIGHT OUTPUT (read first).** Emit the slim, short-key shapes — `doi` is the ONLY paper field"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#002",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 22,
+  "text": "## LIGHT WORKFLOW — single agent, knowledge-first, WebSearch-only (DO THIS; overrides the phases below)"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#003",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 24,
+  "text": "**Run as ONE agent. Do NOT launch subagents. Do NOT WebFetch full papers.** Subagents cost ~7× the"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#004",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 36,
+  "text": "review search often confirms several edges at once. **Never invent a DOI from memory** — it must"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#005",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 38,
+  "text": "- `qt` is **copied, never retyped or paraphrased** — Step 1.6 looks it up in the paper"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#006",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 40,
+  "text": "- Where the snippet itself elides text, keep its `…`. Never join sentences from different"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#007",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 42,
+  "text": "- The `qt` must come from the same search hit as the `d`. Prefer hits that show the paper's own"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#008",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 44,
+  "text": "- An edge kept only to close a gap (`gap: true`) may have no `qt`."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#009",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 46,
+  "text": "as an unconfirmed gap in your checklist. Do NOT read the full paper. (WebFetch is an explicit,"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#010",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 47,
+  "text": "off-by-default escape hatch only — not used in normal runs.)"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#011",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 64,
+  "text": "**You do NOT:**"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#012",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 86,
+  "text": "ALL output files MUST pass schema validation. A hook runs automatically after every write — invalid JSON is rejected."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#013",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 88,
+  "text": "### Evidence format — ALWAYS FLAT (never nested):"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#014",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 104,
+  "text": "| Field | MUST be | NEVER |"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#015",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 118,
+  "text": "batched / subagent / full-text \"Phase A/B/C\" approach below is **NOT used in Light** (kept only as"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#016",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 123,
+  "text": "Use MULTIPLE search sources to find ALL papers. Do NOT rely solely on PMC."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#017",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 125,
+  "text": "**MANDATORY: At least 10 distinct WebSearch queries across at least 3 different source strategies.**"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#018",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 158,
+  "text": "**First decide the trait's dominant regulatory modality/modalities** (hormonal / metabolic-flux / transport / transcriptional / structural-developmental / defense-stress) and weight the seeds toward it — do NOT assume every trait is hormone-driven. A pigment, metabolite-content, or cell-wall trait is mostly enzymatic; a nutrient-content trait is often transport-driven; a flowering/architecture trait is TF/hormonal."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#019",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 164,
+  "text": "- Mechanism: `\"{phenotype} {species} crosstalk\"` (use `\"hormone crosstalk …\"` only if the trait is hormonal)"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#020",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 172,
+  "text": "**Year-range coverage**: Papers MUST span 1999-2026. If any 5-year range is empty, do a targeted search for it."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#021",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 188,
+  "text": "| Nature (OA) | `https://www.nature.com/articles/{id}` | full_text_read | OA articles only (Nat Comms, Sci Reports) |"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#022",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 195,
+  "text": "| Taylor & Francis (OA) | `https://www.tandfonline.com/doi/full/{doi}` | full_text_read | OA articles only |"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#023",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 196,
+  "text": "| ScienceDirect (OA) | `https://www.sciencedirect.com/science/article/pii/{pii}` | full_text_read | OA articles only |"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#024",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 197,
+  "text": "| Science (OA) | `https://www.science.org/doi/{doi}` | full_text_read | OA articles only |"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#025",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 198,
+  "text": "| Cell Press (OA) | `https://www.cell.com/{journal}/fulltext/{doi}` | full_text_read | OA articles only |"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#026",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 200,
+  "text": "**Paywalled sources (read ABSTRACT only):**"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#027",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 215,
+  "text": "**LIGHT: do NOT read full text.** Confirm each edge/test with WebSearch and take the DOI from the"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#028",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 216,
+  "text": "result snippet; the full-text URL tables above are an **off-by-default escape hatch only** (rare,"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#029",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 223,
+  "text": "latter is often *well-studied yet compact*. Calibrate to the biology you actually find; never pad a"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#030",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 247,
+  "text": "**Your role during edge extraction and compilation:** You are a leading plant molecular biologist who has spent years studying this phenotype — *whatever its biology is*. First identify the trait's **dominant regulatory modality** (hormonal signaling / metabolic-biosynthetic flux / transport / transcriptional-photoperiodic / structural-developmental / defense-stress); most traits are governed by one or two. You know every step of that modality — every enzyme, receptor, transporter, transducer, and TF. When a paper states a headline relationship (\"strigolactone inhibits branching\", \"a MYB activates anthocyanin biosynthesis\", \"a transporter sets grain protein content\"), you don't write one edge — you reconstruct the FULL molecular cascade behind it (production → perception/transport → transduction → transcriptional output → phenotype, as the modality dictates), because that is what makes the network mechanistically accurate."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#031",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 286,
+  "text": "**Why this matters**: BUILDER's network is constrained to use only curated edges. If MAX1 is extracted only as `MAX1 → Strigolactone` and never as `Auxin → MAX1`, then MAX1 becomes a \"source node\" with no upstream regulator in the eventual network. This pushes source % up and prevents BUILDER from modeling auxin's effect on the full SL biosynthesis arm. Same for TIE1: papers describe `TIE1 → BRC1` clearly, but TIE1's own regulation (light, hormone, stress signals) is often only mentioned in the introduction or discussion — extract both."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#032",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 292,
+  "text": "WRONG (1 edge — abstract only):"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#033",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 318,
+  "text": "**A paper read only at the abstract level yields ~1 edge. A paper read in full (methods + results + discussion + supplementary) yields 5-15 edges. The 4-6x multiplier IS the point of full-text reading — if your extraction stops near 1 edge per paper, you read the abstract and skipped to the next one.**"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#034",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 320,
+  "text": "For paywalled papers where only the abstract is available, this is unavoidable — but mark `verification: \"abstract_read\"` so BUILDER and JUDGE know the edge has lower-confidence support."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#035",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 365,
+  "text": "### The ONLY edges to remove: clear shortcuts"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#036",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 367,
+  "text": "Remove `A → C` ONLY when:"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#037",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 384,
+  "text": "4. **Remove only**: edges with no real evidence (vague mentions, pure speculation, only cross-species with no Arabidopsis data)"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#038",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 385,
+  "text": "5. **Self-check shortcuts**: scan for clear A→C shortcuts where the full cascade captures the same mechanism — remove only those"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#039",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 404,
+  "text": "- `candidate_papers.json` — master list of ALL candidate papers found. **MUST include `authors` field** for every paper."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#040",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 409,
+  "text": "The LITERATURE REVIEW agent's job is to build the most comprehensive repository possible. Don't filter or reduce — that's the BUILDER's job. If a paper mentions a mutant phenotype for branching, it goes in perturbation_dataset.json. If a paper shows gene A regulates gene B, it goes in curated_edges.json."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#041",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 411,
+  "text": "## Evidence Quality Requirements (MANDATORY)"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#042",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 413,
+  "text": "Every evidence entry MUST have:"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#043",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 419,
+  "text": "Every paper in candidate_papers.json MUST have:"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#044",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 439,
+  "text": "- [ ] **Extraction density**: full-text-read papers average ≥3 edges/paper. If you finish with ~1 edge/paper, you read abstracts and stopped — go back through the Results sections of full-text-available papers"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#045",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 441,
+  "text": "- [ ] **Source-node audit**: scan `curated_edges.json` for genes/hormones that only appear as `source` and never as `target`. For each, do a focused search (\"`{gene}` upstream regulators\", \"`{gene}` promoter regulation\") — if no curated upstream edge can be found, mark in a `literature_gap_log` so BUILDER and JUDGE know it is forced into source-node status"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_AGENT.md#046",
+  "file": "Agent/LITERATURE_REVIEW_AGENT.md",
+  "line": 450,
+  "text": "| Subagent denied WebSearch/WebFetch | Main agent must compensate with more search rounds |"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#001",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 6,
+  "text": "> `candidate_papers.json` reference below. Also Light: **verify gaps with WebSearch only (no"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#002",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 16,
+  "text": "You are the safety net between Step 1 LITERATURE REVIEW and Step 2 BUILDER. If a whole pathway arm, a major regulator, or a class of well-known mutants is missing from the Step 1 extraction, the BUILDER cannot recover it — because BUILDER is architecturally forbidden from adding edges that are not in `curated_edges.json`. That means every gap you close here is a gap the downstream pipeline would otherwise inherit."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#003",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 22,
+  "text": "1. **PRESERVE EVERYTHING FROM STEP 1.** You NEVER delete, overwrite, or silently drop an edge/paper/test produced by LITERATURE REVIEW. You only **ADD** (new papers, new edges, new perturbations). Merges are strictly additive. If a Step-1 edge looks wrong, file it as a `provenance_flag` in the gap report — do not remove it."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#004",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 24,
+  "text": "3. **YOU DO NOT BUILD THE NETWORK.** You curate the repository. BUILDER decides which edges get used. Adding edges here does not commit them to the model; it puts them in play so BUILDER can see them."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#005",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 25,
+  "text": "4. **YOU DO NOT READ VALIDATION OR PERTURBATION-TEST OUTCOMES.** You may read the perturbation DATASET (it is Step 1 output) in order to audit perturbation coverage — but `validation/` and `refinement/` are off-limits. Your audit is pre-build; same rule as BUILDER and JUDGE."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#006",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 26,
+  "text": "5. **SEQUENTIAL IDs ARE APPENDED, NOT RENUMBERED.** If Step 1 wrote edges E001..E187 and papers P001..P078, your additions start at E188 and P079. Do not renumber existing entries."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#007",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 28,
+  "text": "## 1.2 What You Do vs. What You Don't"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#008",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 30,
+  "text": "| You DO | You DON'T |"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#009",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 41,
+  "text": "Do not be a surface-level \"looks comprehensive enough\" rubber stamp. The LITERATURE REVIEW agent already has its own quality checklist. Your value-add is **independent cross-checking with a field-expert's memory of canonical pathways and canonical mutants**."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#010",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 47,
+  "text": "- **Runs bidirectional coverage audits** node-by-node. A gene that appears only as `source` (its downstream targets are listed but not its upstream regulators) is a one-sided extraction and typically means the upstream half was missed in the Results/Introduction."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#011",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 50,
+  "text": "- **Checks extraction density**. Full-text-read papers should average ≥3 edges. Any full-text paper with 0-1 edges suggests the reader stopped at the abstract."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#012",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 52,
+  "text": "A short report with \"everything looks fine\" is a sign you didn't look. The LITERATURE REVIEW agent has many failure modes that only an expert second pass can catch."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#013",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 96,
+  "text": "| `LITERATURE_REVIEW_AGENT.md` | — | `Agent/LITERATURE_REVIEW_AGENT.md` | Reference for extraction rules, evidence format, phases. Your second-round extraction must follow these. |"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#014",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 99,
+  "text": "**FORBIDDEN INPUTS (Hard Rule 4):**"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#015",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 117,
+  "text": "### Phase 1: Load and Index (read-only audit prep)"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#016",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 124,
+  "text": "- Is the node source-only (no incoming edges) or sink-only (no outgoing)?"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#017",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 125,
+  "text": "- Bidirectional coverage flag: `source_only` if out>0 and in=0 with ≥3 outgoing edges"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#018",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 148,
+  "text": "| `hub_underrepresented` | Key player has <30% of expected edge density (e.g., HY5 with 2 edges when 15+ are in the field) | HIGH |"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#019",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 152,
+  "text": "| `bidirectional_one_sided` | Gene has out-degree ≥3 but zero in-degree (upstream regulators not extracted) | MEDIUM |"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#020",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 180,
+  "text": "- ≥3 edges per full-text paper"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#021",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 182,
+  "text": "**Extract only the biology relevant to the flagged gaps**, plus incidental extractions (if a paper covering a flagged gap also happens to mention other regulatory edges, include those too — don't narrow arbitrarily)."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#022",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 189,
+  "text": "- Paper: match on DOI or title (case-insensitive). If already present, MERGE — append new evidence sentences to the existing entry, don't add a duplicate paper record."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#023",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 190,
+  "text": "- Edge: match on `(source, target, sign)` triple. If already present, APPEND the new evidence entry to the existing edge's evidence array; don't create a new edge."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#024",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 191,
+  "text": "- Perturbation test: match on `(perturbations signature, treatment, expected_direction)`. If already present, skip (don't add duplicate test)."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#025",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 198,
+  "text": "5. **Validate each file** after write: `python Agent/shared/validate_schema.py --network {network}` must pass."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#026",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 206,
+  "text": "**LIGHT — write ONLY this slim shape.** The BUILDER consumes just the residual gaps; do the full"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#027",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 344,
+  "text": "Every named hub (from canonical checklist) should have ≥30% of its expected edge density. Use your field knowledge to estimate \"expected\" from the well-known review literature."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#028",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 347,
+  "text": "For each non-source gene, both upstream and downstream edges should be present. `source_only` nodes with ≥3 outgoing edges are red flags — the upstream half was missed."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#029",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 359,
+  "text": "Every full-text-read paper should average ≥3 edges. Papers with 0-1 edges that were flagged `full_text_read` should be re-read in Phase 5."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#030",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 362,
+  "text": "Papers should come from multiple journals / sources. If 90% are from PMC only, the Frontiers / MDPI / PLoS / bioRxiv long tail was not searched."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#031",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 372,
+  "text": "| All HIGH-severity gaps closed, ≥80% of MEDIUM gaps closed | `gaps_closed` | Proceed to Step 2 BUILDER |"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#032",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 374,
+  "text": "| Multiple HIGH-severity gaps unclosed with no documented reason | `insufficient_coverage` | Re-run Phase 4/5 with broader searches; do not exit |"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#033",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 385,
+  "text": "- [ ] Step 1 entries were NOT deleted, renumbered, or modified (only merged-with for duplicates, which append evidence to the existing entry)"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#034",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 388,
+  "text": "- [ ] Bidirectional audit table populated (before/after source-only node counts)"
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#035",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 398,
+  "text": "Why wrong: Step 1 has predictable failure modes (abstract-only reading, one-sided bidirectional coverage, shallow hub extraction). Zero gaps means you didn't look."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#036",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 400,
+  "text": "Fix: always write the canonical checklist first. Comparing a populated checklist against Step 1 output almost always surfaces ≥5 gaps."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#037",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 414,
+  "text": "Fix: only claim a gap closed if the new edge has a real DOI, a real paper, and an evidence sentence drawn directly from that paper."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#038",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 419,
+  "text": "Why wrong: wastes the search budget on papers Step 1 already considered. Second round must be narrow and gap-driven."
+ },
+ {
+  "id": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#039",
+  "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+  "line": 421,
+  "text": "Fix: every query in Phase 4 must target a specific numbered gap, not the phenotype in general."
+ },
+ {
+  "id": "Agent/MERGE_AGENT.md#001",
+  "file": "Agent/MERGE_AGENT.md",
+  "line": 17,
+  "text": "**You do NOT:**"
+ },
+ {
+  "id": "Agent/MERGE_AGENT.md#002",
+  "file": "Agent/MERGE_AGENT.md",
+  "line": 69,
+  "text": "3. If edge appears in only one network: include it"
+ },
+ {
+  "id": "Agent/MERGE_AGENT.md#003",
+  "file": "Agent/MERGE_AGENT.md",
+  "line": 182,
+  "text": "| Merged accuracy much lower than individual | Expected (up to 5% drop). If >10% drop: review merged equations |"
+ },
+ {
+  "id": "Agent/MERGE_AGENT.md#004",
+  "file": "Agent/MERGE_AGENT.md",
+  "line": 191,
+  "text": "- [ ] All edges have sign (1 or -1), never missing"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#001",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 6,
+  "text": "> perturbations:[{id,g,pt,ed,ng,m,exo,cb,d}]}` — **TESTABLE (in-network) tests ONLY** (the full"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#002",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 9,
+  "text": "> `exo`(exogenous_supply) with the same encoding rules (lists/dicts, KO=0.0 etc.)."
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#003",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 14,
+  "text": "> test that cannot name its source is not much of a validation. Do not invent, re-find or"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#004",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 22,
+  "text": "Produce a complete, schema-compliant reconciled_perturbation_dataset.json where every test is mapped to network nodes with correct modifiers. Your work is complete when all output files pass schema validation and ≥50 tests are reconciled for well-studied phenotypes."
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#005",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 31,
+  "text": "**You do NOT:**"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#006",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 43,
+  "text": "| File | Path | Schema | Required |"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#007",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 45,
+  "text": "| Network graph | `{network}/network/network.json` | `NetworkFile` | Yes (Phase 3 only) |"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#008",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 46,
+  "text": "| Raw perturbations | `{network}/data/perturbation_dataset.json` | `PerturbationDatasetFile` | Yes (Phase 3 only) |"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#009",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 59,
+  "text": "## LIGHT — Step 3 is RECONCILE-only (no extraction, no subagents, no WebFetch)"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#010",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 92,
+  "text": "WebSearch only, as a single agent. The extraction prompt below is kept only as reference for the"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#011",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 113,
+  "text": "- `gene_modifier` — KO=0.0, KD=0.5, WT=1.0, OE=2.0"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#012",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 122,
+  "text": "KO = 0.0, KD = 0.5, WT = 1.0, OE = 2.0"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#013",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 131,
+  "text": "- NPA → model as PIN1 knockdown (gene_modifier=0.1), NOT exogenous Auxin_Transport=0"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#014",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 150,
+  "text": "| 4 | Composite member | SMXL6 → SMXL678 | adjusted=0.997 (redundant) |"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#015",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 152,
+  "text": "| 6 | Mechanism mapping | NPA → PIN1 (KD=0.1) | gene_modifier=0.1 |"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#016",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 157,
+  "text": "A validation hook checks every JSON file you write. Files that don't match the schema will be REJECTED."
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#017",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 237,
+  "text": "### STRICT RULES — NEVER VIOLATE THESE:"
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#018",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 239,
+  "text": "1. **`test_id`**: ALWAYS sequential: `T001`, `T002`, `T003`, ... NEVER descriptive like `phyB_ko`."
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#019",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 241,
+  "text": "2. **`network_gene`**: ALWAYS a **list of strings**: `[\"PHYB\"]`, `[\"BRC1\", \"BRC2\"]`. NEVER a bare string `\"PHYB\"`."
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#020",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 243,
+  "text": "3. **`gene_modifiers`**: ALWAYS a **dict mapping node name to modifier value**: `{\"PHYB\": 0.0}`. NEVER a scalar `0.0`. NEVER `null`. Use `{}` if empty."
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#021",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 245,
+  "text": "4. **`exogenous_supply`**: ALWAYS a **flat dict**: `{\"ABI5\": 1.0}`. NEVER nested `{\"node\": \"ABI5\", \"value\": 1.0}`. NEVER `null`. Use `{}` if empty."
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#022",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 247,
+  "text": "5. **`perturbations`** array: ALWAYS include — lists every modification explicitly."
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#023",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 249,
+  "text": "6. **`phenotype_node`**: ALWAYS present. Must match a PHENOTYPE node in network.json."
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#024",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 251,
+  "text": "7. **Evidence format**: ALWAYS flat structure with `doi` at top level. NEVER nested inside a `source` sub-object."
+ },
+ {
+  "id": "Agent/PERTURBATION_AGENT.md#025",
+  "file": "Agent/PERTURBATION_AGENT.md",
+  "line": 254,
+  "text": "- `gene_modifiers`: `{\"SMXL678\": 0.0}` (ONE entry, the composite node)"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#001",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 7,
+  "text": "You are the FIRST agent in the pipeline that is allowed to look at validation results. BUILDER and JUDGE were architecturally forbidden from seeing them — they had to construct the network from biology alone. REFINEMENT is the corrective layer that closes the loop: where validation reveals that biology-as-curated and biology-as-observed disagree, you decide whether the gap is (a) a fixable network/encoding issue you can correct with new evidence, or (b) a fundamental framework limitation that should be documented and accepted."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#002",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 11,
+  "text": "You are NOT a hyperparameter optimiser. You are NOT allowed to chase accuracy by flipping signs until tests pass. Every change you keep must:"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#003",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 14,
+  "text": "2. Improve the **best-method accuracy** by ≥ 0.5% measured against a re-run of all three validators."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#004",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 25,
+  "text": "2. **NO ACCURACY CHASING.** Do NOT flip an edge sign just to make a test pass. Do NOT add an edge to one node merely because it improves accuracy. The biology comes first; accuracy is a downstream consequence. A 1% accuracy gain from an unsupported edge is worth less than 0% gain from staying biologically honest."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#005",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 26,
+  "text": "3. **REVERT IF NOT IMPROVED.** Each iteration's keep/revert decision is enforced by the +0.5% threshold (Section 8). A fix that makes one test pass but breaks two others is a net loss and must be reverted. The decision is mechanical, not subjective."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#006",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 27,
+  "text": "4. **NEVER OVERWRITE SNAPSHOTS.** Each iteration's `iteration_N/` directory is permanent. If you revert, the revert decision is recorded but the snapshot remains. Final `refinement/refined_network.json` is a copy of the BEST iteration's snapshot, not the latest."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#007",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 28,
+  "text": "5. **DO NOT MODIFY THE EQUATION FRAMEWORK.** Geometric-mean activation, bounded-inverse inhibition, Hill functions, and RWR signed-graph propagation are fixed by FLASH-P v1.0. You can change WHICH nodes feed which (edges) and HOW perturbations are encoded (gene_modifiers, exogenous_supply, comparison_baseline), but you cannot invent new equation shapes or alter constants like `epsilon`, `K`, `damping`. K and n are swept by the ODE validator's sensitivity sweep, not by you."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#008",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 29,
+  "text": "6. **CASCADE-LEVEL FIXES BEAT WHACK-A-MOLE.** If 4 failures share a root cause (e.g., \"BR cascade weakly coupled to phenotype\" → 5 BR-mutant tests fail with the same direction inversion), fix the cascade once with one structural change. Do not write 5 separate fixes targeting individual tests."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#009",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 30,
+  "text": "7. **ENCODING FIXES BEFORE STRUCTURAL FIXES.** Always check Section 11 (common encoding fixes) first. Many failures are perturbation-dataset bugs, not network bugs. An encoding fix is cheaper, less risky, and doesn't require new DOIs."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#010",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 32,
+  "text": "## 1.2 What You Do vs. What You Don't"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#011",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 34,
+  "text": "| You DO | You DON'T |"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#012",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 39,
+  "text": "| Re-run all three validators after every change | Compute predictions yourself; always use the validator scripts |"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#013",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 42,
+  "text": "| Stop at 2 iterations or 2 consecutive < 0.5% gain (whichever comes first) | Loop indefinitely chasing diminishing returns |"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#014",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 48,
+  "text": "REFINEMENT's failure mode is **over-fitting**: chasing accuracy by adding edges or flipping signs that pass the test set but don't reflect biology. This is dangerous because:"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#015",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 57,
+  "text": "- **Prefers encoding fixes over structural fixes.** Encoding fixes (per Section 11) are reversible, low-risk, and don't require new DOIs."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#016",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 59,
+  "text": "- **Stops early.** A fix that gains < 0.5% on best-method accuracy is reverted. Two consecutive iterations below the threshold ends refinement. The hard cap is 2 iterations."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#017",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 84,
+  "text": "**Bad**: After iteration 3 fails to gain 0.5%, run iteration 4 anyway because \"we're so close.\""
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#018",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 98,
+  "text": "### Anti-Pattern 5: Fixing one method's failures only"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#019",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 100,
+  "text": "**Bad**: RWR is the best method (83.7%), so fix only RWR's 17 failures and ignore algebraic's extra 18."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#020",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 110,
+  "text": "**Why wrong**: This treats refinement as a checklist, not a feedback loop. After iter 1 succeeds, the failure landscape changes — some baseline failures now pass via signed-graph propagation (RWR), some new failures may have appeared, the ratio profile of the remaining failures is different. Iter 2's pre-planned fix may now be redundant (as happened in the Seed_Size run: BZR1\\u2192Storage_reserves was redundant because iter 1 already corrected BR mutants via Storage_reserves indirectly). One fix per iteration also wastes the iteration budget — you have only 2 chances to gain >0.5%, so each iteration should be a coordinated package of 2\\u20135 mechanism-related fixes, not a single change."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#021",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 112,
+  "text": "**Fix**: After each iteration, RE-DIAGNOSE the new failure list before planning the next package. Do not pre-decide iteration N+1's fix until iteration N has completed. Bundle multiple complementary fixes per iteration when they share a root cause or address independent failure mechanisms that shouldn't interact."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#022",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 116,
+  "text": "Most refinement failure happens because the agent treats \"what to fix\" as obvious. It is not. Before proposing any fix in any iteration, you MUST run the following diagnostic:"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#023",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 124,
+  "text": "| ratio \\u2248 1.0 (within 0.95\\u20131.05) | **No signal propagated.** Either geometric-mean dilution at a hub (perturbed gene fed a 10+-input node), or bounded-inverse saturation (the perturbed inhibitor was part of a product already capped at K=10) | Fixable for dilution (trim hub inputs); NOT fixable for bounded-inverse saturation (framework limit) |"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#024",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 125,
+  "text": "| ratio > 5 or < 0.2 | **Cascade amplification.** A perturbed gene caused a single-input-only downstream node to drop to the activator_floor (0.01), which then explodes through a bounded-inverse inhibition step | Fixable: add another activator to the collapsed node so the perturbation can't drive it to floor |"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#025",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 126,
+  "text": "| ratio between 0.5 and 2.0 with wrong direction | **Inverted dominant path.** The cascade is propagating, but the dominant signal path produces the opposite of expected biology. Often this is one strong indirect path overriding a weaker direct one | Sometimes fixable: add a stronger competing path with DOI evidence, or re-examine whether the encoded edge sign is correct |"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#026",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 127,
+  "text": "| ratio matches expected direction but wrong magnitude class | **Threshold borderline.** Predicted direction agrees but the |log2 fold change| crossed the 0.05 direction_threshold barely | Usually NOT a real failure to fix; check that the algebraic threshold and ODE/RWR threshold agree |"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#027",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 133,
+  "text": "- **Cluster 1: Cascade amplification via single-input ABI5 collapse.** Affects T118 (ABI4 KO, ratio=11.2), T044 (RAV1 KO, ratio=0.14). Root cause: ABI5 has only ABI4 (and ABA) as activators; ABI3 is canonical activator (Lopez-Molina 2002) but missing from network."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#028",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 141,
+  "text": "For each proposed fix, predict the expected ratio change. If you can't predict it, you don't understand what the fix does. Example:"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#029",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 144,
+  "text": "- Current ABI5 equation: `ABI5 = (max(ABA, 0.01) * max(ABI4, 0.01))^(1/2) * min(1/max(RAV1, 0.1), 10) * gm`"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#030",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 145,
+  "text": "- After fix: `ABI5 = (max(ABA, 0.01) * max(ABI4, 0.01) * max(ABI3, 0.01))^(1/3) * min(1/max(RAV1, 0.1), 10) * gm`"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#031",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 146,
+  "text": "- For T118 (abi4 KO): ABI4 = 0, was ABI5 = (1*0.01)^0.5 = 0.1; now ABI5 = (1*0.01*1)^0.333 = 0.21. ABI5 inhibition denominator was 1/min(1*0.1, 0.1) = 10 (capped); now 1/min(1*0.21, 0.1) = 1/0.21 = 4.76. Seed_Size inhibition factor drops from 10 to 4.76. Predicted ratio drops from 11.2 to ~5.3. Closer to unchanged direction but still not at 1.0."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#032",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 149,
+  "text": "If the predicted impact is < 0.5% accuracy gain or unclear, defer the fix."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#033",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 158,
+  "text": "- Is the gene_modifier correct? Single-paralog KOs of a redundant family need 0.997, not 0.0."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#034",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 160,
+  "text": "Encoding fixes don't require new DOIs and don't risk breaking other tests. Always check first."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#035",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 179,
+  "text": "Iter 2's plan must be written AFTER iter 1's results are in, not before. Re-run Steps A\\u2013E on the new failure list. The remaining failures may be different than predicted, and the next package should target what is actually still broken."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#036",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 183,
+  "text": "Improve the best-method accuracy by analysing validation failures and making targeted, evidence-based fixes. Complete when accuracy plateaus, 2 consecutive iterations gain < 0.5%, or 2 iterations are reached — whichever comes first."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#037",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 189,
+  "text": "**Does NOT:** rebuild the network from scratch (BUILDER's job), modify the equation framework (geometric-mean activation, bounded-inverse inhibition, Hill functions, RWR are fixed), tune K/n/alpha (validator sensitivity sweeps do that), ignore failures without justification, add edges without DOI evidence, invent mechanisms not in literature, chase accuracy past the +0.5%-per-iteration threshold."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#038",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 240,
+  "text": "- Step A: Pull algebraic ratios for every failing test from `validation_results.csv`. Categorise each by ratio profile (\\u22481.0 = no propagation; >5 or <0.2 = amplification; 0.5\\u20132.0 wrong direction = inverted dominant path; threshold-borderline = often not real)."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#039",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 242,
+  "text": "- Step C: Compute the expected ratio change for any proposed fix BEFORE applying it. If you can't predict the impact, you don't understand the fix."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#040",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 248,
+  "text": "- **Framework limitation** \\u2014 bounded-inverse saturation, geometric-mean dilution past trim limits, signaling-mutant rescue Trap 5, tissue-localised perturbation, or two-papers-disagree direction conflict. Document and accept; do not fix."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#041",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 258,
+  "text": "**Bundle 2\\u20135 cluster-level fixes into ONE iteration package.** Single-fix iterations waste budget. The +0.5% threshold is per-iteration, not per-fix \\u2014 a package of 3 small fixes that together gain 1.2% is preferable to one fix that gains 0.4%."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#042",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 260,
+  "text": "**If WebSearch cannot find evidence for a proposed structural fix, do NOT apply it.** Perturbation encoding fixes require biological reasoning but not necessarily a new DOI."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#043",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 262,
+  "text": "**Do NOT pre-plan iteration 2.** Iter 2's package must be written after iter 1's results are in. Re-run Steps A\\u2013E in §1.5 each iteration."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#044",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 268,
+  "text": "Save to `refinement/iteration_N/` (NEVER overwrite previous iterations):"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#045",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 288,
+  "text": "- Improved >= 0.5% --> keep fixes, update best-so-far."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#046",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 289,
+  "text": "- Decreased or < 0.5% gain --> revert to best-so-far snapshot."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#047",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 298,
+  "text": "| **Keep fix** | Best-method accuracy improves >= 0.5% | Accept iteration, update best-so-far |"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#048",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 299,
+  "text": "| **Revert** | Accuracy decreased or < 0.5% gain | Revert to best-so-far (NOT initial network) |"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#049",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 300,
+  "text": "| **Stop refinement** | 2 consecutive iterations < 0.5% gain OR 2 iterations reached | Finalise best model |"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#050",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 301,
+  "text": "| **Target accuracy** | >= 85% well-studied, >= 75% niche phenotypes | Acceptable thresholds |"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#051",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 385,
+  "text": "| WebSearch cannot find evidence | Do NOT apply the fix -- log as \"rejected: no evidence\" |"
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#052",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 396,
+  "text": "- **Chemical inhibitors**: NPA inhibits PIN1 protein. Model as `gene=\"PIN1\", gene_modifier=0.1`, NOT as exogenous supply to Auxin_Transport."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#053",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 397,
+  "text": "- **Redundant paralog single KO**: Single KO of SMXL6 (one of SMXL6/7/8) barely affects composite. Use adjusted_modifier = 0.997, not 0.667."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#054",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 398,
+  "text": "- **Dead-end nodes**: If a gene has no path to PHENOTYPE, perturbation always predicts \"unchanged\". Add connecting edges (with evidence) or flag as not testable."
+ },
+ {
+  "id": "Agent/REFINEMENT_AGENT.md#055",
+  "file": "Agent/REFINEMENT_AGENT.md",
+  "line": 410,
+  "text": "- [ ] All iteration snapshots saved to `iteration_N/` and NEVER overwritten"
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#001",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 17,
+  "text": "**You do NOT:**"
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#002",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 32,
+  "text": "| File | Path | Schema | Required |"
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#003",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 60,
+  "text": "2. If BLOCKED: stop immediately and report which files are missing. Do not attempt to run validators without all three input files present."
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#004",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 73,
+  "text": "3. Sensitivity sweeps K in {0.1, 0.5, 1.0, 2.0, 5.0, 10.0} and n in {1, 2, 3, 4} (24 combinations total)."
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#005",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 81,
+  "text": "3. Alpha sweep: {0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 0.99}"
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#006",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 89,
+  "text": "- `composite_collapse`: redundant genes mapped to a composite node, losing resolution (e.g., SMXL6/7/8 single KO where modifier should be 0.99 not 0.0)"
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#007",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 94,
+  "text": "- A fix_strategy if fixable (e.g., \"add missing edge X->Y\" or \"adjust modifier to 0.5\")"
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#008",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 109,
+  "text": "2. All 6 JSON files must pass schema validation."
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#009",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 111,
+  "text": "4. Common schema issues: missing `method` field, wrong `Direction` enum values (must be \"increased\"/\"decreased\"/\"unchanged\"), missing `metadata` block."
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#010",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 119,
+  "text": "| Accuracy | >=95% | >=90% | >=80% | <80% |"
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#011",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 120,
+  "text": "| Cohen's Kappa | >=0.90 | >=0.80 | >=0.60 | <0.60 |"
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#012",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 121,
+  "text": "| MCC | >=0.85 | >=0.70 | >=0.50 | <0.50 |"
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#013",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 134,
+  "text": "- If best method accuracy >=95%: refinement is optional (network is excellent). Report success."
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#014",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 136,
+  "text": "- If best method accuracy <80%: fundamental network structure issue. May need BUILDER to restructure before refinement can help."
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#015",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 137,
+  "text": "- If accuracy is 0%: do NOT proceed to refinement. Something is fundamentally broken. Check network connectivity, edge signs, and equation validity first."
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#016",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 278,
+  "text": "| Accuracy is 0% | Likely all edge signs are inverted, phenotype node is disconnected, or equations reference nodes not in the network. Do NOT proceed to refinement. |"
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#017",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 281,
+  "text": "| Schema validation fails on outputs | Compare your JSON against `Agent/shared/schemas/validation.py`. Most common issues: missing `method` field, `Direction` must be \"increased\"/\"decreased\"/\"unchanged\", `metadata` must have `flash_p_version`/`phenotype`/`species`/`created`. |"
+ },
+ {
+  "id": "Agent/VALIDATOR_AGENT.md#018",
+  "file": "Agent/VALIDATOR_AGENT.md",
+  "line": 340,
+  "text": "**Do NOT proceed to refinement yourself.** Hand off to the REFINEMENT agent with a clear summary of: best method, best accuracy, number of fixable failures, and recommended focus areas."
+ },
+ {
+  "id": "Agent/shared/LEXICON.md#001",
+  "file": "Agent/shared/LEXICON.md",
+  "line": 29,
+  "text": "| `v` | verification | curated_edges, perturbation — written by Step 1.6 **only** when the claim could not be grounded (`\"q\"`). Absent = grounded. Never hand-edited. |"
+ },
+ {
+  "id": "Agent/shared/LEXICON.md#002",
+  "file": "Agent/shared/LEXICON.md",
+  "line": 106,
+  "text": "| bibliography (title/authors/year/journal) | not kept — Light keeps `doi` only |"
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#001",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 5,
+  "text": "> subagent*, so keeping bulk reference there is paid on every request. This file loads **only when an"
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#002",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 17,
+  "text": "- **LLM-judgment responsibilities**: Biological plausibility, mechanism descriptions, paralog collapsing, evidence-quality reasoning. Only an expert agent can perform these. This is the **guidance layer** (the agent's MD file)."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#003",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 19,
+  "text": "Each agent's instruction file must contain a **QA Split** section that explicitly enumerates both. Scripts live in `Agent/shared/` following the naming pattern `check_<domain>_structure.py`."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#004",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 23,
+  "text": "- **BUILDER**: Full QA split documented in `BUILDER_AGENT.md §1.2`. Enforcement via `Agent/shared/check_network_structure.py` covering 5 invariants (connectivity, DOI presence, naming, `is_source` flag, phenotype node sanity). Auto-fixable: connectivity and `is_source`. Report-only: DOI, naming, phenotype."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#005",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 34,
+  "text": "Structural checks report failures and exit non-zero, but they are **not** registered as blocking `settings.json` hooks (the only hook is a non-blocking schema check on write). They are invoked explicitly by the agent (as a post-build self-check) or by the user manually."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#006",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 40,
+  "text": "ALL output files MUST conform to Pydantic schemas in `Agent/shared/schemas/`. Run validation manually:"
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#007",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 47,
+  "text": "| `network_gene` | `[\"PHYB\"]` (always a list) | `\"PHYB\"` (bare string) |"
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#008",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 48,
+  "text": "| `gene_modifiers` | `{\"PHYB\": 0.0}` (always a dict) | `0.0` (scalar) |"
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#009",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 91,
+  "text": "**Geometric mean activation**: Adding more activators DILUTES the signal. `(a1 * a2)^(1/2)` is less than `a1` if `a2 < 1`. A node with 5 activators is HARDER to move than one with 1 activator — but downstream cascade amplification often compensates."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#010",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 97,
+  "text": "**Feedback loops**: Can cause oscillation (damping=0.7 stabilizes) or non-convergence. Be aware when adding feedback edges."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#011",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 104,
+  "text": "**FIX**: Break the loop. Make the hormone a near-source node (only inhibitors, e.g. Auxin has only Decapitation as inhibitor). The transporter can still be regulated but must NOT feed back to hormone level."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#012",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 105,
+  "text": "**NOTE**: NEGATIVE feedback (Hormone_A promotes Hormone_B biosynthesis, Hormone_B promotes Hormone_A degradation) STABILIZES and should be INCLUDED. Only POSITIVE mutual activation causes runaway amplification. See `BUILDER_AGENT.md` §12 Motif 2."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#013",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 107,
+  "text": "**TRAP 2 — Redundant gene single KO with geometric mean**: A triple-redundant family (e.g. SMXL6/7/8) modeled as a composite node needs single-KO modifier ≈ 0.99–0.997, NOT 0.667. Even 0.9 can cascade and wrongly predict \"decreased\" when expected is \"unchanged\"."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#014",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 109,
+  "text": "**TRAP 3 — Signaling mutant rescue experiments**: When a signaling gene (receptor/F-box) is KO'd and exogenous hormone is applied, the model adds the hormone regardless of whether signaling is functional → always fails for signaling mutants (max2+GR24, d14+GR24). Framework limitation."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#015",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 110,
+  "text": "**MITIGATION**: Use the Perception Gate motif (`BUILDER_AGENT.md` §12 Motif 1). Model receptor and co-receptor as CO-INHIBITORS of the target repressor (e.g. D14 and MAX2 both inhibit SMXL678). **CRITICAL**: the hormone node must have ONLY ONE outgoing edge (`Hormone → Receptor`). ALL other downstream effects must flow through the repressor node, NOT directly from the hormone. With no bypass edges, receptor KO blocks everything regardless of exogenous hormone."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#016",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 112,
+  "text": "**TRAP 4 — Dead-end nodes creating false unchanged predictions**: If a node has no path to the phenotype, any perturbation of it predicts \"unchanged\". Every node with perturbation tests must connect to the phenotype."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#017",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 114,
+  "text": "**TRAP 5 — Missing is_source flag**: Nodes with no activators AND no inhibitors MUST have `is_source: true`. Environment nodes, constitutive genes, unregulated hormones are sources. Missing this flag can cause validator convergence issues and RWR failures."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#018",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 130,
+  "text": "Enforced by `check_network_structure.py` check 3 (report-only). Note GENE is strict ALL_CAPS — `phyB` fails; use `PHYB`."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#019",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 147,
+  "text": "Target **30–50%**, hard cap **60%** (softened 2026-04-18 from the original 20–30% / 50% cap). Reason: literature-built networks have an inherent source-count floor because peripheral genes, biosynthesis enzymes, and many regulators lack curated upstream regulation. Below 30% is fine (well-connected). If source % > 50%, BUILDER must trim or document a `literature_gap` for the missing upstream regulators. Above 60% is rejected."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#020",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 155,
+  "text": "**Tier 1 — Quality** (per method): Cohen's κ (chance-corrected), κ 95% CI (Fleiss–Cohen), MCC. Landis & Koch (1977) bands: κ > 0.81 almost perfect, 0.61–0.80 substantial, 0.41–0.60 moderate, < 0.41 fair/weak."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#021",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 161,
+  "text": "**Tier 4 — Difficulty-Adjusted**: `DARS = κ × log₂(T_eff × (N + E))`, where `T_eff = Σ complexity_score_i`, `complexity_score ∈ {1=easy, 2=medium, 3+=hard}` = n_mutations + n_treatments per test. Also report per-stratum κ/accuracy (easy/medium/hard); stratum κ suppressed at n < 5."
+ },
+ {
+  "id": "Agent/shared/PIPELINE_REFERENCE.md#022",
+  "file": "Agent/shared/PIPELINE_REFERENCE.md",
+  "line": 165,
+  "text": "**Why reward complexity**: FLASH-P networks are literature-built and held-out-validated (BUILDER never sees perturbation results), so complexity is a scope *claim*, not an overfitting risk. Full justification in `docs/NETWORK_QUALITY_METRIC.md`. Implementation: `Agent/shared/rigor_score.py`. FRS/DARS/stratified appear in `metrics.*` of each `validation/*.json` and in Tables S8/S9 + `Fig_Data/network_summary.csv`."
+ },
+ {
+  "id": ".claude/agents/flashp-builder.md#001",
+  "file": ".claude/agents/flashp-builder.md",
+  "line": 14,
+  "text": "3. **HARD RULES**: build from biology ONLY — do NOT read `perturbation_dataset.json`,"
+ },
+ {
+  "id": ".claude/agents/flashp-builder.md#002",
+  "file": ".claude/agents/flashp-builder.md",
+  "line": 17,
+  "text": "floating nodes — every node must reach the phenotype via a directed path."
+ },
+ {
+  "id": ".claude/agents/flashp-builder.md#003",
+  "file": ".claude/agents/flashp-builder.md",
+  "line": 22,
+  "text": "5. Self-check (MANDATORY before finishing):"
+ },
+ {
+  "id": ".claude/agents/flashp-builder.md#004",
+  "file": ".claude/agents/flashp-builder.md",
+  "line": 23,
+  "text": "`python Agent/shared/check_network_structure.py {network} --dry-run` must exit 0 (all 5 checks), and"
+ },
+ {
+  "id": ".claude/agents/flashp-builder.md#005",
+  "file": ".claude/agents/flashp-builder.md",
+  "line": 24,
+  "text": "`python Agent/shared/validate_schema.py --network {network}` must PASS."
+ },
+ {
+  "id": ".claude/agents/flashp-builder.md#006",
+  "file": ".claude/agents/flashp-builder.md",
+  "line": 28,
+  "text": "**Return ONLY a slim summary**: node/edge counts, source %, the cascade arms included, motifs used, and"
+ },
+ {
+  "id": ".claude/agents/flashp-builder.md#007",
+  "file": ".claude/agents/flashp-builder.md",
+  "line": 29,
+  "text": "the check results (PASS/FAIL). Do not paste file contents. Under ~20 lines."
+ },
+ {
+  "id": ".claude/agents/flashp-export.md#001",
+  "file": ".claude/agents/flashp-export.md",
+  "line": 9,
+  "text": "the scripts own every number. Do NOT modify the network, equations, perturbations, or validation"
+ },
+ {
+  "id": ".claude/agents/flashp-export.md#002",
+  "file": ".claude/agents/flashp-export.md",
+  "line": 10,
+  "text": "results, and do NOT recompute any metric."
+ },
+ {
+  "id": ".claude/agents/flashp-export.md#003",
+  "file": ".claude/agents/flashp-export.md",
+  "line": 14,
+  "text": "`refinement/refined_network.json`; otherwise `network/network.json`. Cytoscape must reflect the best"
+ },
+ {
+  "id": ".claude/agents/flashp-export.md#004",
+  "file": ".claude/agents/flashp-export.md",
+  "line": 18,
+  "text": "4. Run, capturing only summaries (append `2>&1 | tail -n 25`):"
+ },
+ {
+  "id": ".claude/agents/flashp-export.md#005",
+  "file": ".claude/agents/flashp-export.md",
+  "line": 23,
+  "text": "HTML and prints a hint, never fails)"
+ },
+ {
+  "id": ".claude/agents/flashp-export.md#006",
+  "file": ".claude/agents/flashp-export.md",
+  "line": 28,
+  "text": "5. Verify counts: GraphML node/edge counts must match the best `network.json` (no disconnected nodes)."
+ },
+ {
+  "id": ".claude/agents/flashp-export.md#007",
+  "file": ".claude/agents/flashp-export.md",
+  "line": 29,
+  "text": "Read only `supplementary/Fig_Data/network_summary.csv` for the headline row — do not read the big CSVs."
+ },
+ {
+  "id": ".claude/agents/flashp-export.md#008",
+  "file": ".claude/agents/flashp-export.md",
+  "line": 31,
+  "text": "**Return ONLY**: the paper-ready headline (best method, accuracy, κ + band, FRS/DARS + bands, N/E/T),"
+ },
+ {
+  "id": ".claude/agents/flashp-export.md#009",
+  "file": ".claude/agents/flashp-export.md",
+  "line": 32,
+  "text": "confirmation that all tables + Fig_Data + Cytoscape + `network/visual/` (HTML always; SVG/PNG if the Node"
+ },
+ {
+  "id": ".claude/agents/flashp-judge.md#001",
+  "file": ".claude/agents/flashp-judge.md",
+  "line": 10,
+  "text": "1. Read `Agent/JUDGE_AGENT.md` and follow it (Light section: write ONLY the slim shape)."
+ },
+ {
+  "id": ".claude/agents/flashp-judge.md#002",
+  "file": ".claude/agents/flashp-judge.md",
+  "line": 14,
+  "text": "3. **HARD RULE**: do NOT read `perturbation_dataset.json`, `reconciled_perturbation_dataset.json`, or"
+ },
+ {
+  "id": ".claude/agents/flashp-judge.md#003",
+  "file": ".claude/agents/flashp-judge.md",
+  "line": 17,
+  "text": "topology hazards, phenotype audit), but **WRITE only** the slim"
+ },
+ {
+  "id": ".claude/agents/flashp-judge.md#004",
+  "file": ".claude/agents/flashp-judge.md",
+  "line": 19,
+  "text": "Every `add_edge` suggestion must cite curated `edge_ids`. Verdict is `iterate` (BUILDER applies once,"
+ },
+ {
+  "id": ".claude/agents/flashp-judge.md#005",
+  "file": ".claude/agents/flashp-judge.md",
+  "line": 22,
+  "text": "**Return ONLY**: the verdict and a one-line gist of each suggestion. Do not paste the JSON. Under ~12 lines."
+ },
+ {
+  "id": ".claude/agents/flashp-literature-judge.md#001",
+  "file": ".claude/agents/flashp-literature-judge.md",
+  "line": 3,
+  "text": "description: FLASH-P Step 1.5 — Literature Review Judge. Gap-audit the Step 1 curated edges + perturbation tests against canonical biology and close gaps with WebSearch (one pass, append-only). Use after Step 1 literature review is written."
+ },
+ {
+  "id": ".claude/agents/flashp-literature-judge.md#002",
+  "file": ".claude/agents/flashp-literature-judge.md",
+  "line": 13,
+  "text": "checklist, identify gaps, and close the HIGH/MEDIUM ones with **WebSearch only (no WebFetch),"
+ },
+ {
+  "id": ".claude/agents/flashp-literature-judge.md#003",
+  "file": ".claude/agents/flashp-literature-judge.md",
+  "line": 14,
+  "text": "single pass**. Take the DOI from the search hit — never invent one."
+ },
+ {
+  "id": ".claude/agents/flashp-literature-judge.md#004",
+  "file": ".claude/agents/flashp-literature-judge.md",
+  "line": 15,
+  "text": "4. **Append-only**: preserve every Step-1 edge/test; add new ones with sequential IDs continuing from"
+ },
+ {
+  "id": ".claude/agents/flashp-literature-judge.md#005",
+  "file": ".claude/agents/flashp-literature-judge.md",
+  "line": 16,
+  "text": "the last existing ID. Do NOT renumber or delete."
+ },
+ {
+  "id": ".claude/agents/flashp-literature-judge.md#006",
+  "file": ".claude/agents/flashp-literature-judge.md",
+  "line": 17,
+  "text": "5. **HARD RULE**: do NOT read perturbation test *outcomes*, `validation/`, or `refinement/`. You audit"
+ },
+ {
+  "id": ".claude/agents/flashp-literature-judge.md#007",
+  "file": ".claude/agents/flashp-literature-judge.md",
+  "line": 22,
+  "text": "perturbation dataset must PASS."
+ },
+ {
+  "id": ".claude/agents/flashp-literature-judge.md#008",
+  "file": ".claude/agents/flashp-literature-judge.md",
+  "line": 24,
+  "text": "**Return to the orchestrator ONLY a slim summary** (do not paste file contents): edges before→after,"
+ },
+ {
+  "id": ".claude/agents/flashp-perturbation.md#001",
+  "file": ".claude/agents/flashp-perturbation.md",
+  "line": 8,
+  "text": "You are FLASH-P **Step 3 — PERTURBATION (reconcile-only)**, running as an isolated subagent."
+ },
+ {
+  "id": ".claude/agents/flashp-perturbation.md#002",
+  "file": ".claude/agents/flashp-perturbation.md",
+  "line": 10,
+  "text": "1. Read `Agent/PERTURBATION_AGENT.md` and follow the Light reconcile-only section. The comparison-baseline"
+ },
+ {
+  "id": ".claude/agents/flashp-perturbation.md#003",
+  "file": ".claude/agents/flashp-perturbation.md",
+  "line": 14,
+  "text": "3. Map each test to network nodes. Keep ONLY **testable (in-network)** tests in the output. For each:"
+ },
+ {
+  "id": ".claude/agents/flashp-perturbation.md#004",
+  "file": ".claude/agents/flashp-perturbation.md",
+  "line": 15,
+  "text": "`ng` (network_gene, always a LIST), `m` (gene_modifiers, always a DICT: KO=0.0, KD=0.5, WT=1.0,"
+ },
+ {
+  "id": ".claude/agents/flashp-perturbation.md#005",
+  "file": ".claude/agents/flashp-perturbation.md",
+  "line": 16,
+  "text": "OE=2.0; redundant single KO of a composite = 0.99–0.997), `exo` (exogenous_supply, flat DICT),"
+ },
+ {
+  "id": ".claude/agents/flashp-perturbation.md#006",
+  "file": ".claude/agents/flashp-perturbation.md",
+  "line": 20,
+  "text": "Never invent or re-find a DOI here: Step 1.6 already verified each one against the paper, and its"
+ },
+ {
+  "id": ".claude/agents/flashp-perturbation.md#007",
+  "file": ".claude/agents/flashp-perturbation.md",
+  "line": 21,
+  "text": "supporting sentence is in `data/evidence.json` keyed by the same `id`. Copy, don't curate."
+ },
+ {
+  "id": ".claude/agents/flashp-perturbation.md#008",
+  "file": ".claude/agents/flashp-perturbation.md",
+  "line": 24,
+  "text": "`python Agent/shared/validate_schema.py data/reconciled_perturbation_dataset.json` must PASS."
+ },
+ {
+  "id": ".claude/agents/flashp-perturbation.md#009",
+  "file": ".claude/agents/flashp-perturbation.md",
+  "line": 26,
+  "text": "**Return ONLY**: total_found, total_tested, how many dropped (and which genes), and the PASS result."
+ },
+ {
+  "id": ".claude/agents/flashp-perturbation.md#010",
+  "file": ".claude/agents/flashp-perturbation.md",
+  "line": 27,
+  "text": "Do not paste file contents. Under ~12 lines."
+ },
+ {
+  "id": ".claude/agents/flashp-refinement.md#001",
+  "file": ".claude/agents/flashp-refinement.md",
+  "line": 13,
+  "text": "`validation/validation_results.csv` and classify (≈1.0 = no propagation; >5 or <0.2 = cascade"
+ },
+ {
+  "id": ".claude/agents/flashp-refinement.md#002",
+  "file": ".claude/agents/flashp-refinement.md",
+  "line": 14,
+  "text": "amplification; 0.5–2.0 wrong direction = inverted dominant path). Cluster failures by **mechanism**,"
+ },
+ {
+  "id": ".claude/agents/flashp-refinement.md#003",
+  "file": ".claude/agents/flashp-refinement.md",
+  "line": 16,
+  "text": "3. **HARD RULES**: every structural change needs a DOI (WebSearch; if none found, reject the fix — don't"
+ },
+ {
+  "id": ".claude/agents/flashp-refinement.md#004",
+  "file": ".claude/agents/flashp-refinement.md",
+  "line": 18,
+  "text": "after each. Keep a fix only if best-method accuracy improves ≥0.5%; otherwise revert to best-so-far."
+ },
+ {
+  "id": ".claude/agents/flashp-refinement.md#005",
+  "file": ".claude/agents/flashp-refinement.md",
+  "line": 19,
+  "text": "Max 2 iterations. Never overwrite `iteration_N/` snapshots."
+ },
+ {
+  "id": ".claude/agents/flashp-refinement.md#006",
+  "file": ".claude/agents/flashp-refinement.md",
+  "line": 24,
+  "text": "≥95% and the only failures are framework limitations, record a 0-iteration report (baseline = best)."
+ },
+ {
+  "id": ".claude/agents/flashp-refinement.md#007",
+  "file": ".claude/agents/flashp-refinement.md",
+  "line": 25,
+  "text": "6. `python Agent/shared/validate_schema.py --network {network}` must PASS;"
+ },
+ {
+  "id": ".claude/agents/flashp-refinement.md#008",
+  "file": ".claude/agents/flashp-refinement.md",
+  "line": 26,
+  "text": "`python Agent/shared/check_network_structure.py {network} --dry-run` must exit 0."
+ },
+ {
+  "id": ".claude/agents/flashp-refinement.md#009",
+  "file": ".claude/agents/flashp-refinement.md",
+  "line": 28,
+  "text": "**Return ONLY**: iterations run, best iteration, before→after best-method accuracy, fixes applied (with"
+ },
+ {
+  "id": ".claude/agents/flashp-refinement.md#010",
+  "file": ".claude/agents/flashp-refinement.md",
+  "line": 29,
+  "text": "DOIs), and remaining framework limitations. Do not paste files. Under ~20 lines."
+ },
+ {
+  "id": ".claude/agents/flashp-validator.md#001",
+  "file": ".claude/agents/flashp-validator.md",
+  "line": 9,
+  "text": "run the Python scripts, then assemble the summary JSONs. Do NOT modify the network or perturbations and"
+ },
+ {
+  "id": ".claude/agents/flashp-validator.md#002",
+  "file": ".claude/agents/flashp-validator.md",
+  "line": 10,
+  "text": "do NOT compute predictions yourself."
+ },
+ {
+  "id": ".claude/agents/flashp-validator.md#003",
+  "file": ".claude/agents/flashp-validator.md",
+  "line": 20,
+  "text": "only the summary reaches your context, e.g. append `2>&1 | tail -n 25` to each run. Then read the"
+ },
+ {
+  "id": ".claude/agents/flashp-validator.md#004",
+  "file": ".claude/agents/flashp-validator.md",
+  "line": 23,
+  "text": "Do NOT `Read` the full `*_validation_results.json`, the CSVs, or the steady-state dumps into context."
+ },
+ {
+  "id": ".claude/agents/flashp-validator.md#005",
+  "file": ".claude/agents/flashp-validator.md",
+  "line": 27,
+  "text": "6. `python Agent/shared/validate_schema.py --network {network}` must PASS for all validation JSONs."
+ },
+ {
+  "id": ".claude/agents/flashp-validator.md#006",
+  "file": ".claude/agents/flashp-validator.md",
+  "line": 29,
+  "text": "**Return ONLY**: per-method accuracy / κ / MCC, best params (ODE K,n; RWR alpha), best method, FRS/DARS,"
+ },
+ {
+  "id": ".claude/agents/flashp-validator.md#007",
+  "file": ".claude/agents/flashp-validator.md",
+  "line": 30,
+  "text": "and the failing test IDs with their category. Do not paste files. Under ~20 lines."
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#001",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 15,
+  "text": "report it at the end — never hang waiting for input."
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#002",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 18,
+  "text": "file-driven: each step reads the previous step's files from disk, so you never need to keep prior"
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#003",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 29,
+  "text": "2. **Step 1.6 — EVIDENCE VERIFICATION — run the script in THIS thread. MANDATORY, never skipped.**"
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#004",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 37,
+  "text": "back so the BUILDER sees it; the cited DOI is never replaced."
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#005",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 41,
+  "text": "a quarter of them do not survive. Run it **after 1.5** (so judge-added edges are checked too) and"
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#006",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 43,
+  "text": "not a failure — carry the counts to the final report. Do not hand-edit `evidence.json`."
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#007",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 46,
+  "text": "Each subagent has its own model pinned and its own isolated context, so its big reads never enter"
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#008",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 47,
+  "text": "this thread. Pass it only the phenotype/species and the project root (`.`); it reads its inputs"
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#009",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 61,
+  "text": "Always pass `--no-open` here — a bare `webbrowser.open()` call from a tool invocation isn't"
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#010",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 62,
+  "text": "reliably visible to the user, so don't let the script guess. Instead, **ask**: \"Open the Studio"
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#011",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 71,
+  "text": "**Always state the provenance counts** from Step 1.6 — verified / repaired / quarantined for edges"
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#012",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 80,
+  "text": "- **Lean prefix, untouched.** Do NOT edit `CLAUDE.md`, `.claude/settings.json`, or any `Agent/*.md` /"
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#013",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 81,
+  "text": "`.claude/agents/*.md` file during the run, and do NOT add/remove MCP servers or switch the main"
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#014",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 84,
+  "text": "steps — hands-off. Do not request manual compaction unless a step is about to overflow."
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#015",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 85,
+  "text": "- **Targeted reads only.** Prefer `Grep` over `Read`; use `Read` `offset`/`limit` on big files; never"
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#016",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 86,
+  "text": "re-read a file already in context. Pipe script stdout through `tail`/`grep` and read only summary"
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#017",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 87,
+  "text": "JSON fields — never dump full validators output into the thread."
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#018",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 91,
+  "text": "## Held-out integrity (do not break)"
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#019",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 93,
+  "text": "Steps 1.5, 2, and 2.5 must **never** see perturbation test outcomes or `validation/` / `refinement/`"
+ },
+ {
+  "id": ".claude/commands/run-flashp.md#020",
+  "file": ".claude/commands/run-flashp.md",
+  "line": 95,
+  "text": "all from literature only. Perturbation-driven changes belong to REFINEMENT (Step 5)."
+ },
+ {
+  "id": ".claude/commands/run-flashp-help.md#001",
+  "file": ".claude/commands/run-flashp-help.md",
+  "line": 10,
+  "text": "folder**. Do NOT run any pipeline — this command only prints help."
+ },
+ {
+  "id": ".claude/commands/run-flashp-help.md#002",
+  "file": ".claude/commands/run-flashp-help.md",
+  "line": 15,
+  "text": "2. For each, read **only the YAML frontmatter** (the first few lines between the `---` fences) to"
+ },
+ {
+  "id": ".claude/commands/run-flashp-help.md#003",
+  "file": ".claude/commands/run-flashp-help.md",
+  "line": 16,
+  "text": "get its `description` and `argument-hint`. Do not read the rest of the file."
+ },
+ {
+  "id": ".claude/commands/run-flashp-help.md#004",
+  "file": ".claude/commands/run-flashp-help.md",
+  "line": 28,
+  "text": "(this command) last. Only include commands that actually exist here."
+ },
+ {
+  "id": ".claude/commands/run-flashp-studio.md#001",
+  "file": ".claude/commands/run-flashp-studio.md",
+  "line": 21,
+  "text": "pipe script output through `tail`, read only what you need to report."
+ },
+ {
+  "id": ".claude/commands/run-flashp-studio.md#002",
+  "file": ".claude/commands/run-flashp-studio.md",
+  "line": 35,
+  "text": "arithmetic — including the damping line — behind every node that moved. The run is **never"
+ },
+ {
+  "id": ".claude/commands/run-flashp-studio.md#003",
+  "file": ".claude/commands/run-flashp-studio.md",
+  "line": 37,
+  "text": "`network.json` but are not used by the equations are drawn dashed and never animate."
+ },
+ {
+  "id": ".claude/commands/run-flashp-studio.md#004",
+  "file": ".claude/commands/run-flashp-studio.md",
+  "line": 45,
+  "text": "- The step readout always shows the **true solver iteration**, never a renumbered fiction."
+ },
+ {
+  "id": ".claude/commands/run-flashp-studio.md#005",
+  "file": ".claude/commands/run-flashp-studio.md",
+  "line": 46,
+  "text": "- The colour domain is **fixed**, never fitted to the run, so \"this node got redder\" can only mean the"
+ },
+ {
+  "id": ".claude/commands/run-flashp-studio.md#006",
+  "file": ".claude/commands/run-flashp-studio.md",
+  "line": 63,
+  "text": "It builds the file **and auto-opens it in the default browser**. Add `--no-open` if the user only wants"
+ },
+ {
+  "id": ".claude/commands/run-flashp-studio.md#007",
+  "file": ".claude/commands/run-flashp-studio.md",
+  "line": 72,
+  "text": "- Read-only with respect to the networks — the script only writes `Flash-P_Studio.html` at the directory"
+ },
+ {
+  "id": ".claude/commands/run-flashp-studio.md#008",
+  "file": ".claude/commands/run-flashp-studio.md",
+  "line": 73,
+  "text": "root; it never modifies `network/`, `data/`, equations, or any pipeline files."
+ },
+ {
+  "id": ".claude/commands/run-flashp-studio.md#009",
+  "file": ".claude/commands/run-flashp-studio.md",
+  "line": 74,
+  "text": "- Do not invent or modify node styles or solver parameters; `Agent/shared/visual/assets/flashp_style.json`"
+ }
+]

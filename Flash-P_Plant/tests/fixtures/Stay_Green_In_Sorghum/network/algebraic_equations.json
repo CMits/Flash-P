@@ -1,0 +1,970 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-g13347c5e-dirty",
+    "build_variant": "debiasing",
+    "phenotype": "Stay Green",
+    "species": "Sorghum bicolor",
+    "created": "2026-08-12",
+    "total_equations": 92
+  },
+  "parameters": {
+    "epsilon": 0.1,
+    "K": 10.0,
+    "activator_floor": 0.01,
+    "damping": 0.7,
+    "direction_threshold": 0.05,
+    "max_iterations": 100,
+    "convergence_tolerance": 0.0001
+  },
+  "equations": [
+    {
+      "n": "Stay_Green",
+      "ty": "P",
+      "src": false,
+      "a": [
+        "Chlorophyll",
+        "Photosynthesis"
+      ],
+      "inh": [
+        "Leaf_Senescence"
+      ],
+      "f": "Stay_Green = (max(Chlorophyll, 0.01) * max(Photosynthesis, 0.01))^(1/2) * min(1/max(Leaf_Senescence, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Post_Anthesis_Drought",
+      "ty": "E",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "Post_Anthesis_Drought = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Nitrogen_Supply",
+      "ty": "E",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "Nitrogen_Supply = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Darkness",
+      "ty": "E",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "Darkness = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "High_Temperature",
+      "ty": "E",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "High_Temperature = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Leaf_Age",
+      "ty": "E",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "Leaf_Age = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "STG1",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "STG1 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "STG2",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "STG2 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "STG3",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "STG3 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "STG4",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "STG4 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Tillering",
+      "ty": "PR",
+      "src": false,
+      "a": [],
+      "inh": [
+        "STG1",
+        "STG2"
+      ],
+      "f": "Tillering = min(1/max(STG1 * STG2, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Canopy_Leaf_Area",
+      "ty": "PR",
+      "src": false,
+      "a": [
+        "Tillering"
+      ],
+      "inh": [
+        "STG1",
+        "STG2",
+        "STG3",
+        "STG4"
+      ],
+      "f": "Canopy_Leaf_Area = max(Tillering, 0.01)^(1/1) * min(1/max(STG1 * STG2 * STG3 * STG4, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Transpiration",
+      "ty": "PR",
+      "src": false,
+      "a": [
+        "Canopy_Leaf_Area"
+      ],
+      "inh": [],
+      "f": "Transpiration = max(Canopy_Leaf_Area, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Root_Water_Uptake",
+      "ty": "PR",
+      "src": false,
+      "a": [
+        "STG2"
+      ],
+      "inh": [],
+      "f": "Root_Water_Uptake = max(STG2, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Post_Anthesis_Water_Availability",
+      "ty": "PR",
+      "src": false,
+      "a": [
+        "Root_Water_Uptake"
+      ],
+      "inh": [
+        "Post_Anthesis_Drought",
+        "Transpiration"
+      ],
+      "f": "Post_Anthesis_Water_Availability = max(Root_Water_Uptake, 0.01)^(1/1) * min(1/max(Post_Anthesis_Drought * Transpiration, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "NCED3",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "NCED3 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "AAO3",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "AAO3 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ABA",
+      "ty": "H",
+      "src": false,
+      "a": [
+        "Post_Anthesis_Drought",
+        "NCED3",
+        "AAO3"
+      ],
+      "inh": [],
+      "f": "ABA = (max(Post_Anthesis_Drought, 0.01) * max(NCED3, 0.01) * max(AAO3, 0.01))^(1/3) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PYL",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "ABA"
+      ],
+      "inh": [],
+      "f": "PYL = max(ABA, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ABI1",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "PYL"
+      ],
+      "f": "ABI1 = min(1/max(PYL, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "SNRK2",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "ABI1"
+      ],
+      "f": "SNRK2 = min(1/max(ABI1, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ABF3",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "SNRK2"
+      ],
+      "inh": [],
+      "f": "ABF3 = max(SNRK2, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ABI5",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "SNRK2",
+        "PIF4"
+      ],
+      "inh": [],
+      "f": "ABI5 = (max(SNRK2, 0.01) * max(PIF4, 0.01))^(1/2) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "NAP",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "ABA"
+      ],
+      "inh": [],
+      "f": "NAP = max(ABA, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "SAG113",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "NAP"
+      ],
+      "inh": [],
+      "f": "SAG113 = max(NAP, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "IPT",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "IPT = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "CKX3",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "CKX3 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Cytokinin",
+      "ty": "H",
+      "src": false,
+      "a": [
+        "IPT"
+      ],
+      "inh": [
+        "CKX3"
+      ],
+      "f": "Cytokinin = max(IPT, 0.01)^(1/1) * min(1/max(CKX3, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "AHK3",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "Cytokinin"
+      ],
+      "inh": [],
+      "f": "AHK3 = max(Cytokinin, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ARR2",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "AHK3"
+      ],
+      "inh": [],
+      "f": "ARR2 = max(AHK3, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "CGA1",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "Cytokinin"
+      ],
+      "inh": [],
+      "f": "CGA1 = max(Cytokinin, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ACS2",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "WRKY71"
+      ],
+      "inh": [],
+      "f": "ACS2 = max(WRKY71, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ACO1",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "ACO1 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Ethylene",
+      "ty": "H",
+      "src": false,
+      "a": [
+        "ACS2",
+        "ACO1"
+      ],
+      "inh": [],
+      "f": "Ethylene = (max(ACS2, 0.01) * max(ACO1, 0.01))^(1/2) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ETR1",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "Ethylene"
+      ],
+      "f": "ETR1 = min(1/max(Ethylene, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "EIN2",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "WRKY71"
+      ],
+      "inh": [
+        "ETR1"
+      ],
+      "f": "EIN2 = max(WRKY71, 0.01)^(1/1) * min(1/max(ETR1, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "EIN3",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "EIN2",
+        "PIF4",
+        "PIF5"
+      ],
+      "inh": [
+        "SNRK1"
+      ],
+      "f": "EIN3 = (max(EIN2, 0.01) * max(PIF4, 0.01) * max(PIF5, 0.01))^(1/3) * min(1/max(SNRK1, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "miR164",
+      "ty": "R",
+      "src": false,
+      "a": [],
+      "inh": [
+        "Leaf_Age",
+        "EIN3"
+      ],
+      "f": "miR164 = min(1/max(Leaf_Age * EIN3, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ORE1",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "Leaf_Age",
+        "EIN3",
+        "WRKY71",
+        "PIF4",
+        "PIF5"
+      ],
+      "inh": [
+        "miR164"
+      ],
+      "f": "ORE1 = (max(Leaf_Age, 0.01) * max(EIN3, 0.01) * max(WRKY71, 0.01) * max(PIF4, 0.01) * max(PIF5, 0.01))^(1/5) * min(1/max(miR164, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Jasmonate",
+      "ty": "H",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "Jasmonate = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "COI1",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "Jasmonate"
+      ],
+      "inh": [],
+      "f": "COI1 = max(Jasmonate, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "JAZ",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "COI1"
+      ],
+      "f": "JAZ = min(1/max(COI1, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "MYC2",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "JAZ"
+      ],
+      "f": "MYC2 = min(1/max(JAZ, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ICS1",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "ICS1 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Salicylic_Acid",
+      "ty": "H",
+      "src": false,
+      "a": [
+        "ICS1"
+      ],
+      "inh": [],
+      "f": "Salicylic_Acid = max(ICS1, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "NPR1",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "Salicylic_Acid"
+      ],
+      "inh": [],
+      "f": "NPR1 = max(Salicylic_Acid, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "WRKY46",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "NPR1"
+      ],
+      "inh": [],
+      "f": "WRKY46 = max(NPR1, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "WRKY6",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "WRKY46"
+      ],
+      "inh": [
+        "DELLA"
+      ],
+      "f": "WRKY6 = max(WRKY46, 0.01)^(1/1) * min(1/max(DELLA, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ROS",
+      "ty": "M",
+      "src": false,
+      "a": [
+        "Post_Anthesis_Drought"
+      ],
+      "inh": [
+        "CAT2"
+      ],
+      "f": "ROS = max(Post_Anthesis_Drought, 0.01)^(1/1) * min(1/max(CAT2, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "CAT2",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "NAC075"
+      ],
+      "inh": [
+        "MYC2"
+      ],
+      "f": "CAT2 = max(NAC075, 0.01)^(1/1) * min(1/max(MYC2, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "NAC075",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "NAC075 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "WRKY25",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "ROS"
+      ],
+      "inh": [],
+      "f": "WRKY25 = max(ROS, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "WRKY18",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "WRKY18 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "WRKY53",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "WRKY25"
+      ],
+      "inh": [
+        "WRKY18"
+      ],
+      "f": "WRKY53 = max(WRKY25, 0.01)^(1/1) * min(1/max(WRKY18, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "WRKY71",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "WRKY71 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Photosynthesis",
+      "ty": "PR",
+      "src": false,
+      "a": [
+        "Chlorophyll",
+        "LHCB",
+        "RBCS"
+      ],
+      "inh": [
+        "Leaf_Senescence"
+      ],
+      "f": "Photosynthesis = (max(Chlorophyll, 0.01) * max(LHCB, 0.01) * max(RBCS, 0.01))^(1/3) * min(1/max(Leaf_Senescence, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Sugar",
+      "ty": "M",
+      "src": false,
+      "a": [
+        "Post_Anthesis_Drought",
+        "Photosynthesis"
+      ],
+      "inh": [],
+      "f": "Sugar = (max(Post_Anthesis_Drought, 0.01) * max(Photosynthesis, 0.01))^(1/2) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "HXK1",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "Sugar"
+      ],
+      "inh": [],
+      "f": "HXK1 = max(Sugar, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "SNRK1",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "HXK1"
+      ],
+      "f": "SNRK1 = min(1/max(HXK1, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "TOR",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "SNRK1"
+      ],
+      "f": "TOR = min(1/max(SNRK1, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ATG5",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "ATG5 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ATG7",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "ATG7 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Autophagy",
+      "ty": "PR",
+      "src": false,
+      "a": [
+        "ATG5",
+        "ATG7"
+      ],
+      "inh": [
+        "TOR"
+      ],
+      "f": "Autophagy = (max(ATG5, 0.01) * max(ATG7, 0.01))^(1/2) * min(1/max(TOR, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "SAG12",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "WRKY53"
+      ],
+      "inh": [],
+      "f": "SAG12 = max(WRKY53, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "GS1",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "GS1 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "NAMB1",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "NAMB1 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Nitrogen_Remobilization",
+      "ty": "PR",
+      "src": false,
+      "a": [
+        "Autophagy",
+        "SAG12",
+        "GS1",
+        "NAMB1"
+      ],
+      "inh": [],
+      "f": "Nitrogen_Remobilization = (max(Autophagy, 0.01) * max(SAG12, 0.01) * max(GS1, 0.01) * max(NAMB1, 0.01))^(1/4) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PHYB",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "Darkness"
+      ],
+      "f": "PHYB = min(1/max(Darkness, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PIF4",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "High_Temperature"
+      ],
+      "inh": [
+        "PHYB"
+      ],
+      "f": "PIF4 = max(High_Temperature, 0.01)^(1/1) * min(1/max(PHYB, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PIF5",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "High_Temperature"
+      ],
+      "inh": [
+        "PHYB"
+      ],
+      "f": "PIF5 = max(High_Temperature, 0.01)^(1/1) * min(1/max(PHYB, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Gibberellin",
+      "ty": "H",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "Gibberellin = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "DELLA",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "Gibberellin"
+      ],
+      "f": "DELLA = min(1/max(Gibberellin, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Auxin",
+      "ty": "H",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "Auxin = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ARF2",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "Auxin"
+      ],
+      "f": "ARF2 = min(1/max(Auxin, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "SGR",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "ABI5",
+        "EIN3",
+        "ORE1",
+        "MYC2"
+      ],
+      "inh": [],
+      "f": "SGR = (max(ABI5, 0.01) * max(EIN3, 0.01) * max(ORE1, 0.01) * max(MYC2, 0.01))^(1/4) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "NYC1",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "ABF3",
+        "EIN3",
+        "ORE1",
+        "SGR"
+      ],
+      "inh": [],
+      "f": "NYC1 = (max(ABF3, 0.01) * max(EIN3, 0.01) * max(ORE1, 0.01) * max(SGR, 0.01))^(1/4) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "HCAR",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "HCAR = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PPH",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "PPH = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PAO",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "ABF3",
+        "EIN3",
+        "ORE1",
+        "MYC2"
+      ],
+      "inh": [],
+      "f": "PAO = (max(ABF3, 0.01) * max(EIN3, 0.01) * max(ORE1, 0.01) * max(MYC2, 0.01))^(1/4) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "RCCR",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "RCCR = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Chlorophyll_Degradation",
+      "ty": "PR",
+      "src": false,
+      "a": [
+        "SGR",
+        "NYC1",
+        "HCAR",
+        "PPH",
+        "PAO",
+        "RCCR",
+        "Leaf_Senescence"
+      ],
+      "inh": [],
+      "f": "Chlorophyll_Degradation = (max(SGR, 0.01) * max(NYC1, 0.01) * max(HCAR, 0.01) * max(PPH, 0.01) * max(PAO, 0.01) * max(RCCR, 0.01) * max(Leaf_Senescence, 0.01))^(1/7) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "HEMA1",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "PHYB"
+      ],
+      "inh": [],
+      "f": "HEMA1 = max(PHYB, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "GUN4",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "GUN4 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "CHLH",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "GUN4"
+      ],
+      "inh": [],
+      "f": "CHLH = max(GUN4, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "POR",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "POR = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "CAO",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "CAO = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "GLK1",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "ORE1"
+      ],
+      "f": "GLK1 = min(1/max(ORE1, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "GLK2",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "ORE1"
+      ],
+      "f": "GLK2 = min(1/max(ORE1, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "LHCB",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "GLK1"
+      ],
+      "inh": [
+        "Chlorophyll_Degradation"
+      ],
+      "f": "LHCB = max(GLK1, 0.01)^(1/1) * min(1/max(Chlorophyll_Degradation, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "RBCS",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "SAG12"
+      ],
+      "f": "RBCS = min(1/max(SAG12, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Chlorophyll",
+      "ty": "M",
+      "src": false,
+      "a": [
+        "CGA1",
+        "HEMA1",
+        "CHLH",
+        "POR",
+        "CAO",
+        "GLK1",
+        "GLK2"
+      ],
+      "inh": [
+        "Chlorophyll_Degradation"
+      ],
+      "f": "Chlorophyll = (max(CGA1, 0.01) * max(HEMA1, 0.01) * max(CHLH, 0.01) * max(POR, 0.01) * max(CAO, 0.01) * max(GLK1, 0.01) * max(GLK2, 0.01))^(1/7) * min(1/max(Chlorophyll_Degradation, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Leaf_Senescence",
+      "ty": "PR",
+      "src": false,
+      "a": [
+        "SAG113",
+        "ORE1",
+        "WRKY6",
+        "WRKY53",
+        "ROS",
+        "Nitrogen_Remobilization",
+        "ARF2"
+      ],
+      "inh": [
+        "Nitrogen_Supply",
+        "Post_Anthesis_Water_Availability",
+        "ARR2",
+        "SNRK1",
+        "Autophagy"
+      ],
+      "f": "Leaf_Senescence = (max(SAG113, 0.01) * max(ORE1, 0.01) * max(WRKY6, 0.01) * max(WRKY53, 0.01) * max(ROS, 0.01) * max(Nitrogen_Remobilization, 0.01) * max(ARF2, 0.01))^(1/7) * min(1/max(Nitrogen_Supply * Post_Anthesis_Water_Availability * ARR2 * SNRK1 * Autophagy, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    }
+  ]
+}

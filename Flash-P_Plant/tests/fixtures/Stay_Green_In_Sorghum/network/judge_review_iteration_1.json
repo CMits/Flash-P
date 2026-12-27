@@ -1,0 +1,48 @@
+{
+  "metadata": {"phenotype": "Stay Green", "iteration": 1},
+  "verdict": "iterate",
+  "suggestions": [
+    {
+      "type": "add_node",
+      "priority": "medium",
+      "description": "Add SAG113 node (+ ONAC016 if verified) to complete the NAP branch: currently NAP jumps directly to Leaf_Senescence (E051), skipping the well-characterized ABA-induced water-loss/senescence step NAP->SAG113->Leaf_Senescence. NAP coverage is only 2/6 curated edges (0.33).",
+      "edge_ids": ["E047", "E048", "E049"]
+    },
+    {
+      "type": "add_edge",
+      "priority": "medium",
+      "description": "Add ABF3 -> SGR. ABF3 is built as a multi-output scaffold (NYC1, PAO) paralleling ABI5/EIN3/ORE1, but is missing SGR, the committed catabolic step, despite curated support.",
+      "edge_ids": ["E039"]
+    },
+    {
+      "type": "composite_merge",
+      "priority": "medium",
+      "description": "Chlorophyll-degradation paralogs SGRL (SGR partner), NOL and NYC3 (NYC1-family reductases) are entirely absent - not composited into SGR/NYC1, not modeled separately, no documented exclusion. Either fold into the SGR/NYC1 composite naming or add explicit low-weight paralog edges.",
+      "edge_ids": ["E137", "E139", "E140"]
+    },
+    {
+      "type": "add_edge",
+      "priority": "medium",
+      "description": "Add SAG12 -| RBCS to capture protease-driven Rubisco degradation as a route distinct from pigment catabolism - important for the functional-vs-cosmetic stay-green distinction central to sorghum Stg literature.",
+      "edge_ids": ["E129"]
+    },
+    {
+      "type": "literature_gap",
+      "priority": "low",
+      "description": "ABA has only a biosynthesis arm (NCED3, AAO3); no catabolism (CYP707A-type ABA 8'-hydroxylase) edges exist anywhere in curated_edges.json, leaving the dominant stress hormone of this phenotype without a Motif-4 biosynthesis-degradation balance. Step 1 should search for CYP707A / ABA catabolism papers (sorghum or close relative).",
+      "edge_ids": []
+    },
+    {
+      "type": "add_edge",
+      "priority": "low",
+      "description": "PIN-family auxin-transporter arm linking STG loci to root/canopy traits (STG->PIN->Root_Water_Uptake/Canopy_Leaf_Area) is entirely quarantined and excluded, leaving those QTL edges mechanism-free. If Step 1.6 re-verification clears any of these DOIs, add them for real mechanistic depth.",
+      "edge_ids": ["E167", "E168", "E169", "E170", "E171", "E172"]
+    },
+    {
+      "type": "restructure_pathway",
+      "priority": "low",
+      "description": "Leaf_Senescence carries 12 total inputs (7 activators + 5 inhibitors), exceeding the ~7 hard-cap guideline. It is explicitly documented in node_annotations.json as the intentional convergence hub and each input is a distinct non-redundant pathway arm, so this is informational only - no clean curated-edge-based split exists without losing accuracy.",
+      "edge_ids": []
+    }
+  ]
+}

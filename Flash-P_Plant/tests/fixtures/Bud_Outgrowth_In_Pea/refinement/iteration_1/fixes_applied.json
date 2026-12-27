@@ -1,0 +1,64 @@
+{
+  "iteration": 1,
+  "date": "2026-09-08",
+  "fixes": [
+    {
+      "iteration": 1,
+      "action": "perturbation_encoding",
+      "description": "T021 (Strigolactone treatment, expected unchanged): added missing mutant background gene_modifier {RMS4: 0.0} and switched comparison_baseline from WT to mutant (rescue-type comparison).",
+      "reason": "T021 failed with predicted=decreased vs expected=unchanged (algebraic ratio far from 1.0 under WT baseline). The raw literature record for this test never carried a mutant-background field, so Step 3 (PERTURBATION) defaulted comparison_baseline to WT and applied exogenous GR24 to an otherwise-wild-type network, which correctly predicts a decrease (SL genuinely suppresses branching in WT) but does not match the paper's actual experiment: applying GR24 to the rms4 (RMS4/MAX2 F-box) signaling mutant, which cannot perceive the extra hormone.",
+      "biological_justification": "RMS4 (pea ortholog of MAX2) is a signal-transduction component acting downstream of SL perception; loss-of-function rms4 mutants are strigolactone-insensitive and are not rescued by exogenous GR24, per Gomez-Roldan et al. 2008 (Nature): \"Other branching mutants (rms3 and rms4 in pea, max2 in Arabidopsis) are unaffected in strigolactone biosynthesis but are insensitive to strigolactone treatment ... and cannot be rescued by exogenous strigolactone application.\" This is the canonical Trap-5 signaling-mutant-rescue pattern documented in REFINEMENT_AGENT.md Section 11.",
+      "source": "RMS4",
+      "target": "",
+      "sign": null,
+      "modifier_type": "gene_modifier+comparison_baseline",
+      "value": 0.0,
+      "doi_before": "10.1073/pnas.2416674122",
+      "doi_after": "10.1038/nature07271",
+      "doi_reason": "Original DOI (repaired by Step 1.6) resolved to an unrelated Arabidopsis SMXL5/JULGI phloem-development paper that does not describe a GR24 non-response experiment. Replaced with the primary strigolactone discovery paper (Gomez-Roldan et al. 2008) that documents rms4 GR24 insensitivity at the abstract level.",
+      "predicted_ratio_impact": "RMS4 node equation is 'gene_modifier + exogenous_supply' with no dependency on Strigolactone; setting gene_modifier=0.0 forces RMS4=0 identically in both the mutant-alone baseline and the mutant+GR24 perturbed run, so the downstream PSSMXL7 bounded-inverse inhibition term (1/(RMS3*RMS4*Auxin)) saturates at the K=10 cap in both conditions -> predicted ratio = 1.0 exactly -> 'unchanged'.",
+      "observed_ratio_after": 1.0
+    },
+    {
+      "iteration": 1,
+      "action": "perturbation_encoding",
+      "description": "T022 (Strigolactone treatment, expected unchanged): added missing mutant background gene_modifier {RMS3: 0.0} and switched comparison_baseline from WT to mutant.",
+      "reason": "T022 failed identically to T021 (predicted=decreased vs expected=unchanged). Same root cause: no mutant-background field on the raw record, so Step 3 defaulted to WT + exogenous GR24.",
+      "biological_justification": "RMS3 is the pea D14 strigolactone receptor. de Saint Germain et al. 2016 (Nat Chem Biol), full text (data/fulltext/10_1038_nchembio_2147.txt): \"(±)-GR24 treatment did not inhibit branching in the five rms3 lines ... confirming that RMS3 is involved in SL signaling.\" Canonical Trap-5 signaling-mutant-rescue pattern.",
+      "source": "RMS3",
+      "target": "",
+      "sign": null,
+      "modifier_type": "gene_modifier+comparison_baseline",
+      "value": 0.0,
+      "doi_before": "10.1073/pnas.2416674122",
+      "doi_after": "10.1038/nchembio.2147",
+      "doi_reason": "Original DOI (repaired by Step 1.6) resolved to the same unrelated Arabidopsis phloem paper as T021. Replaced with de Saint Germain et al. 2016, which is in fact the ORIGINAL Step-1-curator DOI before Step 1.6's automated literal-string repair mis-matched it (the verification script requires a sentence co-mentioning the generic node names 'Strigolactone' and 'Bud_Outgrowth', which this paper's rms3-specific sentence does not do verbatim, even though it directly supports the claim).",
+      "predicted_ratio_impact": "RMS3 equation is 'max(Strigolactone,0.01)*gene_modifier + exogenous_supply'; gene_modifier=0.0 multiplicatively zeroes RMS3 regardless of how much exogenous Strigolactone is supplied upstream, so RMS3=0 identically in mutant-alone and mutant+GR24 runs. PSSMXL7's inhibition term saturates at the K=10 cap in both -> predicted ratio = 1.0 -> 'unchanged'.",
+      "observed_ratio_after": 1.0
+    },
+    {
+      "iteration": 1,
+      "action": "perturbation_encoding",
+      "description": "T023 (Strigolactone treatment, expected unchanged): added missing mutant background gene_modifier {PSBRC1: 0.0} and switched comparison_baseline from WT to mutant.",
+      "reason": "T023 failed identically (predicted=decreased vs expected=unchanged) under the WT+exogenous-GR24 encoding.",
+      "biological_justification": "PsBRC1 is the TCP transcription factor acting downstream of the SL pathway to integrate bud-outgrowth suppression. Braun et al. 2012 (Plant Physiology), abstract: \"The pea Psbrc1 mutant displays an increased shoot-branching phenotype, is able to synthesize strigolactone (SL), and does not respond to SL application.\" Canonical Trap-5 signaling-mutant-rescue pattern (downstream transducer rather than receptor).",
+      "source": "PSBRC1",
+      "target": "",
+      "sign": null,
+      "modifier_type": "gene_modifier+comparison_baseline",
+      "value": 0.0,
+      "doi_before": "10.1104/pp.111.186783",
+      "doi_after": "10.1104/pp.111.182725",
+      "doi_reason": "Original DOI was a real, on-topic companion paper (Dun et al. 2012, SL/CK antagonism) but does not document the psbrc1-specific GR24 non-response claim. Replaced with the companion paper (Braun et al. 2012) whose abstract states the claim directly.",
+      "predicted_ratio_impact": "PSBRC1 equation is 'min(1/max(PSSMXL7*Cytokinin*Sucrose*PSPHYB,0.1),10)*gene_modifier + exogenous_supply'; gene_modifier=0.0 zeroes the PSBRC1-mediated repression path identically in both runs. However Bud_Outgrowth also receives PSSMXL7 as a DIRECT geometric-mean activator input (edge PSSMXL7->Bud_Outgrowth, independent of PSBRC1, DOI 10.1111/tpj.15415), and PSSMXL7 itself still responds to the exogenous-GR24-driven rise in RMS3/RMS4 upstream (unaffected by the PSBRC1 knockout). This parallel BRC1-independent path is only partially blocked by the fix, so the predicted ratio was expected to move toward 1.0 but not necessarily reach it.",
+      "observed_ratio_after": 0.799
+    }
+  ],
+  "results": {
+    "algebraic_accuracy": 0.985,
+    "ode_accuracy": 0.985,
+    "rwr_accuracy": 0.939,
+    "kept": true,
+    "reason": "Best-method accuracy improved from 95.5% (63/66, algebraic/ODE tie) to 98.5% (65/66, algebraic/ODE tie), a +3.0% gain, well above the 0.5% keep threshold. T021 and T022 now predict correctly on both algebraic and ODE. T023 improved in magnitude (ratio 0.799 vs a larger pre-fix deviation) but still crosses the 5% direction threshold as 'decreased' -- documented as a residual partial-epistasis framework limitation (parallel PSSMXL7->Bud_Outgrowth path not gated by PSBRC1). RWR did not improve on T021/T022/T023 (its comparison_baseline logic mirrors algebraic/ODE, but its signed-graph signal propagation produces sub-threshold 'decreased' signals for all three regardless of the mutant/WT baseline distinction) and continues to fail T067 (RWR-specific, pre-existing, unrelated to this fix); RWR remains below algebraic/ODE and is not the best method, so this does not block the keep decision."
+  }
+}

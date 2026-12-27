@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<!-- Trimmed from rest.kegg.jp get/ath00860/kgml (2026-11-18): chlorophyll a breakdown reactions R05618 (CLH), R09033/R08584 (SGR), R08921 (PAO), R09032 (RCCR) -->
+<pathway name="path:ath00860" org="ath" number="00860" title="Porphyrin metabolism" image="https://www.kegg.jp/kegg/pathway/ath/ath00860.png" link="https://www.kegg.jp/kegg-bin/show_pathway?ath00860">
+    <entry id="127" name="cpd:C05797" type="compound" link="https://www.kegg.jp/dbget-bin/www_bget?C05797">
+        <graphics name="C05797" fgcolor="#000000" bgcolor="#FFFFFF" type="circle" x="745" y="1332" width="8" height="8" />
+    </entry>
+    <entry id="133" name="cpd:C02139" type="compound" link="https://www.kegg.jp/dbget-bin/www_bget?C02139">
+        <graphics name="C02139" fgcolor="#000000" bgcolor="#FFFFFF" type="circle" x="743" y="1116" width="8" height="8" />
+    </entry>
+    <entry id="143" name="cpd:C05306" type="compound" link="https://www.kegg.jp/dbget-bin/www_bget?C05306">
+        <graphics name="C05306" fgcolor="#000000" bgcolor="#FFFFFF" type="circle" x="745" y="1269" width="8" height="8" />
+    </entry>
+    <entry id="245" name="ath:AT1G19670 ath:AT5G43860" type="gene" reaction="rn:R05618" link="https://www.kegg.jp/dbget-bin/www_bget?ath:AT1G19670+ath:AT5G43860">
+        <graphics name="CLH1..." fgcolor="#000000" bgcolor="#BFFFBF" type="rectangle" x="722" y="1211" width="46" height="17" />
+    </entry>
+    <entry id="337" name="cpd:C18021" type="compound" link="https://www.kegg.jp/dbget-bin/www_bget?C18021">
+        <graphics name="C18021" fgcolor="#000000" bgcolor="#FFFFFF" type="circle" x="1049" y="1116" width="8" height="8" />
+    </entry>
+    <entry id="338" name="ath:AT3G44880" type="gene" reaction="rn:R08921" link="https://www.kegg.jp/dbget-bin/www_bget?ath:AT3G44880">
+        <graphics name="ACD1" fgcolor="#000000" bgcolor="#BFFFBF" type="rectangle" x="1091" y="1116" width="46" height="17" />
+    </entry>
+    <entry id="339" name="cpd:C18022" type="compound" link="https://www.kegg.jp/dbget-bin/www_bget?C18022">
+        <graphics name="C18022" fgcolor="#000000" bgcolor="#FFFFFF" type="circle" x="1141" y="1116" width="8" height="8" />
+    </entry>
+    <entry id="341" name="ath:AT4G37000" type="gene" reaction="rn:R09032" link="https://www.kegg.jp/dbget-bin/www_bget?ath:AT4G37000">
+        <graphics name="ACD2" fgcolor="#000000" bgcolor="#BFFFBF" type="rectangle" x="1141" y="1168" width="46" height="17" />
+    </entry>
+    <entry id="342" name="cpd:C18098" type="compound" link="https://www.kegg.jp/dbget-bin/www_bget?C18098">
+        <graphics name="C18098" fgcolor="#000000" bgcolor="#FFFFFF" type="circle" x="1141" y="1234" width="8" height="8" />
+    </entry>
+    <entry id="442" name="ath:AT1G44000 ath:AT4G11910 ath:AT4G11911 ath:AT4G22920" type="gene" reaction="rn:R08584" link="https://www.kegg.jp/dbget-bin/www_bget?ath:AT1G44000+ath:AT4G11910+ath:AT4G11911+ath:AT4G22920">
+        <graphics name="AT1G44000..." fgcolor="#000000" bgcolor="#BFFFBF" type="rectangle" x="745" y="1304" width="46" height="17" />
+    </entry>
+    <entry id="443" name="ath:AT1G44000 ath:AT4G11910 ath:AT4G11911 ath:AT4G22920" type="gene" reaction="rn:R09033" link="https://www.kegg.jp/dbget-bin/www_bget?ath:AT1G44000+ath:AT4G11910+ath:AT4G11911+ath:AT4G22920">
+        <graphics name="AT1G44000..." fgcolor="#000000" bgcolor="#BFFFBF" type="rectangle" x="888" y="1116" width="46" height="17" />
+    </entry>
+    <reaction id="245" name="rn:R05618" type="irreversible">
+        <substrate id="143" name="cpd:C05306" />
+        <product id="133" name="cpd:C02139" />
+    </reaction>
+    <reaction id="338" name="rn:R08921" type="irreversible">
+        <substrate id="337" name="cpd:C18021" />
+        <product id="339" name="cpd:C18022" />
+    </reaction>
+    <reaction id="341" name="rn:R09032" type="irreversible">
+        <substrate id="339" name="cpd:C18022" />
+        <product id="342" name="cpd:C18098" />
+    </reaction>
+    <reaction id="442" name="rn:R08584" type="irreversible">
+        <substrate id="143" name="cpd:C05306" />
+        <product id="127" name="cpd:C05797" />
+    </reaction>
+    <reaction id="443" name="rn:R09033" type="irreversible">
+        <substrate id="133" name="cpd:C02139" />
+        <product id="337" name="cpd:C18021" />
+    </reaction>
+</pathway>

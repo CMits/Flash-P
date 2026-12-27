@@ -1,0 +1,55 @@
+{
+ "file": ".claude/agents/flashp-perturbation.md",
+ "rules": {
+  ".claude/agents/flashp-perturbation.md#001": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "PERTURBATION AGENT — Step 3"
+  },
+  ".claude/agents/flashp-perturbation.md#002": {
+   "fate": "kept",
+   "where": ".claude/agents/flashp-perturbation.md",
+   "snippet": "Read `Agent/PERTURBATION_AGENT.md` from the supplied project root"
+  },
+  ".claude/agents/flashp-perturbation.md#003": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "Unmappable records remain in the review ledger and raw evidence."
+  },
+  ".claude/agents/flashp-perturbation.md#004": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "Modifier dictionary `m`: KO = 0.0, KD = 0.5, WT = 1.0, OE = 2.0;"
+  },
+  ".claude/agents/flashp-perturbation.md#005": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "takes the paralog modifier for one member"
+  },
+  ".claude/agents/flashp-perturbation.md#006": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "Never invent, re-find or improve a DOI"
+  },
+  ".claude/agents/flashp-perturbation.md#007": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "preserve each original test identifier and source."
+  },
+  ".claude/agents/flashp-perturbation.md#008": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "validate_schema.py <NET>/data/reconciled_perturbation_dataset.json"
+  },
+  ".claude/agents/flashp-perturbation.md#009": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "Report total original, encoded and excluded by reason"
+  },
+  ".claude/agents/flashp-perturbation.md#010": {
+   "fate": "kept",
+   "where": "Agent/PERTURBATION_AGENT.md",
+   "snippet": "Return verified counts and a concise scientific summary without pasting the complete raw files"
+  }
+ }
+}

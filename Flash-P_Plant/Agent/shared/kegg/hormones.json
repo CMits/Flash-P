@@ -1,0 +1,47 @@
+{
+  "auxin": {
+    "spellings": ["Auxin", "Auxins", "IAA", "Indole_3_Acetic_Acid"],
+    "active": ["C00954"]
+  },
+  "gibberellin": {
+    "spellings": ["Gibberellin", "Gibberellins", "GA", "GAs", "Bioactive_GA"],
+    "active": ["C00859", "C11864", "C01699"]
+  },
+  "cytokinin": {
+    "spellings": ["Cytokinin", "Cytokinins", "CK", "CKs"],
+    "active": ["C00371", "C04083"]
+  },
+  "abscisic acid": {
+    "spellings": ["ABA", "Abscisic_Acid", "Abscisate"],
+    "active": ["C06082"]
+  },
+  "ethylene": {
+    "spellings": ["Ethylene"],
+    "active": ["C06547"]
+  },
+  "jasmonate": {
+    "spellings": ["Jasmonate", "Jasmonates", "JA", "Jasmonic_Acid", "MeJA", "Methyl_Jasmonate",
+                  "JA_Ile", "JA-Ile", "Jasmonoyl_Isoleucine"],
+    "active": ["C08491", "C18699", "C11512"]
+  },
+  "salicylic acid": {
+    "spellings": ["SA", "Salicylic_Acid", "Salicylate"],
+    "active": ["C00805"]
+  },
+  "brassinosteroid": {
+    "spellings": ["Brassinosteroid", "Brassinosteroids", "BR", "BRs"],
+    "active": ["C08814", "C15794"]
+  },
+  "strigolactone": {
+    "spellings": ["Strigolactone", "Strigolactones"],
+    "active": ["C18037", "C09190"]
+  },
+  "melatonin": {
+    "spellings": ["Melatonin"],
+    "active": ["C01598"]
+  },
+  "chlorophyll": {
+    "spellings": ["Chlorophyll", "Chlorophylls", "Chl"],
+    "active": ["C05306", "C05307"]
+  }
+}

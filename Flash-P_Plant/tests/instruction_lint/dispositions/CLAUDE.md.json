@@ -1,0 +1,178 @@
+{
+ "file": "CLAUDE.md",
+ "rules": {
+  "CLAUDE.md#001": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Read those only when a step needs them."
+  },
+  "CLAUDE.md#002": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Files are written as short-key JSON; schemas accept the long form on input."
+  },
+  "CLAUDE.md#003": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "holds only the in-network (testable) tests; the full set stays in `perturbation_dataset.json`"
+  },
+  "CLAUDE.md#004": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Never hand-edit `evidence.json` or the `v` flag."
+  },
+  "CLAUDE.md#005": {
+   "fate": "kept",
+   "where": "Agent/shared/LEXICON.md",
+   "snippet": "`quote_check` — `found` / `absent` / `unverifiable` — information only"
+  },
+  "CLAUDE.md#006": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Each step must finish and write its output files before the next step starts; never combine steps."
+  },
+  "CLAUDE.md#007": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Step 1 files (append-only), `data/literature_judge_report.json`"
+  },
+  "CLAUDE.md#008": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "prepare, the readers, then `evidence_compare.py <NET> --apply`"
+  },
+  "CLAUDE.md#009": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Biological quality review in one pass."
+  },
+  "CLAUDE.md#010": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "close gaps by search (search results only, as in Step 1) in a single pass"
+  },
+  "CLAUDE.md#011": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Mandatory; never skip it."
+  },
+  "CLAUDE.md#012": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Use only edges from `curated_edges.json` (Step 1 + 1.5)."
+  },
+  "CLAUDE.md#013": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "writes only the slim `{verdict, suggestions[]}`"
+  },
+  "CLAUDE.md#014": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "add no tests and do not change the network"
+  },
+  "CLAUDE.md#015": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Read-only: run the three validators from the project root; change neither the network nor the tests."
+  },
+  "CLAUDE.md#016": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "JUDGE (2.5) sees no tests and never runs it"
+  },
+  "CLAUDE.md#017": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "REFINEMENT (5) is the first step that sees validation results."
+  },
+  "CLAUDE.md#018": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "an unsigned interaction or a correlation) — both grounded"
+  },
+  "CLAUDE.md#019": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Scripts compute, agents reason."
+  },
+  "CLAUDE.md#020": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "DOI is the only paper field"
+  },
+  "CLAUDE.md#021": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "saved to `refinement/iteration_N/` and never overwritten"
+  },
+  "CLAUDE.md#022": {
+   "fate": "removed",
+   "reason": "contradiction resolved: old rule 7 merged into rule 2 'Scripts compute, agents reason' (spec §3, contract §5.9)"
+  },
+  "CLAUDE.md#023": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "No disconnected, floating or knowledge-graph nodes"
+  },
+  "CLAUDE.md#024": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Include all known consensus perturbations; never cherry-pick."
+  },
+  "CLAUDE.md#025": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "has a directed path to the PHENOTYPE node (structure check 1)"
+  },
+  "CLAUDE.md#026": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "A non-blocking hook checks each JSON file on write"
+  },
+  "CLAUDE.md#027": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "fix any error immediately"
+  },
+  "CLAUDE.md#028": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Never hand-type `flash_p_version`"
+  },
+  "CLAUDE.md#029": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "keep an edge that closes a known gap with `gap: true`. Step 1.5: record it in `residual_gaps_for_builder`"
+  },
+  "CLAUDE.md#030": {
+   "fate": "removed",
+   "reason": "branch trim3-loops-quality-criteria (2026-11-10 instruction audit): REFINEMENT always runs next, so the row changed nothing; fit thresholds live in VALIDATOR_AGENT"
+  },
+  "CLAUDE.md#031": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "keep only their short summaries in the main thread"
+  },
+  "CLAUDE.md#032": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "run Steps 1, 1.5 and 2–6 as their `flashp-*` subagents"
+  },
+  "CLAUDE.md#033": {
+   "fate": "kept",
+   "where": "Agent/ORCHESTRATOR.md",
+   "snippet": "BUILDER, the Step 1 literature lead and the Step 1 discovery workers"
+  },
+  "CLAUDE.md#034": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "never re-read a file already in context"
+  },
+  "CLAUDE.md#035": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "reading only summary JSON fields, never the full dumps"
+  }
+ }
+}

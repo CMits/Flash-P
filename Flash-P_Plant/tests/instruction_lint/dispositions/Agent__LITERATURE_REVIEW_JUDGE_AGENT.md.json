@@ -1,0 +1,183 @@
+{
+ "file": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+ "rules": {
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#001": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "No new full-paper downloads in this pass."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#002": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "The Builder can only use mechanisms that are present in the curated relationships"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#003": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Preserve the whole Step 1 draft, including uncertain and contradictory records."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#004": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "the Builder decides which grounded mechanisms to model."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#005": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "The LITERATURE REVIEW JUDGE (1.5) reads `perturbation_dataset.json` only to audit which tests exist."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#006": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "appends sequential IDs to the snapshot, preserves existing"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#007": {
+   "fate": "removed",
+   "reason": "not a rule (heading); its table merged into \u00a72 Hard rules"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#008": {
+   "fate": "removed",
+   "reason": "not a rule (table header); contents merged into \u00a72 Hard rules"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#009": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Audit each named expectation individually."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#010": {
+   "fate": "removed",
+   "reason": "Replaced degree threshold with inspection of actual incoming/outgoing connections and evidence gaps."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#011": {
+   "fate": "removed",
+   "reason": "dead content: full-text extraction-density audit (paper era)"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#012": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Before inspecting the draft, save"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#013": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Apply the Step 1 sourcing, phenotype direction and linking rules"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#014": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "Steps 1.5, 2 and 2.5 never read `validation/` or `refinement/`."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#015": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Inspect the compact index"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#016": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Inspect both incoming and outgoing connections for expected regulatory nodes"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#017": {
+   "fate": "removed",
+   "reason": "Removed arbitrary degree cutoff; graph paths and genuine source/sink context are examined explicitly."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#018": {
+   "fate": "removed",
+   "reason": "Removed unsupported expected edge-density threshold in favor of individually evidenced mechanisms."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#019": {
+   "fate": "removed",
+   "reason": "Removed arbitrary degree cutoff; missing incoming and outgoing mechanisms are assessed by context."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#020": {
+   "fate": "removed",
+   "reason": "dead content: full-text reading quota (paper era; contract \u00a75.11)"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#021": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Search the actual missing locus,"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#022": {
+   "fate": "removed",
+   "reason": "dead content: paper records removed in the Light cut (spec \u00a73)"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#023": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Skip an already present signed endpoint pair."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#024": {
+   "fate": "removed",
+   "reason": "Replaced coarse gene/type/direction deduplication with comparator, condition, species and source-aware identity."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#025": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "It validates the ledger and schema,"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#026": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "generates the native slim"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#027": {
+   "fate": "removed",
+   "reason": "Removed unsupported expected edge-density threshold in favor of individual gap coverage."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#028": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Inspect both incoming and outgoing connections for expected regulatory nodes"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#029": {
+   "fate": "removed",
+   "reason": "dead content: full-text extraction-density audit (paper era)"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#030": {
+   "fate": "removed",
+   "reason": "dead content: source-diversity audit needs paper records (removed in the Light cut)"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#031": {
+   "fate": "removed",
+   "reason": "verdict not in the report shape (fixture); unclosed gaps go to residual_gaps_for_builder"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#032": {
+   "fate": "removed",
+   "reason": "contradiction resolved in favour of single pass: re-run loop deleted (spec \u00a73)"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#033": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "appends sequential IDs to the snapshot, preserves existing"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#034": {
+   "fate": "removed",
+   "reason": "audit table not in the report shape (fixture); audit kept in workflow step 3"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#035": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Separate missing intermediates, incomplete routes, missing tests,"
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#036": {
+   "fate": "removed",
+   "reason": "Removed arbitrary minimum gap count; every independent expectation is reviewed."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#037": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "A related or indirect finding cannot close an unsourced exact step."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#038": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Do not repeat the broad Literature Lead search."
+  },
+  "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md#039": {
+   "fate": "kept",
+   "where": "Agent/LITERATURE_REVIEW_JUDGE_AGENT.md",
+   "snippet": "Aim subsequent queries at the precise missing directed mechanism"
+  }
+ }
+}

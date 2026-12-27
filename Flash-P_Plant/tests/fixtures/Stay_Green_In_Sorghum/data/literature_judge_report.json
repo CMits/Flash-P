@@ -1,0 +1,27 @@
+{
+ "metadata": {
+  "flash_p_version": "1.1.0-3-g13347c5e-dirty",
+  "build_variant": "debiasing",
+  "phenotype": "Stay Green",
+  "phenotype_node": "Stay_Green",
+  "species": "Sorghum bicolor",
+  "created": "2026-08-12",
+  "judge_model": "Claude Sonnet 5",
+  "step_1_snapshot_location": "data/_step1_snapshot/"
+ },
+ "residual_gaps_for_builder": [
+  {
+   "description": "Brassinosteroid (BES1/BZR1) senescence-promoting arm — BR biosynthesis mutants (det2) show delayed senescence and bes1-D shows early senescence, but no accessible primary source gave a clean sentence directly naming BES1/BZR1 together with a senescence-marker gene already in the network; left out rather than add a weakly-grounded edge",
+   "reason": "no full-text source found in a single WebSearch pass with sufficient mechanistic specificity to survive Step 1.6 grounding"
+  },
+  {
+   "description": "Sorghum-specific cloned identity of Stg1/Stg2 candidate genes beyond the PIN auxin-transporter arm (Stg1/Stg2 region also reported to contain HSP and ABA-responsive genes per Harris et al. 2007, already covered via ABA/Post_Anthesis_Drought arms) — finer QTL-to-gene resolution for Stg4 remains uncloned in the literature",
+   "reason": "Stg4 candidate gene not yet identified in the accessible literature as of this pass"
+  }
+ ],
+ "added_summary": {
+  "papers": 4,
+  "edges": 11,
+  "tests": 4
+ }
+}

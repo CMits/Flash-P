@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-g13347c5e-dirty",
+    "build_variant": "debiasing",
+    "phenotype": "Stay Green",
+    "species": "Sorghum bicolor",
+    "created": "2026-08-12",
+    "iterations_run": 1,
+    "best_iteration": 1
+  },
+  "iteration_history": [
+    {
+      "iteration": 0,
+      "description": "Baseline from Step 4 VALIDATOR",
+      "algebraic_accuracy": 78.4,
+      "ode_accuracy": 92.8,
+      "rwr_accuracy": 96.9,
+      "failures": ["T016","T032","T033","T034","T035","T045","T046","T048","T049","T052","T061","T066","T068","T079","T080","T083","T085","T087","T090","T098","T099","T100","T101","T102","T103"],
+      "fixes_applied": 0,
+      "edges_added": 0,
+      "edges_removed": 0
+    },
+    {
+      "iteration": 1,
+      "description": "Corrected expected_direction for T101 (GS1 KO), T102 (DELLA GOF), T103 (ARF2 LOF) - all three were encoded backward relative to the primary conclusion of their own cited DOI. No network/equation structure changed.",
+      "algebraic_accuracy": 81.4,
+      "ode_accuracy": 95.9,
+      "rwr_accuracy": 100.0,
+      "failures": ["T016","T032","T033","T034","T035","T045","T046","T048","T049","T052","T061","T066","T068","T079","T080","T083","T085","T087","T090","T098","T099","T100"],
+      "fixes_applied": 3,
+      "edges_added": 0,
+      "edges_removed": 0
+    }
+  ],
+  "fixes_applied": [
+    {
+      "iteration": 1,
+      "action": "perturbation_encoding",
+      "description": "Corrected expected_direction (T101.ed) from 'decreased' to 'increased' Stay_Green for GS1 knockout; replaced DOI with a primary source directly supporting the corrected direction and fixed the species field",
+      "reason": "T101 failed across all 3 validators (ratio=1.13, model predicted 'increased' but dataset expected 'decreased'). The original citation (10.1093/jxb/erw365, a review) does not itself state a direction, so this was likely a curation error rather than a modeled biology gap.",
+      "biological_justification": "CRISPR knockout of wheat TaGS1.1 (cytosolic glutamine synthetase) 'delayed N loss and senescence of flag leaves' (bioRxiv preprint). GS1 loss-of-function delays senescence -> increased Stay_Green, matching the network's existing GS1->Nitrogen_Remobilization->Leaf_Senescence(+) path, which already predicted 'increased'.",
+      "source": "",
+      "target": "",
+      "sign": null,
+      "modifier_type": "expected_direction",
+      "value": null
+    },
+    {
+      "iteration": 1,
+      "action": "perturbation_encoding",
+      "description": "Corrected expected_direction (T102.ed) from 'decreased' to 'increased' Stay_Green for DELLA gain_of_function",
+      "reason": "T102 failed across all 3 validators (ratio=1.07, model predicted 'increased' but dataset expected 'decreased'). The encoded direction directly contradicted the primary finding of the test's own cited paper.",
+      "biological_justification": "Chen et al. 2014, Plant Science (DOI 10.1016/j.plantsci.2013.11.016): senescence occurred earlier when DELLA repression was removed (Q-DELLA/ga1-3) and was retarded when DELLA over-accumulated (ga1-3); SAG12/SAG29 were correspondingly down-regulated with DELLA accumulation. DELLA gain-of-function suppresses senescence -> increased Stay_Green, matching the network's existing DELLA -| WRKY6 -> Leaf_Senescence(+) -| Stay_Green path.",
+      "source": "",
+      "target": "",
+      "sign": null,
+      "modifier_type": "expected_direction",
+      "value": null
+    },
+    {
+      "iteration": 1,
+      "action": "perturbation_encoding",
+      "description": "Corrected expected_direction (T103.ed) from 'decreased' to 'increased' Stay_Green for ARF2 loss_of_function",
+      "reason": "T103 failed across all 3 validators with the largest ratio in the whole failure set (1.57, model predicted 'increased' but dataset expected 'decreased'). The encoded direction directly contradicted the primary finding of the test's own cited paper.",
+      "biological_justification": "Lim et al. 2010, J Exp Bot (DOI 10.1093/jxb/erq010): ARF2 is the gene underlying the ore14 'oresara' long-lived mutant; ore14/arf2 loss-of-function alleles caused 'a highly significant delay in all senescence parameters examined'. ARF2 loss-of-function delays senescence -> increased Stay_Green, matching the network's existing Auxin -| ARF2 -> Leaf_Senescence(+) path.",
+      "source": "",
+      "target": "",
+      "sign": null,
+      "modifier_type": "expected_direction",
+      "value": null
+    }
+  ],
+  "best_model": {
+    "location": "refinement/iteration_1/",
+    "algebraic_accuracy": 81.4,
+    "ode_accuracy": 95.9,
+    "rwr_accuracy": 100.0,
+    "total_nodes": 92,
+    "total_edges": 134
+  },
+  "remaining_failures": {
+    "rwr": [],
+    "ode": ["T061", "T083", "T098", "T099"],
+    "algebraic": ["T016","T032","T033","T034","T035","T045","T046","T048","T049","T052","T066","T068","T079","T080","T085","T087","T090","T100"],
+    "classification": "framework_limitation",
+    "notes": [
+      "18 algebraic-only failures (T016,T032,T033,T034,T035,T045,T046,T048,T049,T052,T066,T068,T079,T080,T085,T087,T090) all have ratios between 0.917 and 1.13 (mean |ratio-1|~0.04), i.e. correct-direction signal that lands just short of the fixed +-5% direction_threshold. This is geometric-mean dilution through multi-input hub nodes (e.g. Chlorophyll has 7 activator inputs, Leaf_Senescence has 7 activators + 5 inhibitors) inherent to the FIXED algebraic steady-state formula (Rule 5: equation framework cannot be modified). RWR and ODE already classify all of these correctly via signed-graph propagation / continuous Hill dynamics, so this is an algebraic-method-specific framework limitation, not a network defect. Trimming hub inputs to force these over threshold was rejected: it would require removing documented, DOI-backed edges from well-populated hub nodes (Chlorophyll, Leaf_Senescence) purely to chase the algebraic method, which the guardrail (do not degrade other methods / do not accuracy-chase) and the conservative mandate (Section 1.3) both prohibit, and no literature supports removing any of those inputs.",
+      "T100 (SAG12 knockout): the cited primary paper (James et al. 2018, 10.1093/pcp/pcy125) itself reports 'leaf senescence was similar in both lines' for sag12 knockouts under normal N -- i.e. no senescence-timing phenotype is actually claimed by the source paper. The dataset's directional 'increased' encoding and the network's predicted 'decreased' are both stronger claims than the primary data supports; left as documented framework/test-mapping limitation rather than forcing a direction that isn't well evidenced either way.",
+      "T061 (Salicylic_Acid treatment) and T083 (Jasmonate treatment): ODE-only failures (ratio ~0.97, both algebraic and RWR already correct). Predicted 'unchanged' vs expected 'decreased' is a Hill-kinetics threshold effect at the current K/n operating point; K and n are swept by the ODE validator's own sensitivity routine and are explicitly out of REFINEMENT's scope (Rule 5).",
+      "T098 (ATG5 KO) and T099 (ATG7 KO): ODE-only failures (ratio=3.02, wrong direction) while algebraic and RWR both predict correctly. This indicates an autophagy-pathway feedback loop that the continuous ODE dynamics handle differently from the discrete/algebraic and signed-graph (RWR) formulations at the swept K/n -- a dynamics-only artifact of the fixed Hill-function framework, not a network structure defect (the same edges produce correct behaviour in the other two methods)."
+    ]
+  }
+}

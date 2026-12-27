@@ -1,0 +1,54 @@
+{
+ "file": ".claude/agents/flashp-refinement.md",
+ "rules": {
+  ".claude/agents/flashp-refinement.md#001": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Use the fixed Validator review to investigate disagreements and test evidence-supported model repairs"
+  },
+  ".claude/agents/flashp-refinement.md#002": {
+   "fate": "removed",
+   "reason": "branch trim3-loops-quality-criteria (2026-11-10 instruction audit): algebraic ratio bands replaced by a pointer to REFINEMENT_AGENT Step A (ODE)"
+  },
+  ".claude/agents/flashp-refinement.md#003": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Include a biological justification, exact DOI and verbatim supporting sentence for structural edits"
+  },
+  ".claude/agents/flashp-refinement.md#004": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "fixed visible ODE changed fit improves by ≥0.5 percentage points"
+  },
+  ".claude/agents/flashp-refinement.md#005": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Never overwrite a previous iteration"
+  },
+  ".claude/agents/flashp-refinement.md#006": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Do not force a trial when evidence does not support a repair."
+  },
+  ".claude/agents/flashp-refinement.md#007": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "The native verifier checks all diagnoses, fixed inputs, retained model and report."
+  },
+  ".claude/agents/flashp-refinement.md#008": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "Keep the native 9 checks as the final structure gate."
+  },
+  ".claude/agents/flashp-refinement.md#009": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "ODE changed/unchanged/all fit"
+  },
+  ".claude/agents/flashp-refinement.md#010": {
+   "fate": "kept",
+   "where": "Agent/REFINEMENT_AGENT.md",
+   "snippet": "do not paste the complete raw files"
+  }
+ }
+}

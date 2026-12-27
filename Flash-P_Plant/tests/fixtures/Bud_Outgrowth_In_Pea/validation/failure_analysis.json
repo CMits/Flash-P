@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-gb369673",
+    "phenotype": "Bud Outgrowth in Pea",
+    "species": "Pisum sativum",
+    "created": "2026-09-08"
+  },
+  "failures": [
+    {
+      "test_id": "T021",
+      "gene": "Strigolactone",
+      "perturbation_type": "treatment",
+      "expected_direction": "unchanged",
+      "predicted_direction": "decreased",
+      "category": "framework_limitation",
+      "explanation": "Treatment with strigolactone hormone is expected to produce unchanged branching, but the model predicts decreased. This occurs in algebraic and ODE methods. The framework limitation is that the model adds exogenous SL regardless of receptor status or cellular context saturation. In the experimental conditions (likely with established SL signaling background), additional SL may have no further effect, but the model assumes naive interpretation of the pathway. This represents a broader challenge: modeling context-dependent saturation effects in hormone signaling without explicit saturation nodes.",
+      "evidence": "10.1073/pnas.2416674122",
+      "fixable": false,
+      "fix_strategy": ""
+    },
+    {
+      "test_id": "T022",
+      "gene": "Strigolactone",
+      "perturbation_type": "treatment",
+      "expected_direction": "unchanged",
+      "predicted_direction": "decreased",
+      "category": "framework_limitation",
+      "explanation": "Same as T021: SL treatment expected unchanged, model predicts decreased. Multiple SL treatment tests suggest a systematic issue with how exogenous hormone treatments are modeled when baseline signaling is already active. The framework cannot represent the saturation or negative feedback effects that prevent the additional hormone from further affecting the phenotype.",
+      "evidence": "10.1073/pnas.2416674122",
+      "fixable": false,
+      "fix_strategy": ""
+    },
+    {
+      "test_id": "T023",
+      "gene": "Strigolactone",
+      "perturbation_type": "treatment",
+      "expected_direction": "unchanged",
+      "predicted_direction": "decreased",
+      "category": "framework_limitation",
+      "explanation": "Same as T021/T022: SL treatment expected unchanged, model predicts decreased. Same framework issue with exogenous hormone saturation or context-dependent signaling effects that the model cannot represent without additional mechanism nodes.",
+      "evidence": "10.1104/pp.111.186783",
+      "fixable": false,
+      "fix_strategy": ""
+    },
+    {
+      "test_id": "T067",
+      "gene": "Auxin",
+      "perturbation_type": "rescue",
+      "expected_direction": "decreased",
+      "predicted_direction": "increased",
+      "category": "edge_case",
+      "explanation": "Auxin rescue treatment is expected to decrease branching via Auxin->PSSMXL7 inhibition, but RWR predicts increased. This failure is specific to RWR and does not occur in algebraic or ODE methods, suggesting a method-specific issue. Random walk with restart may have difficulty propagating inhibition signals in rescue experiments, or parameter alpha=0.6 may not be optimal for this particular topology.",
+      "evidence": "10.1111/ppl.70056",
+      "fixable": true,
+      "fix_strategy": "Review RWR parameter tuning or investigate network topology effects on random walk propagation in hormone rescue pathways."
+    }
+  ],
+  "summary": {
+    "total_failures": 4,
+    "by_category": {
+      "framework_limitation": 3,
+      "composite_collapse": 0,
+      "epistasis_complexity": 0,
+      "edge_case": 1
+    },
+    "fixable_count": 1,
+    "unfixable_count": 3,
+    "notes": "Three strigolactone treatment failures (T021/T022/T023) are framework limitations shared across algebraic and ODE, suggesting a fundamental modeling constraint with exogenous hormone saturation. One RWR-specific auxin rescue failure (T067) is an edge case that may benefit from parameter re-tuning."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-g13347c5e-dirty",
+    "build_variant": "debiasing",
+    "phenotype": "Stay Green",
+    "species": "Sorghum bicolor",
+    "created": "2026-08-12"
+  },
+  "tests": {
+    "total": 97,
+    "tested": 97,
+    "skipped": 0
+  },
+  "algebraic": {
+    "accuracy": 0.784,
+    "correct": 76,
+    "total_tested": 97,
+    "kappa": 0.6086,
+    "mcc": 0.7377,
+    "convergence_rate": 1.0,
+    "failures": [
+      "T016",
+      "T032",
+      "T033",
+      "T034",
+      "T035",
+      "T045",
+      "T046",
+      "T048",
+      "T049",
+      "T052",
+      "T066",
+      "T068",
+      "T079",
+      "T080",
+      "T085",
+      "T087",
+      "T090",
+      "T100",
+      "T101",
+      "T102",
+      "T103"
+    ]
+  },
+  "ode": {
+    "accuracy": 0.9279999999999999,
+    "correct": 90,
+    "total_tested": 97,
+    "kappa": 0.8435,
+    "mcc": 0.8711,
+    "convergence_rate": 1.0,
+    "failures": [
+      "T061",
+      "T083",
+      "T098",
+      "T099",
+      "T101",
+      "T102",
+      "T103"
+    ],
+    "best_K": 1.0,
+    "best_n": 1
+  },
+  "rwr": {
+    "accuracy": 0.9690000000000001,
+    "correct": 94,
+    "total_tested": 97,
+    "kappa": 0.9326,
+    "mcc": 0.9347,
+    "convergence_rate": 1.0,
+    "failures": [
+      "T101",
+      "T102",
+      "T103"
+    ],
+    "best_alpha": 0.6
+  }
+}

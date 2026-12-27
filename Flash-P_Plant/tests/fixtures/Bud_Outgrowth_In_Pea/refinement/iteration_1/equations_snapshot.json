@@ -1,0 +1,431 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-gb369673",
+    "build_variant": "debiasing",
+    "phenotype": "Bud Outgrowth in Pea",
+    "species": "Pisum sativum",
+    "created": "2026-09-08",
+    "phenotype_node": "Bud_Outgrowth",
+    "total_equations": 38
+  },
+  "parameters": {
+    "epsilon": 0.1,
+    "K": 10.0,
+    "activator_floor": 0.01,
+    "damping": 0.7,
+    "direction_threshold": 0.05,
+    "max_iterations": 100,
+    "convergence_tolerance": 0.0001
+  },
+  "equations": [
+    {
+      "n": "Decapitation",
+      "ty": "E",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "Decapitation = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Shade",
+      "ty": "E",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "Shade = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Nitrate_Supply",
+      "ty": "E",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "Nitrate_Supply = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Phosphate_Supply",
+      "ty": "E",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "Phosphate_Supply = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Light_Intensity",
+      "ty": "E",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "Light_Intensity = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Photosynthesis",
+      "ty": "PR",
+      "src": false,
+      "a": [
+        "Light_Intensity"
+      ],
+      "inh": [],
+      "f": "Photosynthesis = max(Light_Intensity, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Auxin_Canalization",
+      "ty": "PR",
+      "src": false,
+      "a": [
+        "PSPIN1"
+      ],
+      "inh": [
+        "Auxin"
+      ],
+      "f": "Auxin_Canalization = max(PSPIN1, 0.01)^(1/1) * min(1/max(Auxin, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Bud_Cell_Cycle_Activation",
+      "ty": "PR",
+      "src": false,
+      "a": [
+        "Cytokinin",
+        "Sucrose"
+      ],
+      "inh": [
+        "ABA"
+      ],
+      "f": "Bud_Cell_Cycle_Activation = (max(Cytokinin, 0.01) * max(Sucrose, 0.01))^(1/2) * min(1/max(ABA, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Bud_Outgrowth",
+      "ty": "P",
+      "src": false,
+      "a": [
+        "PSSMXL7",
+        "Auxin_Canalization",
+        "Gibberellin",
+        "Bud_Cell_Cycle_Activation"
+      ],
+      "inh": [
+        "PSSNRK1",
+        "PSBRC1",
+        "PSDRM1",
+        "RMS6",
+        "RMS7"
+      ],
+      "f": "Bud_Outgrowth = (max(PSSMXL7, 0.01) * max(Auxin_Canalization, 0.01) * max(Gibberellin, 0.01) * max(Bud_Cell_Cycle_Activation, 0.01))^(1/4) * min(1/max(PSSNRK1 * PSBRC1 * PSDRM1 * RMS6 * RMS7, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Auxin",
+      "ty": "H",
+      "src": false,
+      "a": [],
+      "inh": [
+        "Decapitation"
+      ],
+      "f": "Auxin = min(1/max(Decapitation, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Cytokinin",
+      "ty": "H",
+      "src": false,
+      "a": [
+        "PSIPT1",
+        "Sucrose",
+        "Nitrate_Supply"
+      ],
+      "inh": [
+        "RMS2",
+        "PSCKX"
+      ],
+      "f": "Cytokinin = (max(PSIPT1, 0.01) * max(Sucrose, 0.01) * max(Nitrate_Supply, 0.01))^(1/3) * min(1/max(RMS2 * PSCKX, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Strigolactone",
+      "ty": "H",
+      "src": false,
+      "a": [
+        "Carlactonoic_Acid"
+      ],
+      "inh": [
+        "Gibberellin",
+        "Sucrose",
+        "Phosphate_Supply"
+      ],
+      "f": "Strigolactone = max(Carlactonoic_Acid, 0.01)^(1/1) * min(1/max(Gibberellin * Sucrose * Phosphate_Supply, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "ABA",
+      "ty": "H",
+      "src": false,
+      "a": [
+        "PSNCED",
+        "Shade"
+      ],
+      "inh": [],
+      "f": "ABA = (max(PSNCED, 0.01) * max(Shade, 0.01))^(1/2) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Gibberellin",
+      "ty": "H",
+      "src": false,
+      "a": [
+        "Cytokinin",
+        "PSGA20OX"
+      ],
+      "inh": [],
+      "f": "Gibberellin = (max(Cytokinin, 0.01) * max(PSGA20OX, 0.01))^(1/2) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Sucrose",
+      "ty": "M",
+      "src": false,
+      "a": [
+        "Photosynthesis",
+        "Decapitation"
+      ],
+      "inh": [],
+      "f": "Sucrose = (max(Photosynthesis, 0.01) * max(Decapitation, 0.01))^(1/2) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Trehalose_6_Phosphate",
+      "ty": "M",
+      "src": false,
+      "a": [
+        "Sucrose",
+        "PSTPS1"
+      ],
+      "inh": [],
+      "f": "Trehalose_6_Phosphate = (max(Sucrose, 0.01) * max(PSTPS1, 0.01))^(1/2) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Carlactone",
+      "ty": "M",
+      "src": false,
+      "a": [
+        "D27",
+        "RMS5",
+        "RMS1"
+      ],
+      "inh": [],
+      "f": "Carlactone = (max(D27, 0.01) * max(RMS5, 0.01) * max(RMS1, 0.01))^(1/3) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "Carlactonoic_Acid",
+      "ty": "M",
+      "src": false,
+      "a": [
+        "Carlactone",
+        "PSMAX1"
+      ],
+      "inh": [],
+      "f": "Carlactonoic_Acid = (max(Carlactone, 0.01) * max(PSMAX1, 0.01))^(1/2) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "D27",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "RMS2"
+      ],
+      "inh": [],
+      "f": "D27 = max(RMS2, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "RMS5",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "RMS2",
+        "Auxin"
+      ],
+      "inh": [
+        "RMS3",
+        "RMS4"
+      ],
+      "f": "RMS5 = (max(RMS2, 0.01) * max(Auxin, 0.01))^(1/2) * min(1/max(RMS3 * RMS4, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "RMS1",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "RMS2",
+        "Auxin"
+      ],
+      "inh": [
+        "RMS3",
+        "RMS4",
+        "Sucrose"
+      ],
+      "f": "RMS1 = (max(RMS2, 0.01) * max(Auxin, 0.01))^(1/2) * min(1/max(RMS3 * RMS4 * Sucrose, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PSMAX1",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "PSMAX1 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "RMS3",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "Strigolactone"
+      ],
+      "inh": [],
+      "f": "RMS3 = max(Strigolactone, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "RMS4",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "RMS4 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PSSMXL7",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "Cytokinin"
+      ],
+      "inh": [
+        "RMS3",
+        "RMS4",
+        "Auxin"
+      ],
+      "f": "PSSMXL7 = max(Cytokinin, 0.01)^(1/1) * min(1/max(RMS3 * RMS4 * Auxin, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PSBRC1",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "PSSMXL7",
+        "Cytokinin",
+        "Sucrose",
+        "PSPHYB"
+      ],
+      "f": "PSBRC1 = min(1/max(PSSMXL7 * Cytokinin * Sucrose * PSPHYB, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "RMS2",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "Auxin"
+      ],
+      "inh": [],
+      "f": "RMS2 = max(Auxin, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PSIPT1",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "Decapitation"
+      ],
+      "inh": [
+        "Auxin"
+      ],
+      "f": "PSIPT1 = max(Decapitation, 0.01)^(1/1) * min(1/max(Auxin, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PSCKX",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "PSCKX = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PSPIN1",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "PSSMXL7",
+        "Cytokinin"
+      ],
+      "inh": [
+        "PSBRC1"
+      ],
+      "f": "PSPIN1 = (max(PSSMXL7, 0.01) * max(Cytokinin, 0.01))^(1/2) * min(1/max(PSBRC1, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PSDRM1",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "PSBRC1"
+      ],
+      "inh": [
+        "Decapitation"
+      ],
+      "f": "PSDRM1 = max(PSBRC1, 0.01)^(1/1) * min(1/max(Decapitation, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PSNCED",
+      "ty": "G",
+      "src": false,
+      "a": [
+        "PSBRC1"
+      ],
+      "inh": [],
+      "f": "PSNCED = max(PSBRC1, 0.01)^(1/1) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PSGA20OX",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "PSGA20OX = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PSTPS1",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "PSTPS1 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PSSNRK1",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "Trehalose_6_Phosphate"
+      ],
+      "f": "PSSNRK1 = min(1/max(Trehalose_6_Phosphate, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "RMS6",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "RMS6 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "RMS7",
+      "ty": "G",
+      "src": true,
+      "a": [],
+      "inh": [],
+      "f": "RMS7 = gene_modifier + exogenous_supply"
+    },
+    {
+      "n": "PSPHYB",
+      "ty": "G",
+      "src": false,
+      "a": [],
+      "inh": [
+        "Shade"
+      ],
+      "f": "PSPHYB = min(1/max(Shade, 0.1), 10.0) * gene_modifier + exogenous_supply"
+    }
+  ]
+}

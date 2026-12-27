@@ -1,0 +1,722 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-gb369673",
+    "build_variant": "debiasing",
+    "phenotype": "Bud Outgrowth in Pea",
+    "species": "Pisum sativum",
+    "created": "2026-09-08",
+    "phenotype_node": "Bud_Outgrowth",
+    "total_nodes": 38,
+    "total_edges": 68,
+    "source_nodes": 12,
+    "source_percentage": 31.6
+  },
+  "nodes": [
+    {
+      "id": "Decapitation",
+      "ty": "E",
+      "fn": "Apical decapitation",
+      "src": true
+    },
+    {
+      "id": "Shade",
+      "ty": "E",
+      "fn": "Shade / low red:far-red",
+      "src": true
+    },
+    {
+      "id": "Nitrate_Supply",
+      "ty": "E",
+      "fn": "Nitrate supply",
+      "src": true
+    },
+    {
+      "id": "Phosphate_Supply",
+      "ty": "E",
+      "fn": "Phosphate supply",
+      "src": true
+    },
+    {
+      "id": "Light_Intensity",
+      "ty": "E",
+      "fn": "Photosynthetically active light intensity",
+      "src": true
+    },
+    {
+      "id": "Photosynthesis",
+      "ty": "PR",
+      "fn": "Photosynthetic carbon assimilation",
+      "src": false
+    },
+    {
+      "id": "Auxin_Canalization",
+      "ty": "PR",
+      "fn": "Polar auxin canalization from the bud",
+      "src": false
+    },
+    {
+      "id": "Bud_Cell_Cycle_Activation",
+      "ty": "PR",
+      "fn": "Bud cell cycle re-activation",
+      "src": false
+    },
+    {
+      "id": "Bud_Outgrowth",
+      "ty": "P",
+      "fn": "Axillary bud outgrowth",
+      "src": false
+    },
+    {
+      "id": "Auxin",
+      "ty": "H",
+      "fn": "Auxin (indole-3-acetic acid)",
+      "src": false
+    },
+    {
+      "id": "Cytokinin",
+      "ty": "H",
+      "fn": "Cytokinin",
+      "src": false
+    },
+    {
+      "id": "Strigolactone",
+      "ty": "H",
+      "fn": "Strigolactone",
+      "src": false
+    },
+    {
+      "id": "ABA",
+      "ty": "H",
+      "fn": "Abscisic acid",
+      "src": false
+    },
+    {
+      "id": "Gibberellin",
+      "ty": "H",
+      "fn": "Gibberellin",
+      "src": false
+    },
+    {
+      "id": "Sucrose",
+      "ty": "M",
+      "fn": "Sucrose",
+      "src": false
+    },
+    {
+      "id": "Trehalose_6_Phosphate",
+      "ty": "M",
+      "fn": "Trehalose-6-phosphate",
+      "src": false
+    },
+    {
+      "id": "Carlactone",
+      "ty": "M",
+      "fn": "Carlactone",
+      "src": false
+    },
+    {
+      "id": "Carlactonoic_Acid",
+      "ty": "M",
+      "fn": "Carlactonoic acid",
+      "src": false
+    },
+    {
+      "id": "D27",
+      "ty": "G",
+      "fn": "DWARF27 beta-carotene isomerase",
+      "src": false
+    },
+    {
+      "id": "RMS5",
+      "ty": "G",
+      "fn": "RAMOSUS5 / CCD7",
+      "src": false
+    },
+    {
+      "id": "RMS1",
+      "ty": "G",
+      "fn": "RAMOSUS1 / CCD8",
+      "src": false
+    },
+    {
+      "id": "PSMAX1",
+      "ty": "G",
+      "fn": "Pisum sativum MAX1 (CYP711A)",
+      "src": true
+    },
+    {
+      "id": "RMS3",
+      "ty": "G",
+      "fn": "RAMOSUS3 / D14",
+      "src": false
+    },
+    {
+      "id": "RMS4",
+      "ty": "G",
+      "fn": "RAMOSUS4 / MAX2",
+      "src": true
+    },
+    {
+      "id": "PSSMXL7",
+      "ty": "G",
+      "fn": "Pisum sativum SMXL7 / D53-like repressor",
+      "src": false
+    },
+    {
+      "id": "PSBRC1",
+      "ty": "G",
+      "fn": "Pisum sativum BRANCHED1 (TCP)",
+      "src": false
+    },
+    {
+      "id": "RMS2",
+      "ty": "G",
+      "fn": "RAMOSUS2 / auxin receptor AFB4-AFB5",
+      "src": false
+    },
+    {
+      "id": "PSIPT1",
+      "ty": "G",
+      "fn": "Pisum sativum isopentenyltransferase 1",
+      "src": false
+    },
+    {
+      "id": "PSCKX",
+      "ty": "G",
+      "fn": "Pisum sativum cytokinin oxidase/dehydrogenase",
+      "src": true
+    },
+    {
+      "id": "PSPIN1",
+      "ty": "G",
+      "fn": "Pisum sativum PIN-FORMED1 auxin efflux carrier",
+      "src": false
+    },
+    {
+      "id": "PSDRM1",
+      "ty": "G",
+      "fn": "Pisum sativum DORMANCY-ASSOCIATED gene 1",
+      "src": false
+    },
+    {
+      "id": "PSNCED",
+      "ty": "G",
+      "fn": "Pisum sativum 9-cis-epoxycarotenoid dioxygenase",
+      "src": false
+    },
+    {
+      "id": "PSGA20OX",
+      "ty": "G",
+      "fn": "Pisum sativum GA 20-oxidase",
+      "src": true
+    },
+    {
+      "id": "PSTPS1",
+      "ty": "G",
+      "fn": "Pisum sativum trehalose-6-phosphate synthase 1",
+      "src": true
+    },
+    {
+      "id": "PSSNRK1",
+      "ty": "G",
+      "fn": "Pisum sativum SNF1-related kinase 1",
+      "src": false
+    },
+    {
+      "id": "RMS6",
+      "ty": "G",
+      "fn": "RAMOSUS6",
+      "src": true
+    },
+    {
+      "id": "RMS7",
+      "ty": "G",
+      "fn": "RAMOSUS7",
+      "src": true
+    },
+    {
+      "id": "PSPHYB",
+      "ty": "G",
+      "fn": "Pisum sativum PHYTOCHROME B",
+      "src": false
+    }
+  ],
+  "edges": [
+    {
+      "eid": "N001",
+      "s": "D27",
+      "t": "Carlactone",
+      "x": 1,
+      "d": "10.1038/s41598-026-45951-x"
+    },
+    {
+      "eid": "N002",
+      "s": "RMS5",
+      "t": "Carlactone",
+      "x": 1,
+      "d": "10.1104/pp.109.135475"
+    },
+    {
+      "eid": "N003",
+      "s": "RMS1",
+      "t": "Carlactone",
+      "x": 1,
+      "d": "10.1111/jipb.70310"
+    },
+    {
+      "eid": "N004",
+      "s": "Carlactone",
+      "t": "Carlactonoic_Acid",
+      "x": 1,
+      "d": "10.3389/fpls.2023.1216297"
+    },
+    {
+      "eid": "N005",
+      "s": "PSMAX1",
+      "t": "Carlactonoic_Acid",
+      "x": 1,
+      "d": "10.1073/pnas.1410801111"
+    },
+    {
+      "eid": "N006",
+      "s": "Carlactonoic_Acid",
+      "t": "Strigolactone",
+      "x": 1,
+      "d": "10.1126/sciadv.aax9067"
+    },
+    {
+      "eid": "N007",
+      "s": "Gibberellin",
+      "t": "Strigolactone",
+      "x": -1,
+      "d": "10.3390/plants14233706"
+    },
+    {
+      "eid": "N008",
+      "s": "Sucrose",
+      "t": "Strigolactone",
+      "x": -1,
+      "d": "10.1111/nph.16201"
+    },
+    {
+      "eid": "N009",
+      "s": "Phosphate_Supply",
+      "t": "Strigolactone",
+      "x": -1,
+      "d": "10.1093/jxb/erq335"
+    },
+    {
+      "eid": "N010",
+      "s": "Strigolactone",
+      "t": "RMS3",
+      "x": 1,
+      "d": "10.1038/nchembio.2147"
+    },
+    {
+      "eid": "N011",
+      "s": "RMS3",
+      "t": "PSSMXL7",
+      "x": -1,
+      "d": "10.1111/tpj.15415"
+    },
+    {
+      "eid": "N012",
+      "s": "RMS4",
+      "t": "PSSMXL7",
+      "x": -1,
+      "d": "10.1111/tpj.15415"
+    },
+    {
+      "eid": "N013",
+      "s": "Auxin",
+      "t": "PSSMXL7",
+      "x": -1,
+      "d": "10.1111/tpj.15415"
+    },
+    {
+      "eid": "N014",
+      "s": "Cytokinin",
+      "t": "PSSMXL7",
+      "x": 1,
+      "d": "10.1111/tpj.15415"
+    },
+    {
+      "eid": "N015",
+      "s": "PSSMXL7",
+      "t": "PSBRC1",
+      "x": -1,
+      "d": "10.1111/tpj.15415"
+    },
+    {
+      "eid": "N016",
+      "s": "PSSMXL7",
+      "t": "Bud_Outgrowth",
+      "x": 1,
+      "d": "10.1111/tpj.15415"
+    },
+    {
+      "eid": "N017",
+      "s": "PSSMXL7",
+      "t": "PSPIN1",
+      "x": 1,
+      "d": "10.1111/tpj.15415"
+    },
+    {
+      "eid": "N018",
+      "s": "RMS3",
+      "t": "RMS1",
+      "x": -1,
+      "d": "10.1371/journal.pgen.1007089"
+    },
+    {
+      "eid": "N019",
+      "s": "RMS4",
+      "t": "RMS1",
+      "x": -1,
+      "d": "10.1371/journal.pgen.1007089"
+    },
+    {
+      "eid": "N020",
+      "s": "RMS3",
+      "t": "RMS5",
+      "x": -1,
+      "d": "10.1371/journal.pgen.1007089"
+    },
+    {
+      "eid": "N021",
+      "s": "RMS4",
+      "t": "RMS5",
+      "x": -1,
+      "d": "10.1371/journal.pgen.1007089"
+    },
+    {
+      "eid": "N022",
+      "s": "Decapitation",
+      "t": "Auxin",
+      "x": -1,
+      "d": "10.1093/plphys/kiad034"
+    },
+    {
+      "eid": "N023",
+      "s": "Auxin",
+      "t": "RMS2",
+      "x": 1,
+      "d": "10.1371/journal.pgen.1007089"
+    },
+    {
+      "eid": "N024",
+      "s": "RMS2",
+      "t": "RMS1",
+      "x": 1,
+      "d": "10.1371/journal.pgen.1007089"
+    },
+    {
+      "eid": "N025",
+      "s": "Auxin",
+      "t": "RMS1",
+      "x": 1,
+      "d": "10.1104/pp.123.2.689"
+    },
+    {
+      "eid": "N026",
+      "s": "RMS2",
+      "t": "RMS5",
+      "x": 1,
+      "d": "10.1371/journal.pgen.1007089"
+    },
+    {
+      "eid": "N027",
+      "s": "Auxin",
+      "t": "RMS5",
+      "x": 1,
+      "d": "10.1104/pp.126.3.1205"
+    },
+    {
+      "eid": "N028",
+      "s": "RMS2",
+      "t": "D27",
+      "x": 1,
+      "d": "10.1371/journal.pgen.1007089"
+    },
+    {
+      "eid": "N029",
+      "s": "Auxin",
+      "t": "PSIPT1",
+      "x": -1,
+      "d": "10.1093/jxb/ery117"
+    },
+    {
+      "eid": "N030",
+      "s": "RMS2",
+      "t": "Cytokinin",
+      "x": -1,
+      "d": "10.1104/pp.106.093708"
+    },
+    {
+      "eid": "N031",
+      "s": "Auxin",
+      "t": "Auxin_Canalization",
+      "x": -1,
+      "d": "10.1111/j.1365-313X.2010.04443.x"
+    },
+    {
+      "eid": "N032",
+      "s": "Decapitation",
+      "t": "PSIPT1",
+      "x": 1,
+      "d": "10.1111/j.1365-313X.2006.02656.x"
+    },
+    {
+      "eid": "N033",
+      "s": "PSIPT1",
+      "t": "Cytokinin",
+      "x": 1,
+      "d": "10.1111/j.1365-313X.2006.02656.x"
+    },
+    {
+      "eid": "N034",
+      "s": "PSCKX",
+      "t": "Cytokinin",
+      "x": -1,
+      "d": "10.1111/j.1399-3054.2012.01594.x"
+    },
+    {
+      "eid": "N035",
+      "s": "Sucrose",
+      "t": "Cytokinin",
+      "x": 1,
+      "d": "10.1093/jxb/erv047"
+    },
+    {
+      "eid": "N036",
+      "s": "Nitrate_Supply",
+      "t": "Cytokinin",
+      "x": 1,
+      "d": "10.1093/jexbot/52.360.1383"
+    },
+    {
+      "eid": "N037",
+      "s": "Cytokinin",
+      "t": "PSBRC1",
+      "x": -1,
+      "d": "10.1104/pp.111.182725"
+    },
+    {
+      "eid": "N038",
+      "s": "Cytokinin",
+      "t": "Bud_Cell_Cycle_Activation",
+      "x": 1,
+      "d": "10.3390/plants14243830"
+    },
+    {
+      "eid": "N039",
+      "s": "Cytokinin",
+      "t": "Gibberellin",
+      "x": 1,
+      "d": "10.1093/pcp/pcv089"
+    },
+    {
+      "eid": "N040",
+      "s": "Cytokinin",
+      "t": "PSPIN1",
+      "x": 1,
+      "d": "10.1104/pp.17.01691"
+    },
+    {
+      "eid": "N041",
+      "s": "PSBRC1",
+      "t": "PSPIN1",
+      "x": -1,
+      "d": "10.1073/pnas.1907968116"
+    },
+    {
+      "eid": "N042",
+      "s": "PSPIN1",
+      "t": "Auxin_Canalization",
+      "x": 1,
+      "d": "10.1111/j.1365-313X.2010.04443.x"
+    },
+    {
+      "eid": "N043",
+      "s": "Auxin_Canalization",
+      "t": "Bud_Outgrowth",
+      "x": 1,
+      "d": "10.1104/pp.18.00519"
+    },
+    {
+      "eid": "N044",
+      "s": "Light_Intensity",
+      "t": "Photosynthesis",
+      "x": 1,
+      "d": "10.1104/pp.99.3.1232"
+    },
+    {
+      "eid": "N045",
+      "s": "Photosynthesis",
+      "t": "Sucrose",
+      "x": 1,
+      "d": "10.1104/pp.99.4.1443"
+    },
+    {
+      "eid": "N046",
+      "s": "Decapitation",
+      "t": "Sucrose",
+      "x": 1,
+      "d": "10.3390/plants14243830"
+    },
+    {
+      "eid": "N047",
+      "s": "Sucrose",
+      "t": "PSBRC1",
+      "x": -1,
+      "d": "10.1111/jipb.70310"
+    },
+    {
+      "eid": "N048",
+      "s": "Sucrose",
+      "t": "RMS1",
+      "x": -1,
+      "d": "10.1093/plphys/kiad034"
+    },
+    {
+      "eid": "N049",
+      "s": "Sucrose",
+      "t": "Bud_Cell_Cycle_Activation",
+      "x": 1,
+      "d": "10.3390/plants14243830"
+    },
+    {
+      "eid": "N050",
+      "s": "Sucrose",
+      "t": "Trehalose_6_Phosphate",
+      "x": 1,
+      "d": "10.1186/s12870-026-08595-7"
+    },
+    {
+      "eid": "N051",
+      "s": "PSTPS1",
+      "t": "Trehalose_6_Phosphate",
+      "x": 1,
+      "d": "10.1016/j.plaphy.2020.12.012"
+    },
+    {
+      "eid": "N052",
+      "s": "Trehalose_6_Phosphate",
+      "t": "PSSNRK1",
+      "x": -1,
+      "d": "10.1016/j.plaphy.2020.12.012"
+    },
+    {
+      "eid": "N053",
+      "s": "PSSNRK1",
+      "t": "Bud_Outgrowth",
+      "x": -1,
+      "d": "10.1111/nph.20072"
+    },
+    {
+      "eid": "N054",
+      "s": "PSBRC1",
+      "t": "Bud_Outgrowth",
+      "x": -1,
+      "d": "10.1111/jipb.70310"
+    },
+    {
+      "eid": "N055",
+      "s": "PSPHYB",
+      "t": "PSBRC1",
+      "x": -1,
+      "d": "10.3389/fpls.2014.00741"
+    },
+    {
+      "eid": "N056",
+      "s": "PSBRC1",
+      "t": "PSDRM1",
+      "x": 1,
+      "d": "10.1038/srep35955"
+    },
+    {
+      "eid": "N057",
+      "s": "Decapitation",
+      "t": "PSDRM1",
+      "x": -1,
+      "d": "10.1007/s004250050354"
+    },
+    {
+      "eid": "N058",
+      "s": "PSDRM1",
+      "t": "Bud_Outgrowth",
+      "x": -1,
+      "d": "10.1186/s12870-025-06256-9"
+    },
+    {
+      "eid": "N059",
+      "s": "PSBRC1",
+      "t": "PSNCED",
+      "x": 1,
+      "d": "10.3389/fpls.2014.00741"
+    },
+    {
+      "eid": "N060",
+      "s": "Shade",
+      "t": "PSPHYB",
+      "x": -1,
+      "d": "10.3389/fpls.2014.00741"
+    },
+    {
+      "eid": "N061",
+      "s": "PSNCED",
+      "t": "ABA",
+      "x": 1,
+      "d": "10.1016/j.plaphy.2013.06.027"
+    },
+    {
+      "eid": "N062",
+      "s": "Shade",
+      "t": "ABA",
+      "x": 1,
+      "d": "10.3389/fpls.2014.00741"
+    },
+    {
+      "eid": "N063",
+      "s": "ABA",
+      "t": "Bud_Cell_Cycle_Activation",
+      "x": -1,
+      "d": "10.1186/s12870-025-07636-x"
+    },
+    {
+      "eid": "N064",
+      "s": "PSGA20OX",
+      "t": "Gibberellin",
+      "x": 1,
+      "d": "10.1093/pcp/pcv089"
+    },
+    {
+      "eid": "N065",
+      "s": "Gibberellin",
+      "t": "Bud_Outgrowth",
+      "x": 1,
+      "d": "10.1111/pbi.70313"
+    },
+    {
+      "eid": "N066",
+      "s": "Bud_Cell_Cycle_Activation",
+      "t": "Bud_Outgrowth",
+      "x": 1,
+      "d": "10.1111/nph.19664"
+    },
+    {
+      "eid": "N067",
+      "s": "RMS6",
+      "t": "Bud_Outgrowth",
+      "x": -1,
+      "d": "10.1034/j.1399-3054.2002.1150316.x"
+    },
+    {
+      "eid": "N068",
+      "s": "RMS7",
+      "t": "Bud_Outgrowth",
+      "x": -1,
+      "d": "10.1023/A:1010718020095"
+    }
+  ]
+}

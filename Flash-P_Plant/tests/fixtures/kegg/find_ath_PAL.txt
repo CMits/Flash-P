@@ -1,0 +1,52 @@
+ath:AT1G06515	transmembrane protein, putative (DUF3317)
+ath:AT1G62190	Kua-ubiquitin conjugating enzyme hybrid localization domain-containing protein
+ath:AT1G63680	MURE; ALBINO OR PALE-GREEN 13
+ath:AT1G69420	DHHC-type zinc finger family protein
+ath:AT2G14255	Ankyrin repeat family protein with DHHC zinc finger domain-containing protein
+ath:AT2G22890	Kua-ubiquitin conjugating enzyme hybrid localization domain-containing protein
+ath:AT2G30942	transmembrane protein, putative (DUF3317)
+ath:AT2G33640	DHHC-type zinc finger family protein
+ath:AT2G37040	PAL1; PHE ammonia lyase 1
+ath:AT2G46930	Pectinacetylesterase family protein
+ath:AT2G48120	PAC; pale cress protein (PAC)
+ath:AT3G04970	DHHC-type zinc finger family protein
+ath:AT3G05910	Pectinacetylesterase family protein
+ath:AT3G09320	DHHC-type zinc finger family protein
+ath:AT3G09405	Pectinacetylesterase family protein
+ath:AT3G09410	Pectinacetylesterase family protein
+ath:AT3G10340	PAL4; phenylalanine ammonia-lyase 4
+ath:AT3G15850	FAD5; fatty acid desaturase 5
+ath:AT3G16480	MPPalpha; mitochondrial processing peptidase alpha subunit
+ath:AT3G22180	DHHC-type zinc finger family protein
+ath:AT3G48720	DCF; HXXXD-type acyl-transferase family protein
+ath:AT3G48780	SPT1; serine palmitoyltransferase 1
+ath:AT3G48790	Pyridoxal phosphate (PLP)-dependent transferases superfamily protein
+ath:AT3G51390	DHHC-type zinc finger family protein
+ath:AT3G53260	PAL2; phenylalanine ammonia-lyase 2
+ath:AT3G60340	alpha/beta-Hydrolases superfamily protein
+ath:AT3G60800	DHHC-type zinc finger family protein
+ath:AT3G62060	Pectinacetylesterase family protein
+ath:AT4G00840	DHHC-type zinc finger family protein
+ath:AT4G01730	DHHC-type zinc finger family protein
+ath:AT4G02780	GA1; Terpenoid cyclases/Protein prenyltransferases superfamily protein
+ath:AT4G15080	DHHC-type zinc finger family protein
+ath:AT4G17470	alpha/beta-Hydrolases superfamily protein
+ath:AT4G17480	alpha/beta-Hydrolases superfamily protein
+ath:AT4G17483	alpha/beta-Hydrolases superfamily protein
+ath:AT4G19420	Pectinacetylesterase family protein
+ath:AT4G22750	DHHC-type zinc finger protein
+ath:AT4G24630	DHHC-type zinc finger family protein
+ath:AT4G27030	FADA; fatty acid desaturase A
+ath:AT4G36480	LCB1; long-chain base1
+ath:AT5G04230	PAL3; phenyl alanine ammonia-lyase 3
+ath:AT5G04270	DHHC-type zinc finger family protein
+ath:AT5G20350	TIP1; Ankyrin repeat family protein with DHHC zinc finger domain-containing protein
+ath:AT5G23670	LCB2; long chain base2
+ath:AT5G23870	Pectinacetylesterase family protein
+ath:AT5G26670	Pectinacetylesterase family protein
+ath:AT5G41040	RWP1; HXXXD-type acyl-transferase family protein
+ath:AT5G47330	alpha/beta-Hydrolases superfamily protein
+ath:AT5G47340	alpha/beta-Hydrolases superfamily protein
+ath:AT5G47350	alpha/beta-Hydrolases superfamily protein
+ath:AT5G50020	DHHC-type zinc finger family protein
+ath:AT5G63560	FACT; HXXXD-type acyl-transferase family protein

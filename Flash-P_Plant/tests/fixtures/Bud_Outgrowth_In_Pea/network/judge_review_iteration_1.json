@@ -1,0 +1,42 @@
+{
+  "metadata": {"phenotype": "Bud Outgrowth in Pea", "iteration": 1},
+  "verdict": "iterate",
+  "suggestions": [
+    {
+      "type": "restructure_pathway",
+      "priority": "medium",
+      "description": "Auxin bypasses perception entirely: 5 outgoing edges (->RMS2,RMS1,RMS5,PsIPT1,Auxin_Canalization) with no TIR1/ARF gate, unlike the correctly-gated Strigolactone (single outgoing edge ->RMS3). Curated PsTIR1/PsARF module exists (E030 clean; E031,E032,E042 quarantined) - route Auxin->PsTIR1->PsARF->{targets} for consistency with the SL Perception Gate design already used in this network; if downstream ARF edges stay unverified, keep the direct edges but document the Trap-5/purity deviation explicitly.",
+      "edge_ids": ["E030", "E031", "E032", "E042"]
+    },
+    {
+      "type": "restructure_pathway",
+      "priority": "medium",
+      "description": "Cytokinin likewise has 5 unguarded outgoing edges (->PsSMXL7,PsBRC1,Bud_Cell_Cycle_Activation,Gibberellin,PsPIN1) with the curated PsAHK/PsRR receptor module (E047,E048,E049) entirely omitted. All three edges are quarantined (weak evidence) - treat as literature_gap for re-verification of pea AHK/RR identity rather than a straight add, but flag the same Perception-Gate inconsistency as Auxin.",
+      "edge_ids": ["E047", "E048", "E049"]
+    },
+    {
+      "type": "add_edge",
+      "priority": "medium",
+      "description": "Strigolactone key-player coverage is low (~3/16 curated edges used, ~0.19) once the (defensible) Perception-Gate-purity exclusions on its outgoing side are set aside. Its synthesis/regulation (incoming) arm is thin: add GA-|SL (E082) and Sucrose-|SL (E071), both incoming edges that do not violate the single-outgoing-edge gate rule.",
+      "edge_ids": ["E082", "E071"]
+    },
+    {
+      "type": "add_edge",
+      "priority": "medium",
+      "description": "PsPIN1 is under-specified (only 1 curated-backed input in network: PsSMXL7->PsPIN1) vs 5 curated edges touching it. Add PsBRC1-|PsPIN1 (E027, quarantined - verify or document) to give PIN1 a second regulator consistent with its role as the auxin-canalization effector.",
+      "edge_ids": ["E027"]
+    },
+    {
+      "type": "add_edge",
+      "priority": "medium",
+      "description": "The auxin-canalization positive-feedback loop (PIN1 export reinforcing further canalization) is only half-modelled: PsPIN1->Auxin_Canalization is present but the reinforcing Auxin_Canalization->PsPIN1 edge (E060, quarantined) is missing. This loop is the literal core of the canalization hypothesis for apical dominance release, not an artifact - add it and explicitly document it as an intentional, literature-supported positive feedback (not a Trap-hazard).",
+      "edge_ids": ["E060"]
+    },
+    {
+      "type": "literature_gap",
+      "priority": "low",
+      "description": "ABA and Gibberellin both have a synthesis arm (PsNCED, PsGA20ox) but no curated catabolic/degradation edges (CYP707A-type ABA catabolism, GA2ox-type GA deactivation) - Motif 4 (biosynthesis-degradation balance) is incomplete for these two hormones. Step 1 should search for pea-specific ABA/GA catabolic gene regulation to enable ABA- and GA-mutant modelling.",
+      "edge_ids": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-g13347c5e-dirty",
+    "build_variant": "debiasing",
+    "phenotype": "Stay Green",
+    "species": "Sorghum bicolor",
+    "created": "2026-08-12"
+  },
+  "failures": [],
+  "summary": {
+    "total_failures": 0,
+    "by_category": {},
+    "fixable_count": 0,
+    "unfixable_count": 0
+  }
+}

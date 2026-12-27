@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-g13347c5e-dirty",
+    "build_variant": "debiasing",
+    "phenotype": "Stay Green",
+    "species": "Sorghum bicolor",
+    "created": "2026-08-12"
+  },
+  "comparison": [
+    {
+      "method": "algebraic",
+      "accuracy": 81.4,
+      "kappa": 0.6594,
+      "mcc": 0.8022,
+      "convergence_rate": 0.0,
+      "best_params": "",
+      "strengths": "Deterministic, no parameters to tune",
+      "weaknesses": "81.4% accuracy, 18 failures; fixed gain means small upstream perturbations can fall under the direction threshold",
+      "failures": [
+        "T016",
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T045",
+        "T046",
+        "T048",
+        "T049",
+        "T052",
+        "T066",
+        "T068",
+        "T079",
+        "T080",
+        "T085",
+        "T087",
+        "T090",
+        "T100"
+      ]
+    },
+    {
+      "method": "ode",
+      "accuracy": 95.9,
+      "kappa": 0.9082,
+      "mcc": 0.9319,
+      "convergence_rate": 100.0,
+      "best_params": "K=1.0, n=1",
+      "strengths": "95.9% accuracy, biological realism via tunable Hill functions",
+      "weaknesses": "4 failures; requires a K/n sensitivity sweep",
+      "failures": [
+        "T061",
+        "T083",
+        "T098",
+        "T099"
+      ]
+    },
+    {
+      "method": "rwr",
+      "accuracy": 100.0,
+      "kappa": 1.0,
+      "mcc": 1.0,
+      "convergence_rate": 100.0,
+      "best_params": "alpha=0.6",
+      "strengths": "100.0% accuracy, robust graph-based method, handles feedback",
+      "weaknesses": "0 failures; sign-agnostic diffusion can blur opposing paths",
+      "failures": []
+    }
+  ],
+  "summary": {
+    "best_method": "rwr",
+    "best_accuracy": 100.0,
+    "best_kappa": 1.0,
+    "best_mcc": 1.0,
+    "recommendation": "Best method is rwr at 100.0% (0 failures). Accuracy is >=95%: refinement is optional; review the remaining failures for genuine biology before changing the network."
+  }
+}

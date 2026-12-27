@@ -1,0 +1,6 @@
+ath01100	Metabolic pathways - Arabidopsis thaliana (thale cress)
+ath00010	Glycolysis / Gluconeogenesis - Arabidopsis thaliana (thale cress)
+ath00940	Phenylpropanoid biosynthesis - Arabidopsis thaliana (thale cress)
+ath00941	Flavonoid biosynthesis - Arabidopsis thaliana (thale cress)
+ath01110	Biosynthesis of secondary metabolites - Arabidopsis thaliana (thale cress)
+ath04075	Plant hormone signal transduction - Arabidopsis thaliana (thale cress)

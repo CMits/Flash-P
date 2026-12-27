@@ -1,0 +1,200 @@
+{
+ "file": "Agent/JUDGE_AGENT.md",
+ "rules": {
+  "Agent/JUDGE_AGENT.md#001": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "You are the second opinion the BUILDER never gets to give itself."
+  },
+  "Agent/JUDGE_AGENT.md#002": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "JUDGE (2.5) sees no tests and never runs it"
+  },
+  "Agent/JUDGE_AGENT.md#003": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "Write only the job's assigned ledger(s) from the three independent audit ledgers"
+  },
+  "Agent/JUDGE_AGENT.md#004": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "Every suggestion cites curated evidence."
+  },
+  "Agent/JUDGE_AGENT.md#005": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "no floating nodes, no DOI-less edges, no equation-shape changes, no grounded edge removed or flipped"
+  },
+  "Agent/JUDGE_AGENT.md#006": {
+   "fate": "removed",
+   "reason": "not a rule (heading); do/don't table merged into Role and hard rules"
+  },
+  "Agent/JUDGE_AGENT.md#007": {
+   "fate": "removed",
+   "reason": "not a rule (table header)"
+  },
+  "Agent/JUDGE_AGENT.md#008": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "Do not be a vibes-based \"looks good\" rubber stamp."
+  },
+  "Agent/JUDGE_AGENT.md#009": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "Hard rules, motif catalogue, conventions. Your suggestions must respect them."
+  },
+  "Agent/JUDGE_AGENT.md#010": {
+   "fate": "removed",
+   "reason": "multi-pass loop deleted (spec §3 dead content): no previous iteration exists"
+  },
+  "Agent/JUDGE_AGENT.md#011": {
+   "fate": "kept",
+   "where": "CLAUDE.md",
+   "snippet": "JUDGE (2.5) sees no tests and never runs it"
+  },
+  "Agent/JUDGE_AGENT.md#012": {
+   "fate": "removed",
+   "reason": "multi-pass loop deleted (spec §3): single file judge_review_iteration_1.json"
+  },
+  "Agent/JUDGE_AGENT.md#013": {
+   "fate": "removed",
+   "reason": "contradiction resolved: coverage ratio is network/curated with one 0.30 threshold (§4.1)"
+  },
+  "Agent/JUDGE_AGENT.md#014": {
+   "fate": "removed",
+   "reason": "multi-pass loop deleted (spec §3 dead content)"
+  },
+  "Agent/JUDGE_AGENT.md#015": {
+   "fate": "removed",
+   "reason": "dead content: 1-5 rubric scores are never written (spec §3)"
+  },
+  "Agent/JUDGE_AGENT.md#016": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "Audit every node, not a sample"
+  },
+  "Agent/JUDGE_AGENT.md#017": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "Enumerate the phenotype's major pathways yourself (they are not pre-listed)"
+  },
+  "Agent/JUDGE_AGENT.md#018": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "only LOW suggestions remain, or none"
+  },
+  "Agent/JUDGE_AGENT.md#019": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "Keep this verdict file in the original slim shape."
+  },
+  "Agent/JUDGE_AGENT.md#020": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "A pool modelled with synthesis but no turnover, when turnover is curated, is a missed motif."
+  },
+  "Agent/JUDGE_AGENT.md#021": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "every node has at least one output (except the phenotype)"
+  },
+  "Agent/JUDGE_AGENT.md#022": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "above 50%, BUILDER pulls in curated upstream regulators or records the missing ones as residual gaps; above 60% is rejected"
+  },
+  "Agent/JUDGE_AGENT.md#023": {
+   "fate": "removed",
+   "reason": "Plan 3 spec §4.6 (D5): the one-outgoing-edge purity test is replaced by ligand gating — rubric item 7 accepts a ligand's extra outgoing edge when it is a curated direct ligand → target edge and flags it otherwise (PIPELINE_REFERENCE.md → Ligand gating)"
+  },
+  "Agent/JUDGE_AGENT.md#024": {
+   "fate": "removed",
+   "reason": "dead content: audits a verification field that no longer exists"
+  },
+  "Agent/JUDGE_AGENT.md#025": {
+   "fate": "removed",
+   "reason": "dead content: mechanism and evidence_sentence fields no longer exist in the network files"
+  },
+  "Agent/JUDGE_AGENT.md#026": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "Parsimony pressure can silently leave well-known major players under-represented"
+  },
+  "Agent/JUDGE_AGENT.md#027": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "Coverage is bidirectional"
+  },
+  "Agent/JUDGE_AGENT.md#028": {
+   "fate": "removed",
+   "reason": "dead content: score band never written; second threshold (0.40) resolved in favour of 0.30"
+  },
+  "Agent/JUDGE_AGENT.md#029": {
+   "fate": "removed",
+   "reason": "dead content: score band never written; threshold resolved in favour of 0.30"
+  },
+  "Agent/JUDGE_AGENT.md#030": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "A network that omits a major regulator with 5+ curated edges entirely is always flagged."
+  },
+  "Agent/JUDGE_AGENT.md#031": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "network edges < 0.30 × curated edges"
+  },
+  "Agent/JUDGE_AGENT.md#032": {
+   "fate": "removed",
+   "reason": "not a rule (table header); required-field columns replaced by the slim edge_ids column"
+  },
+  "Agent/JUDGE_AGENT.md#033": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "the edge(s); must be non-empty"
+  },
+  "Agent/JUDGE_AGENT.md#034": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "flags Step 1 coverage"
+  },
+  "Agent/JUDGE_AGENT.md#035": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "and you would defend the network in peer review"
+  },
+  "Agent/JUDGE_AGENT.md#036": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "it may reject a suggestion that would break one of its hard rules"
+  },
+  "Agent/JUDGE_AGENT.md#037": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "The depth expected per pathway"
+  },
+  "Agent/JUDGE_AGENT.md#038": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "every node with ≥5 curated edges and <0.30 coverage has a suggestion or a stated reason"
+  },
+  "Agent/JUDGE_AGENT.md#039": {
+   "fate": "removed",
+   "reason": "multi-pass loop deleted (spec §3 dead content)"
+  },
+  "Agent/JUDGE_AGENT.md#040": {
+   "fate": "removed",
+   "reason": "contradiction resolved: one verdict rule (§5.2); scores and iteration 3 no longer exist"
+  },
+  "Agent/JUDGE_AGENT.md#041": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "will mispredict every perturbation involving it"
+  },
+  "Agent/JUDGE_AGENT.md#042": {
+   "fate": "kept",
+   "where": "Agent/JUDGE_AGENT.md",
+   "snippet": "Name the key players by their role in this trait's network (§4.1), not from a list of hormone classes."
+  }
+ }
+}

@@ -1,0 +1,572 @@
+{
+ "metadata": {
+  "flash_p_version": "1.1.0-3-gb369673",
+  "build_variant": "debiasing",
+  "phenotype": "Bud Outgrowth in Pea",
+  "species": "Pisum sativum",
+  "created": "2026-09-08",
+  "total_perturbations": 70
+ },
+ "perturbations": [
+  {
+   "id": "T001",
+   "g": "RMS1",
+   "pt": "knockout",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1104/pp.109.135475"
+  },
+  {
+   "id": "T002",
+   "g": "RMS1",
+   "pt": "loss_of_function",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1105/tpc.109.069013"
+  },
+  {
+   "id": "T003",
+   "g": "RMS5",
+   "pt": "knockout",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1104/pp.109.135475"
+  },
+  {
+   "id": "T004",
+   "g": "RMS5",
+   "pt": "loss_of_function",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1023/A:1010718020095"
+  },
+  {
+   "id": "T005",
+   "g": "RMS3",
+   "pt": "knockout",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1038/nchembio.2147"
+  },
+  {
+   "id": "T006",
+   "g": "RMS3",
+   "pt": "loss_of_function",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1146/annurev-arplant-042916-040925"
+  },
+  {
+   "id": "T007",
+   "g": "RMS4",
+   "pt": "knockout",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1104/pp.114.239996"
+  },
+  {
+   "id": "T008",
+   "g": "RMS4",
+   "pt": "loss_of_function",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1104/pp.106.093708"
+  },
+  {
+   "id": "T009",
+   "g": "RMS2",
+   "pt": "knockout",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1371/journal.pgen.1007089"
+  },
+  {
+   "id": "T010",
+   "g": "RMS2",
+   "pt": "loss_of_function",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1104/pp.106.093708"
+  },
+  {
+   "id": "T011",
+   "g": "RMS6",
+   "pt": "knockout",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1034/j.1399-3054.2002.1150316.x"
+  },
+  {
+   "id": "T012",
+   "g": "RMS7",
+   "pt": "knockout",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1023/A:1010718020095"
+  },
+  {
+   "id": "T013",
+   "g": "PsBRC1",
+   "pt": "knockout",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1104/pp.111.186783"
+  },
+  {
+   "id": "T014",
+   "g": "PsBRC1",
+   "pt": "overexpression",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.3389/fpls.2014.00741"
+  },
+  {
+   "id": "T015",
+   "g": "PsSMXL7",
+   "pt": "knockout",
+   "ed": "dn",
+   "sp": "Pisum sativum",
+   "d": "10.1111/tpj.15415"
+  },
+  {
+   "id": "T016",
+   "g": "PsSMXL7",
+   "pt": "gain_of_function",
+   "ed": "up",
+   "sp": "Oryza sativa",
+   "d": "10.1111/tpj.15415"
+  },
+  {
+   "id": "T017",
+   "g": "D27",
+   "pt": "knockdown",
+   "ed": "up",
+   "sp": "Oryza sativa",
+   "d": "10.3389/fpls.2016.01260"
+  },
+  {
+   "id": "T018",
+   "g": "PsMAX1",
+   "pt": "knockout",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1242/dev.051987"
+  },
+  {
+   "id": "T019",
+   "g": "Strigolactone",
+   "pt": "treatment",
+   "ed": "dn",
+   "sp": "Pisum sativum",
+   "d": "10.1104/pp.108.134783"
+  },
+  {
+   "id": "T020",
+   "g": "Strigolactone",
+   "pt": "rescue",
+   "ed": "dn",
+   "sp": "Pisum sativum",
+   "d": "10.1104/pp.108.134783"
+  },
+  {
+   "id": "T021",
+   "g": "Strigolactone",
+   "pt": "treatment",
+   "ed": "nc",
+   "sp": "Pisum sativum",
+   "d": "10.1104/pp.114.239996"
+  },
+  {
+   "id": "T022",
+   "g": "Strigolactone",
+   "pt": "treatment",
+   "ed": "nc",
+   "sp": "Pisum sativum",
+   "d": "10.1038/nchembio.2147"
+  },
+  {
+   "id": "T023",
+   "g": "Strigolactone",
+   "pt": "treatment",
+   "ed": "nc",
+   "sp": "Pisum sativum",
+   "d": "10.1104/pp.111.186783"
+  },
+  {
+   "id": "T024",
+   "g": "Cytokinin",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1104/pp.111.186783"
+  },
+  {
+   "id": "T025",
+   "g": "Cytokinin",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1134/S1021443718050102"
+  },
+  {
+   "id": "T026",
+   "g": "Cytokinin",
+   "pt": "rescue",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1104/pp.111.186783"
+  },
+  {
+   "id": "T027",
+   "g": "Auxin",
+   "pt": "treatment",
+   "ed": "dn",
+   "sp": "Pisum sativum",
+   "d": "10.1104/pp.108.134783"
+  },
+  {
+   "id": "T028",
+   "g": "Auxin",
+   "pt": "treatment",
+   "ed": "dn",
+   "sp": "Pisum sativum",
+   "d": "10.1111/j.1365-313X.2010.04443.x"
+  },
+  {
+   "id": "T029",
+   "g": "Decapitation",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1073/pnas.1322045111"
+  },
+  {
+   "id": "T030",
+   "g": "Decapitation",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1111/j.1365-313X.2006.02656.x"
+  },
+  {
+   "id": "T031",
+   "g": "Sucrose",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1073/pnas.1322045111"
+  },
+  {
+   "id": "T032",
+   "g": "Sucrose",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Rosa hybrida",
+   "d": "10.1111/nph.16201"
+  },
+  {
+   "id": "T033",
+   "g": "Sucrose",
+   "pt": "combined",
+   "ed": "up",
+   "sp": "Oryza sativa",
+   "d": "10.1101/2020.11.10.377549"
+  },
+  {
+   "id": "T034",
+   "g": "PsIPT1",
+   "pt": "overexpression",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1111/j.1365-313X.2006.02656.x"
+  },
+  {
+   "id": "T035",
+   "g": "PsIPT1",
+   "pt": "knockdown",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1007/s11103-008-9416-3"
+  },
+  {
+   "id": "T036",
+   "g": "PsCKX",
+   "pt": "overexpression",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1007/s11103-008-9416-3"
+  },
+  {
+   "id": "T037",
+   "g": "PsCKX",
+   "pt": "knockout",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1007/s11103-008-9416-3"
+  },
+  {
+   "id": "T038",
+   "g": "PsPIN1",
+   "pt": "knockdown",
+   "ed": "dn",
+   "sp": "Pisum sativum",
+   "d": "10.1111/j.1365-313X.2010.04443.x"
+  },
+  {
+   "id": "T039",
+   "g": "PsPIN1",
+   "pt": "treatment",
+   "ed": "dn",
+   "sp": "Pisum sativum",
+   "d": "10.1111/j.1365-313X.2010.04443.x"
+  },
+  {
+   "id": "T040",
+   "g": "PsTIR1",
+   "pt": "knockout",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1371/journal.pgen.1007089"
+  },
+  {
+   "id": "T041",
+   "g": "PsARF",
+   "pt": "knockout",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1371/journal.pgen.1007089"
+  },
+  {
+   "id": "T042",
+   "g": "PsAHK",
+   "pt": "knockout",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1104/pp.17.01691"
+  },
+  {
+   "id": "T043",
+   "g": "PsRR",
+   "pt": "knockout",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1104/pp.17.01691"
+  },
+  {
+   "id": "T044",
+   "g": "PsDRM1",
+   "pt": "overexpression",
+   "ed": "dn",
+   "sp": "Oryza sativa",
+   "d": "10.1007/s004250050354"
+  },
+  {
+   "id": "T045",
+   "g": "PsNCED",
+   "pt": "overexpression",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.3389/fpls.2014.00741"
+  },
+  {
+   "id": "T046",
+   "g": "ABA",
+   "pt": "treatment",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.3389/fpls.2014.00741"
+  },
+  {
+   "id": "T047",
+   "g": "Gibberellin",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1007/s10725-011-9603-0"
+  },
+  {
+   "id": "T048",
+   "g": "PsGA20ox",
+   "pt": "overexpression",
+   "ed": "up",
+   "sp": "Jatropha curcas",
+   "d": "10.1093/pcp/pcv089"
+  },
+  {
+   "id": "T049",
+   "g": "PsTPS1",
+   "pt": "knockdown",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/nph.20072"
+  },
+  {
+   "id": "T050",
+   "g": "PsSnRK1",
+   "pt": "overexpression",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/nph.20072"
+  },
+  {
+   "id": "T051",
+   "g": "Trehalose_6_Phosphate",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1111/nph.20072"
+  },
+  {
+   "id": "T052",
+   "g": "Shade",
+   "pt": "treatment",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.3389/fpls.2014.00741"
+  },
+  {
+   "id": "T053",
+   "g": "PsPHYB",
+   "pt": "knockout",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.3389/fpls.2014.00741"
+  },
+  {
+   "id": "T054",
+   "g": "Light_Intensity",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1038/s41598-025-34251-5"
+  },
+  {
+   "id": "T055",
+   "g": "Nitrate_Supply",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1104/pp.114.242388"
+  },
+  {
+   "id": "T056",
+   "g": "Nitrate_Supply",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Oryza sativa",
+   "d": "10.1007/s00299-015-1815-8"
+  },
+  {
+   "id": "T057",
+   "g": "Phosphate_Supply",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Oryza sativa",
+   "d": "10.1093/pcp/pcq084"
+  },
+  {
+   "id": "T058",
+   "g": "Phosphate_Supply",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1093/mp/sss115"
+  },
+  {
+   "id": "T059",
+   "g": "RMS1",
+   "pt": "double_knockout",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1023/A:1010718020095"
+  },
+  {
+   "id": "T060",
+   "g": "RMS3",
+   "pt": "double_knockout",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1146/annurev-arplant-042916-040925"
+  },
+  {
+   "id": "T061",
+   "g": "RMS2",
+   "pt": "double_knockout",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1371/journal.pgen.1007089"
+  },
+  {
+   "id": "T062",
+   "g": "RMS6",
+   "pt": "double_knockout",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1034/j.1399-3054.2002.1150316.x"
+  },
+  {
+   "id": "T063",
+   "g": "RMS1",
+   "pt": "overexpression",
+   "ed": "dn",
+   "sp": "Arabidopsis thaliana",
+   "d": "10.1242/dev.051987"
+  },
+  {
+   "id": "T064",
+   "g": "RMS4",
+   "pt": "overexpression",
+   "ed": "dn",
+   "sp": "Oryza sativa",
+   "d": "10.1101/2020.11.10.377549"
+  },
+  {
+   "id": "T065",
+   "g": "RMS2",
+   "pt": "overexpression",
+   "ed": "dn",
+   "sp": "Pisum sativum",
+   "d": "10.1371/journal.pgen.1007089"
+  },
+  {
+   "id": "T066",
+   "g": "Strigolactone",
+   "pt": "combined",
+   "ed": "dn",
+   "sp": "Pisum sativum",
+   "d": "10.1242/dev.051987"
+  },
+  {
+   "id": "T067",
+   "g": "Auxin",
+   "pt": "rescue",
+   "ed": "dn",
+   "sp": "Pisum sativum",
+   "d": "10.1073/pnas.1322045111"
+  },
+  {
+   "id": "T068",
+   "g": "Cytokinin",
+   "pt": "combined",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1093/jxb/ery117"
+  },
+  {
+   "id": "T069",
+   "g": "Photosynthesis",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1038/s41598-025-34251-5"
+  },
+  {
+   "id": "T070",
+   "g": "Sucrose",
+   "pt": "treatment",
+   "ed": "up",
+   "sp": "Pisum sativum",
+   "d": "10.1093/jxb/eraf279"
+  }
+ ]
+}

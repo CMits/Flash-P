@@ -1,0 +1,95 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-gb369673",
+    "build_variant": "debiasing",
+    "phenotype": "Bud Outgrowth in Pea",
+    "species": "Pisum sativum",
+    "created": "2026-09-08",
+    "iterations_run": 1,
+    "best_iteration": 1
+  },
+  "iteration_history": [
+    {
+      "iteration": 0,
+      "description": "Baseline from Step 4 VALIDATOR. Diagnostic protocol (REFINEMENT_AGENT.md Sec 1.5) applied to the 4 reported failures: T021/T022/T023 (all Strigolactone-treatment tests, expected_direction='unchanged', predicted='decreased' on both algebraic and ODE) and T067 (Auxin rescue, RWR-only failure). Pulled the raw perturbation_dataset.json and evidence.json records for T021-T023 and found none carried a mutant-background field -- Step 3 (PERTURBATION) had defaulted comparison_baseline to WT and applied exogenous GR24 to an otherwise wild-type network for all three, which is a genuinely different experiment from the one in the cited literature (GR24 applied to a strigolactone-signaling mutant). This matches Section 11's 'signaling mutant rescue' encoding-fix pattern exactly, not a network structural defect and not a true framework limitation as the Step-4 VALIDATOR had labeled it. Full-text/WebSearch confirmed the specific mutant per test: T021=rms4 (RMS4/MAX2), T022=rms3 (RMS3/D14), T023=Psbrc1 (PSBRC1).",
+      "algebraic_accuracy": 95.5,
+      "ode_accuracy": 95.5,
+      "rwr_accuracy": 93.9,
+      "failures": ["T021", "T022", "T023", "T067"],
+      "fixes_applied": 0,
+      "edges_added": 0,
+      "edges_removed": 0
+    },
+    {
+      "iteration": 1,
+      "description": "Encoding-only fix package (no network/equation structural changes): added gene_modifiers {RMS4:0.0}/{RMS3:0.0}/{PSBRC1:0.0} and switched comparison_baseline from WT to mutant for T021/T022/T023 respectively, per Section 11 signaling-mutant-rescue rule. Replaced each test's DOI with a paper that directly documents the specific mutant's GR24 non-response, and added matching entries to data/evidence.json (T022 verified against locally cached full text; T021/T023 repaired via WebSearch abstract-level confirmation).",
+      "algebraic_accuracy": 98.5,
+      "ode_accuracy": 98.5,
+      "rwr_accuracy": 93.9,
+      "failures": ["T023", "T067"],
+      "fixes_applied": 3,
+      "edges_added": 0,
+      "edges_removed": 0
+    }
+  ],
+  "fixes_applied": [
+    {
+      "iteration": 1,
+      "action": "perturbation_encoding",
+      "description": "T021: added gene_modifiers={RMS4:0.0}, comparison_baseline=mutant (rms4 signaling mutant + GR24)",
+      "reason": "T021 failed (predicted=decreased, expected=unchanged) because it was encoded as WT + exogenous SL rather than rms4-mutant + exogenous SL",
+      "biological_justification": "RMS4 (pea MAX2) acts downstream of SL perception; rms4 loss-of-function mutants cannot be rescued by exogenous GR24 (Gomez-Roldan et al. 2008, Nature: 'rms3 and rms4 in pea ... are insensitive to strigolactone treatment ... and cannot be rescued by exogenous strigolactone application').",
+      "source": "RMS4", "target": "", "sign": null,
+      "modifier_type": "gene_modifier+comparison_baseline", "value": 0.0
+    },
+    {
+      "iteration": 1,
+      "action": "perturbation_encoding",
+      "description": "T022: added gene_modifiers={RMS3:0.0}, comparison_baseline=mutant (rms3 signaling mutant + GR24)",
+      "reason": "T022 failed identically to T021 for the same reason",
+      "biological_justification": "RMS3 is the pea D14 SL receptor; de Saint Germain et al. 2016 (Nat Chem Biol), full text: 'GR24 treatment did not inhibit branching in the five rms3 lines ... confirming that RMS3 is involved in SL signaling.'",
+      "source": "RMS3", "target": "", "sign": null,
+      "modifier_type": "gene_modifier+comparison_baseline", "value": 0.0
+    },
+    {
+      "iteration": 1,
+      "action": "perturbation_encoding",
+      "description": "T023: added gene_modifiers={PSBRC1:0.0}, comparison_baseline=mutant (Psbrc1 mutant + GR24)",
+      "reason": "T023 failed identically for the same reason",
+      "biological_justification": "PsBRC1 is the downstream TCP transducer of SL signaling; Braun et al. 2012 (Plant Physiology), abstract: 'The pea Psbrc1 mutant ... is able to synthesize strigolactone (SL), and does not respond to SL application.'",
+      "source": "PSBRC1", "target": "", "sign": null,
+      "modifier_type": "gene_modifier+comparison_baseline", "value": 0.0
+    }
+  ],
+  "diagnostic_notes": {
+    "step_A_ratio_pull": "Pre-fix algebraic ratios for T021/T022/T023 were all well below the 0.95-1.05 unchanged band (WT + exogenous-SL correctly predicts a real decrease), i.e. this was NOT a 'ratio~1.0 no-propagation' or 'amplification' pattern -- it was a comparison_baseline/gene_modifier encoding bug (Diagnostic Protocol Step D), not a cascade or network defect.",
+    "step_B_clustering": "All 3 failures cluster into a single mechanism: 'missing mutant background on signaling-mutant GR24-rescue tests' (Section 11, rule 1). Bundled as one 3-test encoding-fix package in iteration 1 rather than 3 separate iterations.",
+    "step_C_predicted_impact": "T021, T022: hand-derived from the algebraic equations that gene_modifier=0.0 on a receptor/transducer node forces that node to an identical value (0 or a K=10-saturated downstream term) in both the mutant-alone baseline and the mutant+GR24 perturbed run, giving an exact predicted ratio of 1.0. Both confirmed exactly by the re-run validator (ratio=1.0 in algebraic output). T023: hand-derived that PSBRC1=0 blocks only the BRC1-mediated repression path, but Bud_Outgrowth also receives PSSMXL7 as a direct BRC1-independent activator input (edge PSSMXL7->Bud_Outgrowth, DOI 10.1111/tpj.15415), which still responds to the SL-driven rise in RMS3/RMS4 -- predicted a partial (not full) improvement, confirmed by the re-run (ratio moved to 0.799, still classified 'decreased').",
+    "step_D_encoding_check": "This was entirely an encoding fix (comparison_baseline + gene_modifiers on already-existing network nodes); no edges or equations were added, removed, or resigned.",
+    "T067_review": "T067 (Auxin rescue, RWR-only failure) was reviewed per the task's lower-priority flag. Root cause is RWR-specific signed-graph propagation behavior with two simultaneous exogenous inputs (Auxin + Decapitation), not an encoding bug -- comparison_baseline logic in rwr_validator.py already mirrors the algebraic/ODE 'mutant baseline' branch. Fixing it would require retuning RWR's alpha parameter, which is explicitly out of REFINEMENT's scope (Section 3: 'tune K/n/alpha (validator sensitivity sweeps do that)'). Documented as a residual RWR-specific framework limitation, unchanged from Step 4."
+  },
+  "remaining_failures": [
+    {
+      "test_id": "T023",
+      "methods_failing": ["algebraic", "ode", "rwr"],
+      "category": "epistasis_complexity",
+      "explanation": "Partial epistasis: PSBRC1 knockout blocks the BRC1-mediated repression path but not the parallel BRC1-independent PSSMXL7->Bud_Outgrowth activator edge, so exogenous GR24 still produces a partial (sub-threshold-crossing) decrease in the model even though the real Psbrc1 mutant shows no visible response. This is a genuine geometric-mean multi-input-model limitation (the equation framework cannot represent full pathway epistasis at a single node without removing or reweighting an independently-evidenced edge), not an encoding bug. No structural fix was applied because it would require altering or removing the DOI-supported PSSMXL7->Bud_Outgrowth edge to chase a single test, in violation of the 'no accuracy-chasing' and 'cascade fixes over whack-a-mole' rules.",
+      "fixable": false
+    },
+    {
+      "test_id": "T067",
+      "methods_failing": ["rwr"],
+      "category": "framework_limitation",
+      "explanation": "RWR-specific signal-propagation behavior with combined Auxin+Decapitation exogenous inputs; not present in algebraic or ODE. Not fixable within REFINEMENT scope (would require alpha retuning, reserved for the validator's own sensitivity sweep).",
+      "fixable": false
+    }
+  ],
+  "best_model": {
+    "location": "refinement/iteration_1/",
+    "algebraic_accuracy": 98.5,
+    "ode_accuracy": 98.5,
+    "rwr_accuracy": 93.9,
+    "total_nodes": 38,
+    "total_edges": 68
+  }
+}

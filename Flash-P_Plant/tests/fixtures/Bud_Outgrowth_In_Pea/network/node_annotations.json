@@ -1,0 +1,279 @@
+{
+  "metadata": {
+    "flash_p_version": "1.1.0-3-gb369673",
+    "build_variant": "debiasing",
+    "phenotype": "Bud Outgrowth in Pea",
+    "species": "Pisum sativum",
+    "created": "2026-09-08",
+    "phenotype_node": "Bud_Outgrowth",
+    "total_nodes": 38
+  },
+  "annotations": [
+    {
+      "n": "Decapitation",
+      "fn": "Apical decapitation",
+      "ty": "E",
+      "desc": "Removal of the shoot apex; the primary experimental release from apical dominance in pea. Lowers stem auxin and increases sugar and cytokinin availability to axillary buds.",
+      "src": true
+    },
+    {
+      "n": "Shade",
+      "fn": "Shade / low red:far-red",
+      "ty": "E",
+      "desc": "Canopy shade or supplementary far-red light perceived at the bud; inactivates phytochrome B and raises ABA.",
+      "src": true
+    },
+    {
+      "n": "Nitrate_Supply",
+      "fn": "Nitrate supply",
+      "ty": "E",
+      "desc": "Root nitrate availability; raises cytokinin export to the shoot and promotes branching.",
+      "src": true
+    },
+    {
+      "n": "Phosphate_Supply",
+      "fn": "Phosphate supply",
+      "ty": "E",
+      "desc": "Root phosphate status; phosphate sufficiency suppresses strigolactone production, phosphate limitation raises it.",
+      "src": true
+    },
+    {
+      "n": "Light_Intensity",
+      "fn": "Photosynthetically active light intensity",
+      "ty": "E",
+      "desc": "Irradiance driving photosynthetic carbon fixation in source leaves.",
+      "src": true
+    },
+    {
+      "n": "Photosynthesis",
+      "fn": "Photosynthetic carbon assimilation",
+      "ty": "PR",
+      "desc": "Net carbon fixation supplying the sucrose pool available to axillary buds.",
+      "src": false
+    },
+    {
+      "n": "Auxin_Canalization",
+      "fn": "Polar auxin canalization from the bud",
+      "ty": "PR",
+      "desc": "Establishment of a polar auxin export stream from the axillary bud into the main stem; the permissive condition for sustained outgrowth in the canalization model of apical dominance.",
+      "src": false
+    },
+    {
+      "n": "Bud_Cell_Cycle_Activation",
+      "fn": "Bud cell cycle re-activation",
+      "ty": "PR",
+      "desc": "Resumption of cell division in the axillary meristem and bud primordium; the cellular event that converts a released bud into a growing branch.",
+      "src": false
+    },
+    {
+      "n": "Bud_Outgrowth",
+      "fn": "Axillary bud outgrowth",
+      "ty": "P",
+      "desc": "Sustained elongation of axillary buds into branches; the modelled phenotype (branch number / bud length in Pisum sativum).",
+      "src": false
+    },
+    {
+      "n": "Auxin",
+      "fn": "Auxin (indole-3-acetic acid)",
+      "ty": "H",
+      "desc": "Apex-derived auxin in the main stem. Modelled as a near-source node (Trap 1) whose level is set by the presence of the apex; it acts indirectly on buds via RMS2, SL biosynthesis, cytokinin and canalization. DEVIATION FROM PERCEPTION-GATE PURITY (JUDGE suggestion 1, declined): auxin keeps five direct outgoing edges rather than being funnelled through a PsTIR1/PsARF module, because pea auxin perception for this pathway is RMS2 (AFB4/AFB5), which IS modelled and IS grounded, whereas the curated PsTIR1/PsARF chain is quarantined at three of its four edges and would duplicate RMS2.",
+      "src": false
+    },
+    {
+      "n": "Cytokinin",
+      "fn": "Cytokinin",
+      "ty": "H",
+      "desc": "Bud-activating hormone; its steady-state level is a balance of PSIPT1-dependent biosynthesis and PSCKX-dependent degradation, modulated by auxin signalling, sucrose and nitrate. DEVIATION FROM PERCEPTION-GATE PURITY (JUDGE suggestion 2, declined): the curated PsAHK/PsRR two-component module is quarantined on all three of its edges, so it is recorded as a literature gap rather than built into the model.",
+      "src": false
+    },
+    {
+      "n": "Strigolactone",
+      "fn": "Strigolactone",
+      "ty": "H",
+      "desc": "Branch-inhibiting carotenoid-derived hormone. Modelled as a Perception Gate ligand with exactly one outgoing edge (to the receptor RMS3), so exogenous GR24 cannot bypass a broken receptor.",
+      "src": false
+    },
+    {
+      "n": "ABA",
+      "fn": "Abscisic acid",
+      "ty": "H",
+      "desc": "Growth-restraining hormone accumulating in shaded and BRC1-expressing buds; blocks re-activation of the bud cell cycle. LITERATURE GAP (JUDGE suggestion 6): biosynthesis is modelled via PSNCED but no pea-specific CYP707A-type catabolic edge exists in curated_edges.json, so the Motif 4 synthesis/degradation balance is one-sided here.",
+      "src": false
+    },
+    {
+      "n": "Gibberellin",
+      "fn": "Gibberellin",
+      "ty": "H",
+      "desc": "Growth-promoting hormone downstream of cytokinin and PSGA20OX; promotes elongation of released buds, and additionally suppresses the strigolactone pool. Modelled as a direct promoter of outgrowth rather than through DELLA (see literature judge residual gap 2). LITERATURE GAP (JUDGE suggestion 6): no pea-specific GA2ox-type deactivation edge is curated, so the Motif 4 balance is one-sided here.",
+      "src": false
+    },
+    {
+      "n": "Sucrose",
+      "fn": "Sucrose",
+      "ty": "M",
+      "desc": "Apex- and leaf-derived sugar signal; a fast, dominant promoter of bud release acting on PSBRC1, on strigolactone biosynthesis, on cytokinin and through trehalose-6-phosphate.",
+      "src": false
+    },
+    {
+      "n": "Trehalose_6_Phosphate",
+      "fn": "Trehalose-6-phosphate",
+      "ty": "M",
+      "desc": "Sucrose-proportional signalling metabolite; inhibits the energy-sensing kinase PSSNRK1 and thereby licenses growth.",
+      "src": false
+    },
+    {
+      "n": "Carlactone",
+      "fn": "Carlactone",
+      "ty": "M",
+      "desc": "Mobile strigolactone biosynthetic intermediate produced by the sequential action of D27, RMS5 (CCD7) and RMS1 (CCD8).",
+      "src": false
+    },
+    {
+      "n": "Carlactonoic_Acid",
+      "fn": "Carlactonoic acid",
+      "ty": "M",
+      "desc": "Oxidised carlactone derivative produced by PSMAX1 (CYP711A); the immediate precursor of the bioactive strigolactone pool.",
+      "src": false
+    },
+    {
+      "n": "D27",
+      "fn": "DWARF27 beta-carotene isomerase",
+      "ty": "G",
+      "desc": "Plastid isomerase converting all-trans- to 9-cis-beta-carotene, the first committed step of strigolactone biosynthesis.",
+      "src": false
+    },
+    {
+      "n": "RMS5",
+      "fn": "RAMOSUS5 / CCD7",
+      "ty": "G",
+      "desc": "Carotenoid cleavage dioxygenase 7; second enzymatic step of strigolactone biosynthesis. rms5 mutants are highly branched and grafting-rescuable.",
+      "src": false
+    },
+    {
+      "n": "RMS1",
+      "fn": "RAMOSUS1 / CCD8",
+      "ty": "G",
+      "desc": "Carotenoid cleavage dioxygenase 8; converts the CCD7 product to carlactone. Transcript is auxin- and RMS2-dependent and is feedback-up-regulated in SL signalling mutants.",
+      "src": false
+    },
+    {
+      "n": "PSMAX1",
+      "fn": "Pisum sativum MAX1 (CYP711A)",
+      "ty": "G",
+      "desc": "Cytochrome P450 oxidising carlactone to carlactonoic acid.",
+      "src": true
+    },
+    {
+      "n": "RMS3",
+      "fn": "RAMOSUS3 / D14",
+      "ty": "G",
+      "desc": "Alpha/beta-hydrolase strigolactone receptor. With RMS4 it forms the perception gate that targets PSSMXL7 for degradation.",
+      "src": false
+    },
+    {
+      "n": "RMS4",
+      "fn": "RAMOSUS4 / MAX2",
+      "ty": "G",
+      "desc": "Constitutively expressed F-box component of an SCF complex; obligate co-receptor for strigolactone-triggered PSSMXL7 degradation.",
+      "src": true
+    },
+    {
+      "n": "PSSMXL7",
+      "fn": "Pisum sativum SMXL7 / D53-like repressor",
+      "ty": "G",
+      "desc": "Target of the RMS3-RMS4 gate and the single hub through which all strigolactone output flows: it represses PSBRC1, promotes PSPIN1 and promotes outgrowth.",
+      "src": false
+    },
+    {
+      "n": "PSBRC1",
+      "fn": "Pisum sativum BRANCHED1 (TCP)",
+      "ty": "G",
+      "desc": "Bud-expressed TCP transcription factor; the master integrator of dormancy signals and a direct repressor of outgrowth.",
+      "src": false
+    },
+    {
+      "n": "RMS2",
+      "fn": "RAMOSUS2 / auxin receptor AFB4-AFB5",
+      "ty": "G",
+      "desc": "Pea auxin co-receptor mediating the shoot-to-root feedback signal; required for auxin-dependent expression of RMS1, RMS5 and D27 and for auxin repression of cytokinin.",
+      "src": false
+    },
+    {
+      "n": "PSIPT1",
+      "fn": "Pisum sativum isopentenyltransferase 1",
+      "ty": "G",
+      "desc": "Rate-limiting cytokinin biosynthesis enzyme in the nodal stem; induced within hours of decapitation and repressed by auxin.",
+      "src": false
+    },
+    {
+      "n": "PSCKX",
+      "fn": "Pisum sativum cytokinin oxidase/dehydrogenase",
+      "ty": "G",
+      "desc": "Irreversibly degrades cytokinin; the catabolic arm of cytokinin homeostasis.",
+      "src": true
+    },
+    {
+      "n": "PSPIN1",
+      "fn": "Pisum sativum PIN-FORMED1 auxin efflux carrier",
+      "ty": "G",
+      "desc": "Polar auxin efflux carrier whose accumulation in the bud enables auxin export and canalization. Regulated here by PSSMXL7, cytokinin and PSBRC1. The reinforcing Auxin_Canalization -> PSPIN1 edge (JUDGE suggestion 5) was DECLINED: it is a Trap-1 mutually-activating pair, it is quarantined, and a solver check showed it changes no prediction direction in any tested scenario, only the gain.",
+      "src": false
+    },
+    {
+      "n": "PSDRM1",
+      "fn": "Pisum sativum DORMANCY-ASSOCIATED gene 1",
+      "ty": "G",
+      "desc": "Marker and effector of the dormant bud state; induced by PSBRC1 and rapidly down-regulated on decapitation.",
+      "src": false
+    },
+    {
+      "n": "PSNCED",
+      "fn": "Pisum sativum 9-cis-epoxycarotenoid dioxygenase",
+      "ty": "G",
+      "desc": "Rate-limiting ABA biosynthesis enzyme induced in dormant, BRC1-expressing buds.",
+      "src": false
+    },
+    {
+      "n": "PSGA20OX",
+      "fn": "Pisum sativum GA 20-oxidase",
+      "ty": "G",
+      "desc": "Rate-limiting gibberellin biosynthesis enzyme; cytokinin-responsive.",
+      "src": true
+    },
+    {
+      "n": "PSTPS1",
+      "fn": "Pisum sativum trehalose-6-phosphate synthase 1",
+      "ty": "G",
+      "desc": "Synthesises trehalose-6-phosphate from UDP-glucose and glucose-6-phosphate, reporting sucrose status.",
+      "src": true
+    },
+    {
+      "n": "PSSNRK1",
+      "fn": "Pisum sativum SNF1-related kinase 1",
+      "ty": "G",
+      "desc": "Energy-starvation kinase that restrains growth; inhibited by trehalose-6-phosphate when sugar is plentiful.",
+      "src": false
+    },
+    {
+      "n": "RMS6",
+      "fn": "RAMOSUS6",
+      "ty": "G",
+      "desc": "Genetically defined pea branching locus acting in the shoot; rms6 mutants branch profusely. The gene is not molecularly identified, so it is modelled as a direct repressor of outgrowth.",
+      "src": true
+    },
+    {
+      "n": "RMS7",
+      "fn": "RAMOSUS7",
+      "ty": "G",
+      "desc": "Genetically defined pea branching locus; rms7 mutants show increased branching. Molecular identity unresolved, modelled as a direct repressor of outgrowth.",
+      "src": true
+    },
+    {
+      "n": "PSPHYB",
+      "fn": "Pisum sativum PHYTOCHROME B",
+      "ty": "G",
+      "desc": "Red/far-red photoreceptor; active PHYB represses PSBRC1 and is inactivated by shade.",
+      "src": false
+    }
+  ]
+}

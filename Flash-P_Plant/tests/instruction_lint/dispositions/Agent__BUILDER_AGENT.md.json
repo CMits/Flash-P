@@ -1,0 +1,407 @@
+{
+ "file": "Agent/BUILDER_AGENT.md",
+ "rules": {
+  "Agent/BUILDER_AGENT.md#001": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "`d` (the DOI) is the only paper field"
+  },
+  "Agent/BUILDER_AGENT.md#002": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "EVERY EDGE MUST HAVE A DOI."
+  },
+  "Agent/BUILDER_AGENT.md#003": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Do not invent new formula shapes."
+  },
+  "Agent/BUILDER_AGENT.md#004": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "BUILD WITH THE TESTS IN VIEW, NEVER THE HELD-BACK ONES."
+  },
+  "Agent/BUILDER_AGENT.md#005": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "What Scripts Check, What Only You Can Do"
+  },
+  "Agent/BUILDER_AGENT.md#006": {
+   "fate": "removed",
+   "reason": "not a rule (preamble to the QA split)"
+  },
+  "Agent/BUILDER_AGENT.md#007": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "(2) every edge has a well-formed DOI"
+  },
+  "Agent/BUILDER_AGENT.md#008": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "(3) node names follow *Node naming*"
+  },
+  "Agent/BUILDER_AGENT.md#009": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "(5) exactly one phenotype node, matching the metadata"
+  },
+  "Agent/BUILDER_AGENT.md#010": {
+   "fate": "removed",
+   "reason": "not a rule (introduces the anti-pattern example)"
+  },
+  "Agent/BUILDER_AGENT.md#011": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "remove both Input_A and Intermediate_B"
+  },
+  "Agent/BUILDER_AGENT.md#012": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "the tests reach you only through `builder_tests.py`"
+  },
+  "Agent/BUILDER_AGENT.md#013": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "All four files must pass schema validation"
+  },
+  "Agent/BUILDER_AGENT.md#014": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "a knocked-out node (gene modifier 0) is fixed at 0.01 and no longer responds to its regulators"
+  },
+  "Agent/BUILDER_AGENT.md#015": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Is the edge in `curated_edges.json` with a DOI, and what did Step 1.6 say about it"
+  },
+  "Agent/BUILDER_AGENT.md#016": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "A `v: q` edge is **not automatically wrong**"
+  },
+  "Agent/BUILDER_AGENT.md#017": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Treat this as a probable fabrication or a mis-citation — **do not put it in `network.json`.**"
+  },
+  "Agent/BUILDER_AGENT.md#018": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Include a `v: q` edge only when the cascade needs it"
+  },
+  "Agent/BUILDER_AGENT.md#019": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Never delete a `v: q` entry from `curated_edges.json`, and never clear the flag by hand"
+  },
+  "Agent/BUILDER_AGENT.md#020": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Can I write a one-sentence mechanism for this edge?"
+  },
+  "Agent/BUILDER_AGENT.md#021": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Does adding this edge extend or create a path from a source to the phenotype? Name the path."
+  },
+  "Agent/BUILDER_AGENT.md#022": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Only when all five questions have clear, defensible answers do you add the edge."
+  },
+  "Agent/BUILDER_AGENT.md#023": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Run schema validation (§4) and the structure check (§1.2) again."
+  },
+  "Agent/BUILDER_AGENT.md#024": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "either (a) add an edge that puts it on a cascade path, or (b) remove it (and its edges) from the network"
+  },
+  "Agent/BUILDER_AGENT.md#025": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Do NOT proceed to Phase 5 until the script exits 0."
+  },
+  "Agent/BUILDER_AGENT.md#026": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Write the `f` (formula) field for every equation in both files (MANDATORY)."
+  },
+  "Agent/BUILDER_AGENT.md#027": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "within a single network, keep casing consistent"
+  },
+  "Agent/BUILDER_AGENT.md#028": {
+   "fate": "removed",
+   "reason": "dead content: network.json carries only the DOI; the supporting sentence lives in data/evidence.json, written by Step 1.6"
+  },
+  "Agent/BUILDER_AGENT.md#029": {
+   "fate": "removed",
+   "reason": "dead content: species_validated is not a schema field; Step 1.6 records the evidence organism in evidence.json"
+  },
+  "Agent/BUILDER_AGENT.md#030": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "**When to collapse** (all three must hold)"
+  },
+  "Agent/BUILDER_AGENT.md#031": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Functional redundancy ≥ ~70%"
+  },
+  "Agent/BUILDER_AGENT.md#032": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "If one paralog dominates functionally, keep just that one"
+  },
+  "Agent/BUILDER_AGENT.md#033": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "uses gene modifier **0.997** (not 0.0 and not 0.667)"
+  },
+  "Agent/BUILDER_AGENT.md#034": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "uses gene modifier **0.997** (not 0.0 and not 0.667)"
+  },
+  "Agent/BUILDER_AGENT.md#035": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "Knockouts of all members use 0.0"
+  },
+  "Agent/BUILDER_AGENT.md#036": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "KO of a source node (e.g., `RAX1` KO) is just `gene_modifier: 0.0`"
+  },
+  "Agent/BUILDER_AGENT.md#037": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "**Environment nodes are typically sources** but do not have to be"
+  },
+  "Agent/BUILDER_AGENT.md#038": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Do not fight the fix; regenerate the equation files afterwards"
+  },
+  "Agent/BUILDER_AGENT.md#039": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "| Total nodes | 30–80; above 100 only with a reason |"
+  },
+  "Agent/BUILDER_AGENT.md#040": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "Target 30–50% untested sources; above 50%, BUILDER pulls in curated upstream regulators or records the missing ones as residual gaps; above 60% is rejected."
+  },
+  "Agent/BUILDER_AGENT.md#041": {
+   "fate": "removed",
+   "reason": "branch trim3-loops-quality-criteria: the log-linear ODE passes every input's full share, so the 7-activator cap had no model basis; replaced by grouping redundant paralogs into composite nodes (BUILDER §10 'Inputs to one node')"
+  },
+  "Agent/BUILDER_AGENT.md#042": {
+   "fate": "removed",
+   "reason": "branch trim3-loops-quality-criteria: the 7-inhibitor cap was a bounded-inverse (algebraic) rule; the log-linear ODE has no per-node inhibitor limit (BUILDER §10)"
+  },
+  "Agent/BUILDER_AGENT.md#043": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "| Every node reaches the phenotype; one connected component |"
+  },
+  "Agent/BUILDER_AGENT.md#044": {
+   "fate": "removed",
+   "reason": "Plan 3 spec §5.4: the phenotype in-degree cap of 5 is guidance, not a hard limit; BUILDER §10 row 'Guidance, not a hard limit: above 5 needs a reason in your summary', and the structure check reports it as an advisory line"
+  },
+  "Agent/BUILDER_AGENT.md#045": {
+   "fate": "removed",
+   "reason": "contradiction resolved: 'only for nodes with perturbation tests' needs the forbidden test file (spec §3: BUILDER_AGENT.md:580 removed)"
+  },
+  "Agent/BUILDER_AGENT.md#046": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Biology is NOT a set of linear pipelines."
+  },
+  "Agent/BUILDER_AGENT.md#047": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "KO of the receptor blocks ALL signaling regardless of ligand level."
+  },
+  "Agent/BUILDER_AGENT.md#048": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "would block a co-receptor knockout plus supplied ligand"
+  },
+  "Agent/BUILDER_AGENT.md#049": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "| d14 KO | clamped at 0.01 | 1.0 | UP ✓ |"
+  },
+  "Agent/BUILDER_AGENT.md#050": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "| max2 KO | 1.0 | clamped at 0.01 | UP ✓ |"
+  },
+  "Agent/BUILDER_AGENT.md#051": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "| d14 KO + supplied SL | clamped at 0.01 (SL cannot act through it) | 1.0 | UP (no rescue ✓) |"
+  },
+  "Agent/BUILDER_AGENT.md#052": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "| max2 KO + supplied SL | rises with SL | clamped at 0.01 | rescued ✗ (framework limitation) |"
+  },
+  "Agent/BUILDER_AGENT.md#053": {
+   "fate": "removed",
+   "reason": "Plan 3 spec §4.6 (D5): the no-bypass rule is replaced by ligand gating — one outgoing edge by default, curated direct ligand → target edges allowed and listed in the summary (PIPELINE_REFERENCE.md → Ligand gating; BUILDER Motif 1 'Where the ligand's other effects go')"
+  },
+  "Agent/BUILDER_AGENT.md#054": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "use the **co-activator** form (two activators of the transducer) instead of the co-inhibitor form"
+  },
+  "Agent/BUILDER_AGENT.md#055": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "If you only include ONE path, single-gene KOs in the OTHER path show no effect."
+  },
+  "Agent/BUILDER_AGENT.md#056": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Hormone, metabolite and ion levels are NOT set by biosynthesis or uptake alone."
+  },
+  "Agent/BUILDER_AGENT.md#057": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Use ONLY when the biology specifically documents self-degradation"
+  },
+  "Agent/BUILDER_AGENT.md#058": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "always CHECK whether a motif applies before defaulting to a chain"
+  },
+  "Agent/BUILDER_AGENT.md#059": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "You MUST generate BOTH algebraic AND ODE equations"
+  },
+  "Agent/BUILDER_AGENT.md#060": {
+   "fate": "removed",
+   "reason": "duplicate of PIPELINE_REFERENCE.md → Equation formulas (its 0.05 threshold is superseded by 0.01, contract §4)"
+  },
+  "Agent/BUILDER_AGENT.md#061": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "ODE equations are written at the defaults K=1.0, n=2"
+  },
+  "Agent/BUILDER_AGENT.md#062": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "the ODE validator sweeps K and n later"
+  },
+  "Agent/BUILDER_AGENT.md#063": {
+   "fate": "removed",
+   "reason": "duplicate of PIPELINE_REFERENCE.md → Equation formulas (activation formulas, third copy)"
+  },
+  "Agent/BUILDER_AGENT.md#064": {
+   "fate": "removed",
+   "reason": "duplicate of PIPELINE_REFERENCE.md → Equation formulas (inhibition formulas, third copy)"
+  },
+  "Agent/BUILDER_AGENT.md#065": {
+   "fate": "removed",
+   "reason": "duplicate of PIPELINE_REFERENCE.md → Equation dynamics"
+  },
+  "Agent/BUILDER_AGENT.md#066": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Both use the SAME activator (`a`) and inhibitor (`inh`) lists from the network edges"
+  },
+  "Agent/BUILDER_AGENT.md#067": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "every equation in both files has an `f` (formula) field"
+  },
+  "Agent/BUILDER_AGENT.md#068": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "`src: true` ⟺ the node has **no incoming edges**"
+  },
+  "Agent/BUILDER_AGENT.md#069": {
+   "fate": "removed",
+   "reason": "duplicate of PIPELINE_REFERENCE.md → Equation formulas (WT baseline derivation); the WT = 1.0 rule is kept in §13"
+  },
+  "Agent/BUILDER_AGENT.md#070": {
+   "fate": "removed",
+   "reason": "duplicate of PIPELINE_REFERENCE.md → Equation formulas (WT baseline derivation); the WT = 1.0 rule is kept in §13"
+  },
+  "Agent/BUILDER_AGENT.md#071": {
+   "fate": "removed",
+   "reason": "duplicate of PIPELINE_REFERENCE.md → Equation formulas (WT baseline derivation); the WT = 1.0 rule is kept in §13"
+  },
+  "Agent/BUILDER_AGENT.md#072": {
+   "fate": "removed",
+   "reason": "duplicate of PIPELINE_REFERENCE.md → Equation dynamics (pointer and one-line reminder kept in Phase 2)"
+  },
+  "Agent/BUILDER_AGENT.md#073": {
+   "fate": "removed",
+   "reason": "duplicate of PIPELINE_REFERENCE.md → Equation dynamics"
+  },
+  "Agent/BUILDER_AGENT.md#074": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "break the loop at its return edge (the edge pointing back upstream)"
+  },
+  "Agent/BUILDER_AGENT.md#075": {
+   "fate": "kept",
+   "where": "Agent/shared/PIPELINE_REFERENCE.md",
+   "snippet": "Even 0.9 can cascade into a wrong 'decreased'"
+  },
+  "Agent/BUILDER_AGENT.md#076": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Every node reaches the phenotype and has at least one edge"
+  },
+  "Agent/BUILDER_AGENT.md#077": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "remaining rescue misfits are framework limitations: flag, don't distort"
+  },
+  "Agent/BUILDER_AGENT.md#078": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Do NOT aim for a specific node or edge count."
+  },
+  "Agent/BUILDER_AGENT.md#079": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Every included node must participate in the cascade"
+  },
+  "Agent/BUILDER_AGENT.md#080": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Add bridging edges or remove isolated nodes. Single component required."
+  },
+  "Agent/BUILDER_AGENT.md#081": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Group redundant paralogs into a composite node"
+  },
+  "Agent/BUILDER_AGENT.md#082": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "every equation in both files has an `f` (formula) field"
+  },
+  "Agent/BUILDER_AGENT.md#083": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "single member of a redundant family: see `PIPELINE_REFERENCE.md` → *Paralog and redundancy modifiers* (Trap 2)"
+  },
+  "Agent/BUILDER_AGENT.md#084": {
+   "fate": "kept",
+   "where": "Agent/BUILDER_AGENT.md",
+   "snippet": "Negative feedback loops included where curated (Motif 2) -- only positive feedback broken"
+  }
+ }
+}

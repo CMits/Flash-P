@@ -1,0 +1,782 @@
+{
+  "metadata": {
+    "method": "ODE_Hill",
+    "K": 1.0,
+    "n": 1,
+    "accuracy": 95.9,
+    "hill_activation_formula": "f(x) = x^1 * (1.0^1 + 1) / (1.0^1 + x^1)",
+    "hill_inhibition_formula": "g(x) = (1.0^1 + 1) / (1.0^1 + x^1)",
+    "ode_dynamics": "dx/dt = production - x; at steady state x = production",
+    "dt": 0.1,
+    "max_time": 50.0,
+    "convergence_tolerance": 0.0001,
+    "direction_threshold": 0.05
+  },
+  "equations": [
+    {
+      "node": "Stay_Green",
+      "activators": [
+        "Chlorophyll",
+        "Photosynthesis"
+      ],
+      "inhibitors": [
+        "Leaf_Senescence"
+      ],
+      "formula": "Stay_Green = prod(f(Chlorophyll, Photosynthesis)) * prod(g(Leaf_Senescence)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "Post_Anthesis_Drought",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "Post_Anthesis_Drought = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Nitrogen_Supply",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "Nitrogen_Supply = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Darkness",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "Darkness = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "High_Temperature",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "High_Temperature = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Leaf_Age",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "Leaf_Age = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "STG1",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "STG1 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "STG2",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "STG2 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "STG3",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "STG3 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "STG4",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "STG4 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Tillering",
+      "activators": [],
+      "inhibitors": [
+        "STG1",
+        "STG2"
+      ],
+      "formula": "Tillering = 1.0 * prod(g(STG1, STG2)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "Canopy_Leaf_Area",
+      "activators": [
+        "Tillering"
+      ],
+      "inhibitors": [
+        "STG1",
+        "STG2",
+        "STG3",
+        "STG4"
+      ],
+      "formula": "Canopy_Leaf_Area = prod(f(Tillering)) * prod(g(STG1, STG2, STG3, STG4)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "Transpiration",
+      "activators": [
+        "Canopy_Leaf_Area"
+      ],
+      "inhibitors": [],
+      "formula": "Transpiration = prod(f(Canopy_Leaf_Area)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Root_Water_Uptake",
+      "activators": [
+        "STG2"
+      ],
+      "inhibitors": [],
+      "formula": "Root_Water_Uptake = prod(f(STG2)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Post_Anthesis_Water_Availability",
+      "activators": [
+        "Root_Water_Uptake"
+      ],
+      "inhibitors": [
+        "Post_Anthesis_Drought",
+        "Transpiration"
+      ],
+      "formula": "Post_Anthesis_Water_Availability = prod(f(Root_Water_Uptake)) * prod(g(Post_Anthesis_Drought, Transpiration)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "NCED3",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "NCED3 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "AAO3",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "AAO3 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "ABA",
+      "activators": [
+        "Post_Anthesis_Drought",
+        "NCED3",
+        "AAO3"
+      ],
+      "inhibitors": [],
+      "formula": "ABA = prod(f(Post_Anthesis_Drought, NCED3, AAO3)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "PYL",
+      "activators": [
+        "ABA"
+      ],
+      "inhibitors": [],
+      "formula": "PYL = prod(f(ABA)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "ABI1",
+      "activators": [],
+      "inhibitors": [
+        "PYL"
+      ],
+      "formula": "ABI1 = 1.0 * prod(g(PYL)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "SNRK2",
+      "activators": [],
+      "inhibitors": [
+        "ABI1"
+      ],
+      "formula": "SNRK2 = 1.0 * prod(g(ABI1)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "ABF3",
+      "activators": [
+        "SNRK2"
+      ],
+      "inhibitors": [],
+      "formula": "ABF3 = prod(f(SNRK2)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "ABI5",
+      "activators": [
+        "SNRK2",
+        "PIF4"
+      ],
+      "inhibitors": [],
+      "formula": "ABI5 = prod(f(SNRK2, PIF4)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "NAP",
+      "activators": [
+        "ABA"
+      ],
+      "inhibitors": [],
+      "formula": "NAP = prod(f(ABA)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "SAG113",
+      "activators": [
+        "NAP"
+      ],
+      "inhibitors": [],
+      "formula": "SAG113 = prod(f(NAP)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "IPT",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "IPT = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "CKX3",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "CKX3 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Cytokinin",
+      "activators": [
+        "IPT"
+      ],
+      "inhibitors": [
+        "CKX3"
+      ],
+      "formula": "Cytokinin = prod(f(IPT)) * prod(g(CKX3)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "AHK3",
+      "activators": [
+        "Cytokinin"
+      ],
+      "inhibitors": [],
+      "formula": "AHK3 = prod(f(Cytokinin)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "ARR2",
+      "activators": [
+        "AHK3"
+      ],
+      "inhibitors": [],
+      "formula": "ARR2 = prod(f(AHK3)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "CGA1",
+      "activators": [
+        "Cytokinin"
+      ],
+      "inhibitors": [],
+      "formula": "CGA1 = prod(f(Cytokinin)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "ACS2",
+      "activators": [
+        "WRKY71"
+      ],
+      "inhibitors": [],
+      "formula": "ACS2 = prod(f(WRKY71)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "ACO1",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "ACO1 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Ethylene",
+      "activators": [
+        "ACS2",
+        "ACO1"
+      ],
+      "inhibitors": [],
+      "formula": "Ethylene = prod(f(ACS2, ACO1)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "ETR1",
+      "activators": [],
+      "inhibitors": [
+        "Ethylene"
+      ],
+      "formula": "ETR1 = 1.0 * prod(g(Ethylene)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "EIN2",
+      "activators": [
+        "WRKY71"
+      ],
+      "inhibitors": [
+        "ETR1"
+      ],
+      "formula": "EIN2 = prod(f(WRKY71)) * prod(g(ETR1)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "EIN3",
+      "activators": [
+        "EIN2",
+        "PIF4",
+        "PIF5"
+      ],
+      "inhibitors": [
+        "SNRK1"
+      ],
+      "formula": "EIN3 = prod(f(EIN2, PIF4, PIF5)) * prod(g(SNRK1)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "miR164",
+      "activators": [],
+      "inhibitors": [
+        "Leaf_Age",
+        "EIN3"
+      ],
+      "formula": "miR164 = 1.0 * prod(g(Leaf_Age, EIN3)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "ORE1",
+      "activators": [
+        "Leaf_Age",
+        "EIN3",
+        "WRKY71",
+        "PIF4",
+        "PIF5"
+      ],
+      "inhibitors": [
+        "miR164"
+      ],
+      "formula": "ORE1 = prod(f(Leaf_Age, EIN3, WRKY71, PIF4, PIF5)) * prod(g(miR164)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "Jasmonate",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "Jasmonate = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "COI1",
+      "activators": [
+        "Jasmonate"
+      ],
+      "inhibitors": [],
+      "formula": "COI1 = prod(f(Jasmonate)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "JAZ",
+      "activators": [],
+      "inhibitors": [
+        "COI1"
+      ],
+      "formula": "JAZ = 1.0 * prod(g(COI1)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "MYC2",
+      "activators": [],
+      "inhibitors": [
+        "JAZ"
+      ],
+      "formula": "MYC2 = 1.0 * prod(g(JAZ)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "ICS1",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "ICS1 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Salicylic_Acid",
+      "activators": [
+        "ICS1"
+      ],
+      "inhibitors": [],
+      "formula": "Salicylic_Acid = prod(f(ICS1)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "NPR1",
+      "activators": [
+        "Salicylic_Acid"
+      ],
+      "inhibitors": [],
+      "formula": "NPR1 = prod(f(Salicylic_Acid)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "WRKY46",
+      "activators": [
+        "NPR1"
+      ],
+      "inhibitors": [],
+      "formula": "WRKY46 = prod(f(NPR1)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "WRKY6",
+      "activators": [
+        "WRKY46"
+      ],
+      "inhibitors": [
+        "DELLA"
+      ],
+      "formula": "WRKY6 = prod(f(WRKY46)) * prod(g(DELLA)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "ROS",
+      "activators": [
+        "Post_Anthesis_Drought"
+      ],
+      "inhibitors": [
+        "CAT2"
+      ],
+      "formula": "ROS = prod(f(Post_Anthesis_Drought)) * prod(g(CAT2)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "CAT2",
+      "activators": [
+        "NAC075"
+      ],
+      "inhibitors": [
+        "MYC2"
+      ],
+      "formula": "CAT2 = prod(f(NAC075)) * prod(g(MYC2)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "NAC075",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "NAC075 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "WRKY25",
+      "activators": [
+        "ROS"
+      ],
+      "inhibitors": [],
+      "formula": "WRKY25 = prod(f(ROS)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "WRKY18",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "WRKY18 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "WRKY53",
+      "activators": [
+        "WRKY25"
+      ],
+      "inhibitors": [
+        "WRKY18"
+      ],
+      "formula": "WRKY53 = prod(f(WRKY25)) * prod(g(WRKY18)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "WRKY71",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "WRKY71 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Photosynthesis",
+      "activators": [
+        "Chlorophyll",
+        "LHCB",
+        "RBCS"
+      ],
+      "inhibitors": [
+        "Leaf_Senescence"
+      ],
+      "formula": "Photosynthesis = prod(f(Chlorophyll, LHCB, RBCS)) * prod(g(Leaf_Senescence)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "Sugar",
+      "activators": [
+        "Post_Anthesis_Drought",
+        "Photosynthesis"
+      ],
+      "inhibitors": [],
+      "formula": "Sugar = prod(f(Post_Anthesis_Drought, Photosynthesis)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "HXK1",
+      "activators": [
+        "Sugar"
+      ],
+      "inhibitors": [],
+      "formula": "HXK1 = prod(f(Sugar)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "SNRK1",
+      "activators": [],
+      "inhibitors": [
+        "HXK1"
+      ],
+      "formula": "SNRK1 = 1.0 * prod(g(HXK1)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "TOR",
+      "activators": [],
+      "inhibitors": [
+        "SNRK1"
+      ],
+      "formula": "TOR = 1.0 * prod(g(SNRK1)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "ATG5",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "ATG5 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "ATG7",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "ATG7 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Autophagy",
+      "activators": [
+        "ATG5",
+        "ATG7"
+      ],
+      "inhibitors": [
+        "TOR"
+      ],
+      "formula": "Autophagy = prod(f(ATG5, ATG7)) * prod(g(TOR)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "SAG12",
+      "activators": [
+        "WRKY53"
+      ],
+      "inhibitors": [],
+      "formula": "SAG12 = prod(f(WRKY53)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "GS1",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "GS1 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "NAMB1",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "NAMB1 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Nitrogen_Remobilization",
+      "activators": [
+        "Autophagy",
+        "SAG12",
+        "GS1",
+        "NAMB1"
+      ],
+      "inhibitors": [],
+      "formula": "Nitrogen_Remobilization = prod(f(Autophagy, SAG12, GS1, NAMB1)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "PHYB",
+      "activators": [],
+      "inhibitors": [
+        "Darkness"
+      ],
+      "formula": "PHYB = 1.0 * prod(g(Darkness)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "PIF4",
+      "activators": [
+        "High_Temperature"
+      ],
+      "inhibitors": [
+        "PHYB"
+      ],
+      "formula": "PIF4 = prod(f(High_Temperature)) * prod(g(PHYB)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "PIF5",
+      "activators": [
+        "High_Temperature"
+      ],
+      "inhibitors": [
+        "PHYB"
+      ],
+      "formula": "PIF5 = prod(f(High_Temperature)) * prod(g(PHYB)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "Gibberellin",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "Gibberellin = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "DELLA",
+      "activators": [],
+      "inhibitors": [
+        "Gibberellin"
+      ],
+      "formula": "DELLA = 1.0 * prod(g(Gibberellin)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "Auxin",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "Auxin = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "ARF2",
+      "activators": [],
+      "inhibitors": [
+        "Auxin"
+      ],
+      "formula": "ARF2 = 1.0 * prod(g(Auxin)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "SGR",
+      "activators": [
+        "ABI5",
+        "EIN3",
+        "ORE1",
+        "MYC2"
+      ],
+      "inhibitors": [],
+      "formula": "SGR = prod(f(ABI5, EIN3, ORE1, MYC2)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "NYC1",
+      "activators": [
+        "ABF3",
+        "EIN3",
+        "ORE1",
+        "SGR"
+      ],
+      "inhibitors": [],
+      "formula": "NYC1 = prod(f(ABF3, EIN3, ORE1, SGR)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "HCAR",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "HCAR = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "PPH",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "PPH = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "PAO",
+      "activators": [
+        "ABF3",
+        "EIN3",
+        "ORE1",
+        "MYC2"
+      ],
+      "inhibitors": [],
+      "formula": "PAO = prod(f(ABF3, EIN3, ORE1, MYC2)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "RCCR",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "RCCR = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "Chlorophyll_Degradation",
+      "activators": [
+        "SGR",
+        "NYC1",
+        "HCAR",
+        "PPH",
+        "PAO",
+        "RCCR",
+        "Leaf_Senescence"
+      ],
+      "inhibitors": [],
+      "formula": "Chlorophyll_Degradation = prod(f(SGR, NYC1, HCAR, PPH, PAO, RCCR, Leaf_Senescence)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "HEMA1",
+      "activators": [
+        "PHYB"
+      ],
+      "inhibitors": [],
+      "formula": "HEMA1 = prod(f(PHYB)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "GUN4",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "GUN4 = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "CHLH",
+      "activators": [
+        "GUN4"
+      ],
+      "inhibitors": [],
+      "formula": "CHLH = prod(f(GUN4)) * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "POR",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "POR = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "CAO",
+      "activators": [],
+      "inhibitors": [],
+      "formula": "CAO = 1.0 * 1.0 * gene_modifier + exogenous"
+    },
+    {
+      "node": "GLK1",
+      "activators": [],
+      "inhibitors": [
+        "ORE1"
+      ],
+      "formula": "GLK1 = 1.0 * prod(g(ORE1)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "GLK2",
+      "activators": [],
+      "inhibitors": [
+        "ORE1"
+      ],
+      "formula": "GLK2 = 1.0 * prod(g(ORE1)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "LHCB",
+      "activators": [
+        "GLK1"
+      ],
+      "inhibitors": [
+        "Chlorophyll_Degradation"
+      ],
+      "formula": "LHCB = prod(f(GLK1)) * prod(g(Chlorophyll_Degradation)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "RBCS",
+      "activators": [],
+      "inhibitors": [
+        "SAG12"
+      ],
+      "formula": "RBCS = 1.0 * prod(g(SAG12)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "Chlorophyll",
+      "activators": [
+        "CGA1",
+        "HEMA1",
+        "CHLH",
+        "POR",
+        "CAO",
+        "GLK1",
+        "GLK2"
+      ],
+      "inhibitors": [
+        "Chlorophyll_Degradation"
+      ],
+      "formula": "Chlorophyll = prod(f(CGA1, HEMA1, CHLH, POR, CAO, GLK1, GLK2)) * prod(g(Chlorophyll_Degradation)) * gene_modifier + exogenous"
+    },
+    {
+      "node": "Leaf_Senescence",
+      "activators": [
+        "SAG113",
+        "ORE1",
+        "WRKY6",
+        "WRKY53",
+        "ROS",
+        "Nitrogen_Remobilization",
+        "ARF2"
+      ],
+      "inhibitors": [
+        "Nitrogen_Supply",
+        "Post_Anthesis_Water_Availability",
+        "ARR2",
+        "SNRK1",
+        "Autophagy"
+      ],
+      "formula": "Leaf_Senescence = prod(f(SAG113, ORE1, WRKY6, WRKY53, ROS, Nitrogen_Remobilization, ARF2)) * prod(g(Nitrogen_Supply, Post_Anthesis_Water_Availability, ARR2, SNRK1, Autophagy)) * gene_modifier + exogenous"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "file": ".claude/agents/flashp-validator.md",
+ "rules": {
+  ".claude/agents/flashp-validator.md#001": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "No network, experiment encoding, source, held-out assignment or scientific parameter range may be edited"
+  },
+  ".claude/agents/flashp-validator.md#002": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "Copy no predictions or metrics manually; the scripts produce them."
+  },
+  ".claude/agents/flashp-validator.md#003": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "The wrapper prints only the last 25 log lines per method"
+  },
+  ".claude/agents/flashp-validator.md#004": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "Read compact summaries and specific records rather than full CSV files or state dumps."
+  },
+  ".claude/agents/flashp-validator.md#005": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "native metric provenance and all eight output schemas"
+  },
+  ".claude/agents/flashp-validator.md#006": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "Report ODE headline changed fit, unchanged fit, overall fit, kappa/MCC"
+  },
+  ".claude/agents/flashp-validator.md#007": {
+   "fate": "kept",
+   "where": "Agent/VALIDATOR_AGENT.md",
+   "snippet": "Review exactly the failure queue."
+  }
+ }
+}
