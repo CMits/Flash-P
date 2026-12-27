@@ -203,16 +203,17 @@ _FLAG_RE = re.compile(r"(?<![\w-])(--[a-z][a-z-]*)")
 _SKIP_DIRS = {"tests", "node_modules", "__pycache__", ".flashp_cache"}
 
 
-def _python_files() -> Dict[str, Path]:
+def runtime_python_files() -> Dict[str, Path]:
     found: Dict[str, Path] = {}
-    for p in ROOT.rglob("*.py"):
-        if not _SKIP_DIRS.intersection(p.relative_to(ROOT).parts):
-            found.setdefault(p.name, p)
+    for pattern in ("*.py", "Agent/**/*.py"):
+        for p in sorted(ROOT.glob(pattern)):
+            if not _SKIP_DIRS.intersection(p.relative_to(ROOT).parts):
+                found.setdefault(p.name, p)
     return found
 
 
 def reference_problems(path: str, text: str) -> List[str]:
-    scripts = _python_files()
+    scripts = runtime_python_files()
     problems = []
     for i, line in enumerate(text.splitlines(), 1):
         for m in _SCRIPT_RE.finditer(line):

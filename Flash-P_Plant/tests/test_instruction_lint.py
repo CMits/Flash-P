@@ -174,7 +174,7 @@ def test_no_stale_structure_check_count():
 
 def test_no_script_invocation_lost():
     scripts = lambda t: set(re.findall(r"\b([a-z_]+\.py)\b", t))   # noqa: E731
-    existing = {p.name for p in lint.ROOT.rglob("*.py")}
+    existing = set(lint.runtime_python_files())
     before = scripts("\n".join(lint.baseline_text(p) for p in lint.INSTRUCTION_FILES))
     lost = (before & existing) - scripts(_corpus()) - DROPPED_SCRIPTS
     assert not lost, sorted(lost)
