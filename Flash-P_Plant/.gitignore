@@ -3,3 +3,21 @@
 
 # Project-local Python environment
 /.venv/
+
+# Standalone outputs and provider-local state.
+/networks/
+/networks_archive/
+node_modules/
+.pytest_cache/
+/.codex/
+.env.*
+!.env.example
+
+# Ship scientific role definitions and shared settings.
+!/.claude/
+/.claude/*
+!/.claude/agents/
+!/.claude/commands/
+!/.claude/settings.json
+!/.claude/run_settings.json
+!/.claude/repair_settings.json
