@@ -33,6 +33,8 @@ def test_baseline_matches_the_baseline_revision():
     except subprocess.CalledProcessError:
         pytest.skip(f"revision {lint.BASELINE_REV} not available")
     assert rebuilt == BASELINE
+    historical = "\n".join(lint.baseline_text(p) for p in lint.INSTRUCTION_FILES)
+    assert _baseline_script_names() == set(re.findall(r"\b([a-z_]+\.py)\b", historical))
 
 
 @pytest.mark.parametrize("path", DONE)
@@ -172,10 +174,14 @@ def test_no_stale_structure_check_count():
     assert not stale, stale
 
 
+def _baseline_script_names():
+    return set((lint.HERE / "scripts_at_855e564.txt").read_text().splitlines())
+
+
 def test_no_script_invocation_lost():
     scripts = lambda t: set(re.findall(r"\b([a-z_]+\.py)\b", t))   # noqa: E731
     existing = set(lint.runtime_python_files())
-    before = scripts("\n".join(lint.baseline_text(p) for p in lint.INSTRUCTION_FILES))
+    before = _baseline_script_names()
     lost = (before & existing) - scripts(_corpus()) - DROPPED_SCRIPTS
     assert not lost, sorted(lost)
 
