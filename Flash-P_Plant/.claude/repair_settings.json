@@ -1,0 +1,61 @@
+{
+  "autoMemoryEnabled": false,
+  "env": {
+    "BASH_DEFAULT_TIMEOUT_MS": "1800000",
+    "BASH_MAX_TIMEOUT_MS": "5400000",
+    "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1",
+    "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Write|Edit|Bash|Glob|Grep|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I Agent/shared/repair_guard.py"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "allow": [
+      "Read(networks/Repair_*/**)",
+      "Read(Agent/**)",
+      "Read(.claude/agents/**)",
+      "Write(networks/Repair_*/**)",
+      "Edit(networks/Repair_*/**)",
+      "WebSearch",
+      "Bash(python3 Agent/shared/merge_repair.py *)",
+      "Bash(python3 Agent/shared/merge_diagnose.py *)",
+      "Bash(python3 Agent/shared/snapshot_iteration.py *)",
+      "Bash(python3 Agent/shared/lit_search.py *)",
+      "Bash(python3 Agent/shared/evidence_prepare.py *)",
+      "Bash(python3 Agent/shared/evidence_compare.py *)",
+      "Bash(python3 Agent/shared/check_network_structure.py *)"
+    ],
+    "deny": [
+      "Read(networks/Merged_*/**)",
+      "Write(networks/Merged_*/**)",
+      "Edit(networks/Merged_*/**)",
+      "Bash(python3 Agent/shared/merge_repair.py prepare *)",
+      "Bash(python3 Agent/shared/merge_repair.py apply *)",
+      "Bash(python3 -c *)",
+      "Bash(python -c *)",
+      "Bash(grep *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(cat *)",
+      "Bash(rg *)",
+      "Bash(sed *)",
+      "Bash(awk *)",
+      "Bash(less *)",
+      "Bash(more *)",
+      "Bash(find *)",
+      "Bash(jq *)",
+      "Bash(git *)"
+    ]
+  }
+}

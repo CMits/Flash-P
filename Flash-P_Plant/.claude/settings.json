@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5",
+  "env": {
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "95"
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"Agent/shared/hook_validate_on_write.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
